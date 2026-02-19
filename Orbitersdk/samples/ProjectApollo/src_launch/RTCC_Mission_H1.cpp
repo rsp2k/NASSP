@@ -209,7 +209,7 @@ bool RTCC::CalculationMTP_H1(int fcn, LPVOID& pad, char* upString, char* upDesc,
 
 		OrbMech::SStoHHMMSS(LaunchMJD * 3600.0, hh, mm, ss, 0.01);
 
-		sprintf_s(Buff, "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 
 		//P12: CSM GRR and Azimuth
@@ -218,19 +218,19 @@ bool RTCC::CalculationMTP_H1(int fcn, LPVOID& pad, char* upString, char* upDesc,
 		double Azi = lvdc->Azimuth * DEG;
 		double T_GRR = lvdc->T_L;
 
-		sprintf_s(Buff, "P12,CSM,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
+		snprintf(Buff, sizeof(Buff), "P12,CSM,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
 		GMGMED(Buff);
 
 		//P15: CMC, LGC and AGS clock zero
-		sprintf_s(Buff, "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
-		sprintf_s(Buff, "P15,LGC,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P15,LGC,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 		GMGMED("P15,AGS,,100:00:00;");
 
 		//P12: IU GRR and Azimuth
 		OrbMech::SStoHHMMSS(T_GRR, hh, mm, ss, 0.01);
-		sprintf_s(Buff, "P12,IU1,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
+		snprintf(Buff, sizeof(Buff), "P12,IU1,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
 		GMGMED(Buff);
 
 		//Get actual liftoff REFSMMAT from telemetry
@@ -241,7 +241,7 @@ bool RTCC::CalculationMTP_H1(int fcn, LPVOID& pad, char* upString, char* upDesc,
 		GMGMED("G00,CSM,TLM,CSM,CUR;");
 
 		//F62: Interpolate SFP
-		sprintf_s(Buff, "F62,,1,%.3lf;", Azi);
+		snprintf(Buff, sizeof(Buff), "F62,,1,%.3lf;", Azi);
 		GMGMED(Buff);
 	}
 	break;
@@ -567,7 +567,7 @@ bool RTCC::CalculationMTP_H1(int fcn, LPVOID& pad, char* upString, char* upDesc,
 		PZMCCPLN.SFPBlockNum = 1;
 		PZMCCPLN.Mode = 5;
 
-		sprintf_s(Buff, "F23,0.0:0.0:0.0,0.0:0.0:0.0;");
+		snprintf(Buff, sizeof(Buff), "F23,0.0:0.0:0.0,0.0:0.0:0.0;");
 		GMGMED(Buff);
 
 		TranslunarMidcourseCorrectionProcessor(sv, WeightsTable.CSMWeight, WeightsTable.LMAscWeight + WeightsTable.LMDscWeight);
@@ -580,7 +580,7 @@ bool RTCC::CalculationMTP_H1(int fcn, LPVOID& pad, char* upString, char* upDesc,
 			while (PZMCCDIS.data[0].GET_LOI < LOIFP - 5.0 || init)
 			{
 				OrbMech::SStoHHMMSS(F23time, hh, mm, ss, 0.01);
-				sprintf_s(Buff, "F23,%d:%d:%.2lf,%d:%d:%.2lf;", hh, mm, ss, hh, mm + 10, ss);
+				snprintf(Buff, sizeof(Buff), "F23,%d:%d:%.2lf,%d:%d:%.2lf;", hh, mm, ss, hh, mm + 10, ss);
 				GMGMED(Buff);
 				TranslunarMidcourseCorrectionProcessor(sv, WeightsTable.CSMWeight, WeightsTable.LMAscWeight + WeightsTable.LMDscWeight);
 				F23time = F23time + 5.0;
@@ -610,7 +610,7 @@ bool RTCC::CalculationMTP_H1(int fcn, LPVOID& pad, char* upString, char* upDesc,
 					while (PZMCCDIS.data[0].GET_LOI < LOIFP - 5.0 || init)
 					{
 						OrbMech::SStoHHMMSS(F23time, hh, mm, ss, 0.01);
-						sprintf_s(Buff, "F23,%d:%d:%.2lf,%d:%d:%.2lf;", hh, mm, ss, hh, mm + 10, ss);
+						snprintf(Buff, sizeof(Buff), "F23,%d:%d:%.2lf,%d:%d:%.2lf;", hh, mm, ss, hh, mm + 10, ss);
 						GMGMED(Buff);
 						TranslunarMidcourseCorrectionProcessor(sv, WeightsTable.CSMWeight, WeightsTable.LMAscWeight + WeightsTable.LMDscWeight);
 						F23time = F23time + 5.0;
@@ -1870,7 +1870,7 @@ bool RTCC::CalculationMTP_H1(int fcn, LPVOID& pad, char* upString, char* upDesc,
 			rev = 28;
 		}
 
-		//Start experiment at 120°E
+		//Start experiment at 120ï¿½E
 		MJD_T1 = OrbMech::P29TimeOfLongitude(SystemParameters.MAT_J2000_BRCS, sv.R, sv.V, sv.MJD, hMoon, 120.0 * RAD);
 		GET_T1 = OrbMech::GETfromMJD(MJD_T1, CalcGETBase());
 

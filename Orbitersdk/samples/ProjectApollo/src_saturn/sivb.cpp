@@ -23,7 +23,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 
 #include "nasspdefs.h"
@@ -338,7 +340,7 @@ void SIVB::InitS4b()
 	if (!PanelSDKInitalised)
 	{
 		Panelsdk.RegisterVessel(this);
-		Panelsdk.InitFromFile("ProjectApollo\\SIVBSystems");
+		Panelsdk.InitFromFile("ProjectApollo/SIVBSystems");
 		PanelSDKInitalised = true;
 	}
 
@@ -664,7 +666,7 @@ void SIVB::clbkPreStep(double simt, double simdt, double mjd)
 				}
 				// Special handling Apollo 7
 				if (VehicleNo == 205) {
-					// The +X (+Y in Apollo axes) moved to about 25° only at first, 
+					// The +X (+Y in Apollo axes) moved to about 25ï¿½ only at first, 
 					// during the rendezvous in orbit 19 (about MET 30h) the panel was found 
 					// hinged completely, so we do that at MET 15h (see Mission Report 11.7)
 					if (MissionTime < 15. * 3600.) {

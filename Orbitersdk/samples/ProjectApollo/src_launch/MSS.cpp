@@ -25,7 +25,9 @@
 #define ORBITER_MODULE
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "stdio.h"
 #include "math.h"
@@ -94,7 +96,7 @@ void MSS::clbkSetClassCaps(FILEHANDLE cfg) {
     ClearAttExhaustRefs();
 
 	VECTOR3 meshoffset = _V(0,0,0);
-    meshindexMSS = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\ApolloLC39_MSS"), &meshoffset);
+    meshindexMSS = AddMesh(oapiLoadMeshGlobal("ProjectApollo/ApolloLC39_MSS"), &meshoffset);
 	SetMeshVisibilityMode(meshindexMSS, MESHVIS_ALWAYS);
 
 	SetTouchdownPointHeight(touchdownPointHeight);

@@ -63,7 +63,7 @@ bool RTCC::CalculationMTP_D(int fcn, LPVOID &pad, char * upString, char * upDesc
 
 		OrbMech::SStoHHMMSS(LaunchMJD*3600.0, hh, mm, ss, 0.01);
 
-		sprintf_s(Buff, "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 
 		//P12: CSM GRR and Azimuth
@@ -72,19 +72,19 @@ bool RTCC::CalculationMTP_D(int fcn, LPVOID &pad, char * upString, char * upDesc
 		double Azi = lvdc->Azimuth*DEG;
 		double T_GRR = lvdc->T_L;
 
-		sprintf_s(Buff, "P12,CSM,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
+		snprintf(Buff, sizeof(Buff), "P12,CSM,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
 		GMGMED(Buff);
 
 		//P15: CMC, LGC and AGS clock zero
-		sprintf_s(Buff, "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
-		sprintf_s(Buff, "P15,LGC,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P15,LGC,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 		GMGMED("P15,AGS,,40:00:00;");
 
 		//P12: IU GRR and Azimuth
 		OrbMech::SStoHHMMSS(T_GRR, hh, mm, ss, 0.01);
-		sprintf_s(Buff, "P12,IU1,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
+		snprintf(Buff, sizeof(Buff), "P12,IU1,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
 		GMGMED(Buff);
 
 		//Get actual liftoff REFSMMAT from telemetry
@@ -620,7 +620,7 @@ bool RTCC::CalculationMTP_D(int fcn, LPVOID &pad, char * upString, char * upDesc
 		{
 			sprintf(form->purpose, "SPS-2");
 			sprintf(form->remarks, "No ullage");
-			//Bias pitch trim gimbal angle by 0.5° to induce transient at ignition. Gets mentioned in pre-mission documents, but wasn't actually done during the mission?!
+			//Bias pitch trim gimbal angle by 0.5ï¿½ to induce transient at ignition. Gets mentioned in pre-mission documents, but wasn't actually done during the mission?!
 			form->pTrim += 0.5;
 		}
 		else if (fcn == 111)
@@ -1633,7 +1633,7 @@ bool RTCC::CalculationMTP_D(int fcn, LPVOID &pad, char * upString, char * upDesc
 		sv0 = StateVectorCalcEphem(calcParams.src);
 
 		opt.TIG = TimeofIgnition - 20.0*60.0;
-		opt.dV_LVLH = _V(+1.0, -1.1, -2.6)*0.3048; //60° pitch, 45° yaw
+		opt.dV_LVLH = _V(+1.0, -1.1, -2.6)*0.3048; //60ï¿½ pitch, 45ï¿½ yaw
 		opt.enginetype = RTCC_ENGINETYPE_CSMRCSMINUS4;
 		opt.HeadsUp = true;
 		opt.REFSMMAT = EZJGMTX1.data[0].REFSMMAT;

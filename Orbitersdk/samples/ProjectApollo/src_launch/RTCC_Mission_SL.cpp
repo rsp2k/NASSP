@@ -54,11 +54,11 @@ bool RTCC::CalculationMTP_SL(int fcn, LPVOID& pad, char* upString, char* upDesc,
 
 		OrbMech::SStoHHMMSS(gmt, hh, mm, ss, 0.01);
 
-		sprintf_s(Buff, "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 
 		//P15: CMC, clock zero
-		sprintf_s(Buff, "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 	}
 	break;
@@ -95,7 +95,7 @@ bool RTCC::CalculationMTP_SL(int fcn, LPVOID& pad, char* upString, char* upDesc,
 
 		OrbMech::SStoHHMMSS(LaunchMJD * 3600.0, hh, mm, ss, 0.01);
 
-		sprintf_s(Buff, "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 
 		//P12: CSM GRR and Azimuth
@@ -104,16 +104,16 @@ bool RTCC::CalculationMTP_SL(int fcn, LPVOID& pad, char* upString, char* upDesc,
 		double Azi = lvdc->Azimuth * DEG;
 		double T_GRR = lvdc->T_GRR;
 
-		sprintf_s(Buff, "P12,CSM,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
+		snprintf(Buff, sizeof(Buff), "P12,CSM,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
 		GMGMED(Buff);
 
 		//P15: CMC, clock zero
-		sprintf_s(Buff, "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 
 		//P12: IU GRR and Azimuth
 		OrbMech::SStoHHMMSS(T_GRR, hh, mm, ss, 0.01);
-		sprintf_s(Buff, "P12,IU1,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
+		snprintf(Buff, sizeof(Buff), "P12,IU1,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
 		GMGMED(Buff);
 
 		//Get actual liftoff REFSMMAT from telemetry

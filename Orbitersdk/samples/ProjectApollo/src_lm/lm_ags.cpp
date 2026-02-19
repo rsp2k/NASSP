@@ -23,7 +23,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "stdio.h"
 #include "math.h"
@@ -805,7 +807,7 @@ void LEM_AEA::SetMissionInfo(std::string ProgramName)
 
 	char binfile[100];
 
-	sprintf_s(binfile, 100, "Config/ProjectApollo/%s.bin", ProgramName.c_str());
+	snprintf(binfile, 100, "Config/ProjectApollo/%s.bin", ProgramName.c_str());
 	InitVirtualAGS(binfile);
 
 	AEAInitialized = true;

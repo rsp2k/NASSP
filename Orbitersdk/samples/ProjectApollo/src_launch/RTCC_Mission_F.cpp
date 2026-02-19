@@ -65,7 +65,7 @@ bool RTCC::CalculationMTP_F(int fcn, LPVOID &pad, char * upString, char * upDesc
 
 		OrbMech::SStoHHMMSS(LaunchMJD*3600.0, hh, mm, ss, 0.01);
 
-		sprintf_s(Buff, "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 
 		//P12: CSM GRR and Azimuth
@@ -74,19 +74,19 @@ bool RTCC::CalculationMTP_F(int fcn, LPVOID &pad, char * upString, char * upDesc
 		double Azi = lvdc->Azimuth*DEG;
 		double T_GRR = lvdc->T_L;
 
-		sprintf_s(Buff, "P12,CSM,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
+		snprintf(Buff, sizeof(Buff), "P12,CSM,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
 		GMGMED(Buff);
 
 		//P15: CMC, LGC and AGS clock zero
-		sprintf_s(Buff, "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
-		sprintf_s(Buff, "P15,LGC,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P15,LGC,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 		GMGMED("P15,AGS,,90:00:00;");
 
 		//P12: IU GRR and Azimuth
 		OrbMech::SStoHHMMSS(T_GRR, hh, mm, ss, 0.01);
-		sprintf_s(Buff, "P12,IU1,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
+		snprintf(Buff, sizeof(Buff), "P12,IU1,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
 		GMGMED(Buff);
 
 		//Get actual liftoff REFSMMAT from telemetry
@@ -97,7 +97,7 @@ bool RTCC::CalculationMTP_F(int fcn, LPVOID &pad, char * upString, char * upDesc
 		GMGMED("G00,CSM,TLM,CSM,CUR;");
 
 		//F62: Interpolate SFP
-		sprintf_s(Buff, "F62,,1,%.3lf;", Azi);
+		snprintf(Buff, sizeof(Buff), "F62,,1,%.3lf;", Azi);
 		GMGMED(Buff);
 	}
 	break;
@@ -2174,7 +2174,7 @@ bool RTCC::CalculationMTP_F(int fcn, LPVOID &pad, char * upString, char * upDesc
 		//Calculate corridor control burn
 		EntryTargeting(&entopt, &res);
 
-		//If time to EI is more than 24 hours and the splashdown longitude is not within 2° of desired, then perform a longitude control burn
+		//If time to EI is more than 24 hours and the splashdown longitude is not within 2ï¿½ of desired, then perform a longitude control burn
 		if (MCCtime < calcParams.EI - 24.0*3600.0 && abs(res.longitude - entopt.lng) > 2.0*RAD)
 		{
 			entopt.type = 1;
@@ -2574,10 +2574,10 @@ bool RTCC::CalculationMTP_F(int fcn, LPVOID &pad, char * upString, char * upDesc
 		//T1: Sub-solar point (TBD)
 		T1 = T0 + 28.0*60.0;
 
-		//T2: 65°E crossing
+		//T2: 65ï¿½E crossing
 		mcc->mcc_calcs.LongitudeCrossing(ephem, 65.0*RAD, T1, T2);
 
-		//T3: 34°E crossing
+		//T3: 34ï¿½E crossing
 		mcc->mcc_calcs.LongitudeCrossing(ephem, 34.0*RAD, T2, T3);
 
 		//Convert to GET
@@ -2591,7 +2591,7 @@ bool RTCC::CalculationMTP_F(int fcn, LPVOID &pad, char * upString, char * upDesc
 		OrbMech::format_time_HHMMSS(buffer3, T2);
 		OrbMech::format_time_HHMMSS(buffer4, T3);
 
-		sprintf(form->paddata, "VERTICAL STEREO  T0 %s Camera start  T1 %s (Sub-solar pt)  T2 %s (65°E)  T3 %s (34°E)", buffer1, buffer2, buffer3, buffer4);
+		sprintf(form->paddata, "VERTICAL STEREO  T0 %s Camera start  T1 %s (Sub-solar pt)  T2 %s (65ï¿½E)  T3 %s (34ï¿½E)", buffer1, buffer2, buffer3, buffer4);
 	}
 	break;
 	case 203: //Strip Photo Update (rev 31)
@@ -2608,13 +2608,13 @@ bool RTCC::CalculationMTP_F(int fcn, LPVOID &pad, char * upString, char * upDesc
 		sv0 = StateVectorCalcEphem(calcParams.src);
 		mcc->mcc_calcs.CreateEphemeris(sv0, gmt_guess, gmt_guess + 4.0*3600.0, ephem);
 
-		//T0: 90°E crossing
+		//T0: 90ï¿½E crossing
 		mcc->mcc_calcs.LongitudeCrossing(ephem, 90.0*RAD, gmt_guess, T0);
 
-		//T1: 85°E crossing
+		//T1: 85ï¿½E crossing
 		mcc->mcc_calcs.LongitudeCrossing(ephem, 85.0*RAD, T0, T1);
 
-		//T2: 30°E crossing
+		//T2: 30ï¿½E crossing
 		mcc->mcc_calcs.LongitudeCrossing(ephem, 30.0*RAD, T1, T2);
 
 		//Convert to GET
@@ -2626,7 +2626,7 @@ bool RTCC::CalculationMTP_F(int fcn, LPVOID &pad, char * upString, char * upDesc
 		OrbMech::format_time_HHMMSS(buffer2, T1);
 		OrbMech::format_time_HHMMSS(buffer3, T2);
 
-		sprintf(form->paddata, "DESCENT STRIP AND LLS3  T0 %s  T1 %s (85°E)  T2 %s (30°E)", buffer1, buffer2, buffer3);
+		sprintf(form->paddata, "DESCENT STRIP AND LLS3  T0 %s  T1 %s (85ï¿½E)  T2 %s (30ï¿½E)", buffer1, buffer2, buffer3);
 	}
 	break;
 	case 204: //TV UPDATE

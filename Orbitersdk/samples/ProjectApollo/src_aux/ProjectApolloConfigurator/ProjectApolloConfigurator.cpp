@@ -27,7 +27,9 @@
 #define STRICT 1
 #define ORBITER_MODULE
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include <commctrl.h>
 #include "resource.h"
@@ -545,7 +547,7 @@ BOOL CALLBACK ProjectApolloConfigurator::DlgProcControl (HWND hWnd, UINT uMsg, W
 			UpdateControlState(hWnd);
 
 		} else if (HIWORD(wParam) == BN_CLICKED && (HWND)lParam == GetDlgItem(hWnd, IDC_BUTTON_CREATECONFIG)) {
-			std::string configdir = "Config\\ProjectApollo\\Vesim\\";
+			std::string configdir = "Config/ProjectApollo/Vesim/";
 			LPDIRECTINPUT8 dx8ppv;
 			HRESULT hr = DirectInput8Create((HINSTANCE) GetWindowLong(hWnd, GWL_HINSTANCE), DIRECTINPUT_VERSION, IID_IDirectInput8, (void **)&dx8ppv, NULL); // Give us a DirectInput context
 			if (!FAILED(hr)) {

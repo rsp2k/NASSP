@@ -38,7 +38,7 @@ LCC::LCC(OBJHANDLE hVessel, int flightmodel) : VESSEL4(hVessel, flightmodel)
 {
 	pPad = NULL;
 
-	sprintf_s(PadName, 256, "");
+	PadName[0] = '\0';
 
 	static char *name = "LCC";
 	MFDMODESPECEX spec;

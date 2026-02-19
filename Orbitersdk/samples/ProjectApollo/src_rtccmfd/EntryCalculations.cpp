@@ -504,7 +504,7 @@ namespace EntryCalculations
 			ecosE_1 = 1.0 - r1 / a_m;
 			//Calculate eccentric anomaly
 			E_1 = atan2(esinE_1, ecosE_1);
-			//E_1 between 0° and 360°
+			//E_1 between 0ï¿½ and 360ï¿½
 			if (E_1 < 0)
 			{
 				E_1 += PI2;
@@ -974,7 +974,7 @@ bool RetrofirePlanning::RMSDBMP(EphemerisData sv, double GETI, double lat_T, dou
 
 	//Save data in class
 	sv0 = sv;
-	//If latitude less than -90° don't iterate on it
+	//If latitude less than -90ï¿½ don't iterate on it
 	if (lat_T < -PI05)
 	{
 		pRTCC->RZJCTTC.Type = 2;
@@ -2654,7 +2654,7 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 		message.push_back("MSK 356 RECEIVED AN INVALID VEHICLE ID");
 		break;
 	case 3:
-		sprintf_s(Buffer, "LONGITUDE CONVERGENCE FAILURE - LONGITUDE DIFFERENCE = %08.3lf (RAD)", pRTCC->RTCCONLINEMON.DoubleBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "LONGITUDE CONVERGENCE FAILURE - LONGITUDE DIFFERENCE = %08.3lf (RAD)", pRTCC->RTCCONLINEMON.DoubleBuffer[0]);
 		message.push_back(Buffer);
 		break;
 	case 4:
@@ -2839,7 +2839,7 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 		RetrofireDisplayParametersTableData *tab = &pRTCC->RZRFDP.data[2];
 
 		//Line 1
-		sprintf_s(Buffer, "MANUAL TIME-TO-FIRE PARAMETERS TYPE %d COMPUTATION", pRTCC->RZJCTTC.R32_Code);
+		snprintf(Buffer, sizeof(Buffer), "MANUAL TIME-TO-FIRE PARAMETERS TYPE %d COMPUTATION", pRTCC->RZJCTTC.R32_Code);
 		message.push_back(Buffer);
 		if (pRTCC->RZJCTTC.R32_Code == 2)
 		{
@@ -2852,10 +2852,10 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 				Buffer2.assign("SHAPING MANEUVER");
 			}
 			Buffer2.append(" PARAMETERS VEH=CSM AREA=");
-			sprintf_s(Buffer, "%06.2lf", Area / 0.3048 / 0.3048);
+			snprintf(Buffer, sizeof(Buffer), "%06.2lf", Area / 0.3048 / 0.3048);
 			Buffer2.append(Buffer);
 			Buffer2 += " WT=";
-			sprintf_s(Buffer, "%08.2lf", tab->CSMWeightSep);
+			snprintf(Buffer, sizeof(Buffer), "%08.2lf", tab->CSMWeightSep);
 			Buffer2.append(Buffer);
 			Buffer2 += " GETI=";
 			pRTCC->OnlinePrintTimeHHHMMSS(tab->GETI_Sep, Buffer3);
@@ -2894,21 +2894,21 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 			}
 			Buffer2 += Buffer3;
 			Buffer2 += " DV=";
-			sprintf_s(Buffer, "%08.2lf", tab->DVT_Sep);
+			snprintf(Buffer, sizeof(Buffer), "%08.2lf", tab->DVT_Sep);
 			Buffer2.append(Buffer);
 			Buffer2 += " DT=";
-			sprintf_s(Buffer, "%06.2lf", tab->BurnTime_Sep);
+			snprintf(Buffer, sizeof(Buffer), "%06.2lf", tab->BurnTime_Sep);
 			Buffer2.append(Buffer);
 			Buffer2 += " DT ULL=";
-			sprintf_s(Buffer, "%05.2lf", tab->UllageDT_Sep);
+			snprintf(Buffer, sizeof(Buffer), "%05.2lf", tab->UllageDT_Sep);
 			Buffer2.append(Buffer);
 			Buffer2 += " ";
-			sprintf_s(Buffer, "%d", tab->UllageQuads_Sep);
+			snprintf(Buffer, sizeof(Buffer), "%d", tab->UllageQuads_Sep);
 			Buffer2.append(Buffer);
 			Buffer2 += " QUADS";
 			message.push_back(Buffer2);
 
-			sprintf_s(Buffer, "INPUT ATT-ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf TRIM ANGLE IND=", pRTCC->RZJCTTC.R30_Att.x*DEG, pRTCC->RZJCTTC.R30_Att.y*DEG, pRTCC->RZJCTTC.R30_Att.z*DEG);
+			snprintf(Buffer, sizeof(Buffer), "INPUT ATT-ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf TRIM ANGLE IND=", pRTCC->RZJCTTC.R30_Att.x*DEG, pRTCC->RZJCTTC.R30_Att.y*DEG, pRTCC->RZJCTTC.R30_Att.z*DEG);
 			Buffer2.assign(Buffer);
 			if (pRTCC->RZJCTTC.R30_GimbalIndicator == -1)
 			{
@@ -2920,24 +2920,24 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 			}
 			message.push_back(Buffer2);
 			//Line 5
-			sprintf_s(Buffer, "LVLH BODY-ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf TRIM ANGLES--PITCH=%+07.2lf YAW=%+07.2lf", tab->Att_LVLH_Sep.x, tab->Att_LVLH_Sep.y, tab->Att_LVLH_Sep.z, tab->P_G_Sep, tab->Y_G_Sep);
+			snprintf(Buffer, sizeof(Buffer), "LVLH BODY-ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf TRIM ANGLES--PITCH=%+07.2lf YAW=%+07.2lf", tab->Att_LVLH_Sep.x, tab->Att_LVLH_Sep.y, tab->Att_LVLH_Sep.z, tab->P_G_Sep, tab->Y_G_Sep);
 			Buffer2.assign(Buffer);
 			message.push_back(Buffer2);
 			//Line 6
-			sprintf_s(Buffer, "IMU-------ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf DT SEP=", tab->Att_IMU_Sep.x, tab->Att_IMU_Sep.y, tab->Att_IMU_Sep.z);
+			snprintf(Buffer, sizeof(Buffer), "IMU-------ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf DT SEP=", tab->Att_IMU_Sep.x, tab->Att_IMU_Sep.y, tab->Att_IMU_Sep.z);
 			Buffer2.assign(Buffer);
 			pRTCC->OnlinePrintTimeHHHMMSS(pRTCC->RZJCTTC.R30_DeltaT_Sep, Buffer3);
 			Buffer2 += Buffer3;
-			sprintf_s(Buffer, " TRUE ANOMALY AT GETI(SEP)=%+07.2lf", tab->TrueAnomalySep);
+			snprintf(Buffer, sizeof(Buffer), " TRUE ANOMALY AT GETI(SEP)=%+07.2lf", tab->TrueAnomalySep);
 			Buffer2.append(Buffer);
 			message.push_back(Buffer2);
 		}
 		//Line 2
 		Buffer2.assign("--MANEUVER PARAMETERS VEH=CSM AREA="); //RETRO
-		sprintf_s(Buffer, "%06.2lf", Area / 0.3048 / 0.3048);
+		snprintf(Buffer, sizeof(Buffer), "%06.2lf", Area / 0.3048 / 0.3048);
 		Buffer2.append(Buffer);
 		Buffer2 += " WT=";
-		sprintf_s(Buffer, "%08.2lf", tab->CSMWeightRetro);
+		snprintf(Buffer, sizeof(Buffer), "%08.2lf", tab->CSMWeightRetro);
 		Buffer2.append(Buffer);
 		Buffer2 += " GETI=";
 		pRTCC->OnlinePrintTimeHHHMMSS(tab->GETI, Buffer3);
@@ -2980,23 +2980,23 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 		}
 		Buffer2 += Buffer3;
 		Buffer2 += " DV=";
-		sprintf_s(Buffer, "%08.2lf", tab->DVT);
+		snprintf(Buffer, sizeof(Buffer), "%08.2lf", tab->DVT);
 		Buffer2.append(Buffer);
 		Buffer2 += " DT=";
-		sprintf_s(Buffer, "%06.2lf", tab->BurnTime);
+		snprintf(Buffer, sizeof(Buffer), "%06.2lf", tab->BurnTime);
 		Buffer2.append(Buffer);
 		Buffer2 += " DT ULL=";
-		sprintf_s(Buffer, "%05.2lf", tab->UllageDT);
+		snprintf(Buffer, sizeof(Buffer), "%05.2lf", tab->UllageDT);
 		Buffer2.append(Buffer);
 		Buffer2 += " ";
-		sprintf_s(Buffer, "%d", tab->UllageQuads);
+		snprintf(Buffer, sizeof(Buffer), "%d", tab->UllageQuads);
 		Buffer2.append(Buffer);
 		Buffer2 += " QUADS POSTBURN WT=";
-		sprintf_s(Buffer, "%08.2lf", burnaux.WTEND*LBS*1000.0);
+		snprintf(Buffer, sizeof(Buffer), "%08.2lf", burnaux.WTEND*LBS*1000.0);
 		Buffer2.append(Buffer);
 		message.push_back(Buffer2);
 		//Line 4
-		sprintf_s(Buffer, "INPUT ATT-ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf TRIM ANGLE IND=", LVLHAtt.x*DEG, LVLHAtt.y*DEG, LVLHAtt.z*DEG);
+		snprintf(Buffer, sizeof(Buffer), "INPUT ATT-ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf TRIM ANGLE IND=", LVLHAtt.x*DEG, LVLHAtt.y*DEG, LVLHAtt.z*DEG);
 		Buffer2.assign(Buffer);
 		if (GimbalIndicator == -1)
 		{
@@ -3008,11 +3008,11 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 		}
 		message.push_back(Buffer2);
 		//Line 5
-		sprintf_s(Buffer, "LVLH BODY-ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf TRIM ANGLES--PITCH=%+07.2lf YAW=%+07.2lf", tab->Att_LVLH.x, tab->Att_LVLH.y, tab->Att_LVLH.z, tab->P_G, tab->Y_G);
+		snprintf(Buffer, sizeof(Buffer), "LVLH BODY-ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf TRIM ANGLES--PITCH=%+07.2lf YAW=%+07.2lf", tab->Att_LVLH.x, tab->Att_LVLH.y, tab->Att_LVLH.z, tab->P_G, tab->Y_G);
 		Buffer2.assign(Buffer);
 		message.push_back(Buffer2);
 		//Line 6
-		sprintf_s(Buffer, "IMU-------ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf HT AT RETRO=%+07.2lf TRUE ANOMALY AT GETI(RET)=%+07.2lf", tab->Att_IMU.x, tab->Att_IMU.y, tab->Att_IMU.z, tab->H_Retro, tab->TrueAnomalyRetro);
+		snprintf(Buffer, sizeof(Buffer), "IMU-------ROLL=%+07.2lf PITCH=%+07.2lf YAW=%+07.2lf HT AT RETRO=%+07.2lf TRUE ANOMALY AT GETI(RET)=%+07.2lf", tab->Att_IMU.x, tab->Att_IMU.y, tab->Att_IMU.z, tab->H_Retro, tab->TrueAnomalyRetro);
 		Buffer2.assign(Buffer);
 		message.push_back(Buffer2);
 		//Line 7
@@ -3026,45 +3026,45 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 		{
 			Buffer2.append("DES000");
 		}
-		sprintf_s(Buffer, " XX=%+.8lf XY=%+.8lf XZ=%+.8lf", refsdata.REFSMMAT.m11, refsdata.REFSMMAT.m12, refsdata.REFSMMAT.m13);
+		snprintf(Buffer, sizeof(Buffer), " XX=%+.8lf XY=%+.8lf XZ=%+.8lf", refsdata.REFSMMAT.m11, refsdata.REFSMMAT.m12, refsdata.REFSMMAT.m13);
 		Buffer2.append(Buffer);
 		message.push_back(Buffer2);
 		//Line 8
-		sprintf_s(Buffer, "                   YX=%+.8lf YY=%+.8lf YZ=%+.8lf", refsdata.REFSMMAT.m21, refsdata.REFSMMAT.m22, refsdata.REFSMMAT.m23);
+		snprintf(Buffer, sizeof(Buffer), "                   YX=%+.8lf YY=%+.8lf YZ=%+.8lf", refsdata.REFSMMAT.m21, refsdata.REFSMMAT.m22, refsdata.REFSMMAT.m23);
 		Buffer2.assign(Buffer);
 		message.push_back(Buffer2);
 		//Line 9
-		sprintf_s(Buffer, "                   ZX=%+.8lf ZY=%+.8lf ZZ=%+.8lf", refsdata.REFSMMAT.m31, refsdata.REFSMMAT.m32, refsdata.REFSMMAT.m33);
+		snprintf(Buffer, sizeof(Buffer), "                   ZX=%+.8lf ZY=%+.8lf ZZ=%+.8lf", refsdata.REFSMMAT.m31, refsdata.REFSMMAT.m32, refsdata.REFSMMAT.m33);
 		Buffer2.assign(Buffer);
 		message.push_back(Buffer2);
 		//Line 10
-		sprintf_s(Buffer, "LVLH XDV(TRUE) VGX=%+09.2lf VGY=%+09.2lf VGZ=%+09.2lf", tab->VG_XDX.x, tab->VG_XDX.y, tab->VG_XDX.z);
+		snprintf(Buffer, sizeof(Buffer), "LVLH XDV(TRUE) VGX=%+09.2lf VGY=%+09.2lf VGZ=%+09.2lf", tab->VG_XDX.x, tab->VG_XDX.y, tab->VG_XDX.z);
 		Buffer2.assign(Buffer);
 		message.push_back(Buffer2);
 		//Line 11
 		VECTOR3 vtemp = sv_TIG.R / OrbMech::R_Earth;
 		VECTOR3 vtemp2 = sv_TIG.V / OrbMech::R_Earth*3600.0;
-		sprintf_s(Buffer, "VECTOR AT GETI(RETRO) X=%+.6lf Y=%+.6lf Z=%+.6lf XV=%+.6lf YV=%+.6lf ZV=%+.6lf", vtemp.x, vtemp.y, vtemp.z, vtemp2.x, vtemp2.y, vtemp2.z);
+		snprintf(Buffer, sizeof(Buffer), "VECTOR AT GETI(RETRO) X=%+.6lf Y=%+.6lf Z=%+.6lf XV=%+.6lf YV=%+.6lf ZV=%+.6lf", vtemp.x, vtemp.y, vtemp.z, vtemp2.x, vtemp2.y, vtemp2.z);
 		Buffer2.assign(Buffer);
 		message.push_back(Buffer2);
 		//Line 12
-		sprintf_s(Buffer, "ENTRY PARAMETERS");
+		snprintf(Buffer, sizeof(Buffer), "ENTRY PARAMETERS");
 		Buffer2.assign(Buffer);
 		message.push_back(Buffer2);
 		//Line 13
 		Buffer2.assign("ENTRY PROFILE=() INITIAL BANK=");
-		sprintf_s(Buffer, "%+07.2lf", pRTCC->RZJCTTC.R31_InitialBankAngle*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%+07.2lf", pRTCC->RZJCTTC.R31_InitialBankAngle*DEG);
 		Buffer2.append(Buffer);
-		sprintf_s(Buffer, " G-LEVEL=%.2lf", pRTCC->RZJCTTC.R31_GLevel);
+		snprintf(Buffer, sizeof(Buffer), " G-LEVEL=%.2lf", pRTCC->RZJCTTC.R31_GLevel);
 		Buffer2.append(Buffer);
 		Buffer2 += " FINAL-BANK=";
 		if (pRTCC->RZJCTTC.R31_FinalBankAngle > 0)
 		{
-			sprintf_s(Buffer, "RL%03.0lf", pRTCC->RZJCTTC.R31_FinalBankAngle*DEG);
+			snprintf(Buffer, sizeof(Buffer), "RL%03.0lf", pRTCC->RZJCTTC.R31_FinalBankAngle*DEG);
 		}
 		else
 		{
-			sprintf_s(Buffer, "RR%03.0lf", abs(pRTCC->RZJCTTC.R31_FinalBankAngle)*DEG);
+			snprintf(Buffer, sizeof(Buffer), "RR%03.0lf", abs(pRTCC->RZJCTTC.R31_FinalBankAngle)*DEG);
 		}
 		Buffer2.append(Buffer);
 		Buffer2 += " GETRB=";
@@ -3075,21 +3075,21 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 		Buffer2.assign("TARGET LAT=");
 		if (tab->lat_T >= 0.0)
 		{
-			sprintf_s(Buffer, "%07.4lfN", tab->lat_T);
+			snprintf(Buffer, sizeof(Buffer), "%07.4lfN", tab->lat_T);
 		}
 		else
 		{
-			sprintf_s(Buffer, "%07.4lfS", abs(tab->lat_T));
+			snprintf(Buffer, sizeof(Buffer), "%07.4lfS", abs(tab->lat_T));
 		}
 		Buffer2.append(Buffer);
 		Buffer2.append(" LONG=");
 		if (tab->lng_T >= 0.0)
 		{
-			sprintf_s(Buffer, "%08.4lfE", tab->lng_T);
+			snprintf(Buffer, sizeof(Buffer), "%08.4lfE", tab->lng_T);
 		}
 		else
 		{
-			sprintf_s(Buffer, "%08.4lfW", abs(tab->lng_T));
+			snprintf(Buffer, sizeof(Buffer), "%08.4lfW", abs(tab->lng_T));
 		}
 		Buffer2.append(Buffer);
 		message.push_back(Buffer2);
@@ -3097,51 +3097,51 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 		Buffer2.assign("IMPACT LAT=");
 		if (tab->lat_IP >= 0.0)
 		{
-			sprintf_s(Buffer, "%07.4lfN", tab->lat_IP);
+			snprintf(Buffer, sizeof(Buffer), "%07.4lfN", tab->lat_IP);
 		}
 		else
 		{
-			sprintf_s(Buffer, "%07.4lfS", abs(tab->lat_IP));
+			snprintf(Buffer, sizeof(Buffer), "%07.4lfS", abs(tab->lat_IP));
 		}
 		Buffer2.append(Buffer);
 		Buffer2.append(" LONG=");
 		if (tab->lng_IP >= 0.0)
 		{
-			sprintf_s(Buffer, "%08.4lfE", tab->lng_IP);
+			snprintf(Buffer, sizeof(Buffer), "%08.4lfE", tab->lng_IP);
 		}
 		else
 		{
-			sprintf_s(Buffer, "%08.4lfW", abs(tab->lng_IP));
+			snprintf(Buffer, sizeof(Buffer), "%08.4lfW", abs(tab->lng_IP));
 		}
 		Buffer2.append(Buffer);
 		Buffer2.append(" GETEI=");
 		pRTCC->OnlinePrintTimeHHHMMSS(pRTCC->GETfromGMT(sv_EI.GMT), Buffer3);
 		Buffer2.append(Buffer3);
-		sprintf_s(Buffer, " VEI=%08.2lf GEI= %+06.2lf", tab->V400k, tab->Gamma400k);
+		snprintf(Buffer, sizeof(Buffer), " VEI=%08.2lf GEI= %+06.2lf", tab->V400k, tab->Gamma400k);
 		Buffer2.append(Buffer);
 		message.push_back(Buffer2);
 		//Line 16
 		Buffer2.assign("MAX IP LAT=");
 		if (tab->lat_ML >= 0.0)
 		{
-			sprintf_s(Buffer, "%07.4lfN", tab->lat_ML);
+			snprintf(Buffer, sizeof(Buffer), "%07.4lfN", tab->lat_ML);
 		}
 		else
 		{
-			sprintf_s(Buffer, "%07.4lfS", abs(tab->lat_ML));
+			snprintf(Buffer, sizeof(Buffer), "%07.4lfS", abs(tab->lat_ML));
 		}
 		Buffer2.append(Buffer);
 		Buffer2.append(" LONG=");
 		if (tab->lng_ML >= 0.0)
 		{
-			sprintf_s(Buffer, "%08.4lfE", tab->lng_ML);
+			snprintf(Buffer, sizeof(Buffer), "%08.4lfE", tab->lng_ML);
 		}
 		else
 		{
-			sprintf_s(Buffer, "%08.4lfW", abs(tab->lng_ML));
+			snprintf(Buffer, sizeof(Buffer), "%08.4lfW", abs(tab->lng_ML));
 		}
 		Buffer2.append(Buffer);
-		sprintf_s(Buffer, " MAX G=%05.2lf GET OF MAX G=", gmax);
+		snprintf(Buffer, sizeof(Buffer), " MAX G=%05.2lf GET OF MAX G=", gmax);
 		Buffer2.append(Buffer);
 		pRTCC->OnlinePrintTimeHHHMMSS(pRTCC->GETfromGMT(gmt_gmax), Buffer3);
 		Buffer2.append(Buffer3);
@@ -3150,21 +3150,21 @@ void RetrofirePlanning::RMGTTF(std::string source, int i)
 		Buffer2.assign("MIN IP LAT=");
 		if (tab->lat_ZL >= 0.0)
 		{
-			sprintf_s(Buffer, "%07.4lfN", tab->lat_ZL);
+			snprintf(Buffer, sizeof(Buffer), "%07.4lfN", tab->lat_ZL);
 		}
 		else
 		{
-			sprintf_s(Buffer, "%07.4lfS", abs(tab->lat_ZL));
+			snprintf(Buffer, sizeof(Buffer), "%07.4lfS", abs(tab->lat_ZL));
 		}
 		Buffer2.append(Buffer);
 		Buffer2.append(" LONG=");
 		if (tab->lng_ZL >= 0.0)
 		{
-			sprintf_s(Buffer, "%08.4lfE", tab->lng_ZL);
+			snprintf(Buffer, sizeof(Buffer), "%08.4lfE", tab->lng_ZL);
 		}
 		else
 		{
-			sprintf_s(Buffer, "%08.4lfW", abs(tab->lng_ZL));
+			snprintf(Buffer, sizeof(Buffer), "%08.4lfW", abs(tab->lng_ZL));
 		}
 		Buffer2.append(Buffer);
 		message.push_back(Buffer2);
@@ -5177,9 +5177,9 @@ bool ConicRTEEarthNew::RUBR(int QA, int QE, double R_a, double U_0, double U_r, 
 	V_a = sqrt(mu*(U_r*U_r / mu + 2.0 / R_a - 2.0 / RR));
 	//Sine of postabort flight-path angle
 	sin_beta_a = U_r * RR / V_a / R_a * sin(beta_r);
-	//Postabort flight-path angle (-90° to 90°)
+	//Postabort flight-path angle (-90ï¿½ to 90ï¿½)
 	beta_a = asin(sin_beta_a);
-	//If no apogee passage is desired, make angle 90° to 270°. MSC memo was wrong, probably.
+	//If no apogee passage is desired, make angle 90ï¿½ to 270ï¿½. MSC memo was wrong, probably.
 	if (QA == 0)
 	{
 		beta_a = PI - beta_a;
@@ -5276,9 +5276,9 @@ void ConicRTEEarthNew::VELCOM(double T, double R_a, double &beta_r, double &dt, 
 	} while (abs(beta_r - beta_rp) >= 1e-5);
 	//Calculate velocity after abort
 	V_a = sqrt(U_r*U_r + 2.0*mu * (1.0 / R_a - 1.0 / RR));
-	//Flight path angle after abort (0 to 90°)
+	//Flight path angle after abort (0 to 90ï¿½)
 	beta_a = asin(RR*U_r*sin(beta_r) / (R_a*V_a));
-	//Full range (0° to 180°)
+	//Full range (0ï¿½ to 180ï¿½)
 	beta_a = abs(beta_a + PI * ((double)QA - 1.0));
 	C0 = R_a / RR * OrbMech::cot(beta_r);
 	C1 = (OrbMech::cot(beta_a) + C0) / (1.0 - R_a / RR);

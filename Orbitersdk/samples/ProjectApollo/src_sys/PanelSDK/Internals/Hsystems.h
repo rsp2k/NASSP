@@ -28,7 +28,9 @@
 #include "DataTables.h"
 #include "Thermal.h"
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 
 //base class for hydraulic objects

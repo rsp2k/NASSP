@@ -32,7 +32,9 @@
 #include "Control.h"
 #include "OrbiterMath.h"
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 
 // Prototypes for general functions

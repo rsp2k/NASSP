@@ -23,7 +23,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "connector.h"
 
@@ -186,7 +188,7 @@ sibsys(this, th_main, ph_main, SIB_SIVB_Sep, LaunchS, SShutS)
 	RegisterConnector(0, &sibSIVBConnector);
 
 	Panelsdk.RegisterVessel(this);
-	Panelsdk.InitFromFile("ProjectApollo\\SIBSystems");
+	Panelsdk.InitFromFile("ProjectApollo/SIBSystems");
 }
 
 S1B::~S1B()
@@ -242,7 +244,7 @@ typedef union
 		unsigned int RetrosFired:1;
 		unsigned int LowRes:1;
 	} u;
-	unsigned long word;
+	uint32_t word;
 } MainState;
 
 int S1B::GetMainState()

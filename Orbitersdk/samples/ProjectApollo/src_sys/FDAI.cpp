@@ -23,7 +23,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include <stdio.h>
 
@@ -118,11 +120,11 @@ void FDAI::InitGL() {
 	int texture_index;
 	if (LM_FDAI)
 	{
-		texture_index = LoadOGLBitmap("Textures\\ProjectApollo\\FDAI_Ball_LM.dds");
+		texture_index = LoadOGLBitmap("Textures/ProjectApollo/FDAI_Ball_LM.dds");
 	}
 	else
 	{
-		texture_index = LoadOGLBitmap("Textures\\ProjectApollo\\FDAI_Ball.dds");
+		texture_index = LoadOGLBitmap("Textures/ProjectApollo/FDAI_Ball.dds");
 	}
 	if (texture_index > 0) glEnable(GL_TEXTURE_2D);
 
@@ -207,7 +209,7 @@ void FDAI::RotateBall(double simdt) {
 
 	double delta, deltamax;
 
-	deltamax = 0.87*simdt; //About 50°/s
+	deltamax = 0.87*simdt; //About 50ï¿½/s
 
 	delta = target.z - now.z;
 	if (delta > deltamax) {

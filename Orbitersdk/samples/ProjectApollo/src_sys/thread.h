@@ -114,8 +114,10 @@ public:
     // - according to MSDN, on XP, the thread stack will even be leaked
     // You have been warned
     void Kill();
+    bool IsCancelRequested() const { return m_cancel_requested.load(); }
 private:
     std::thread m_thread;
     std::atomic<bool> m_running = false;
+    std::atomic<bool> m_cancel_requested = false;
 };
 #endif

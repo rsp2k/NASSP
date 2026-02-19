@@ -1486,7 +1486,7 @@ void AGOP::OSTComputeREFSMMAT(const AGOPInputs &in, AGOPOutputs &out)
 	sprintf(Buffer, "ZIXE %+.8lf ZIYE %+0.8lf ZIZE %+0.8lf", out.REFSMMAT.m31, out.REFSMMAT.m32, out.REFSMMAT.m33);
 	out.output_text.push_back(Buffer);
 	out.output_text.push_back("");
-	sprintf(Buffer, "Star angle difference: %.3lf°", starang*DEG);
+	sprintf(Buffer, "Star angle difference: %.3lfï¿½", starang*DEG);
 	out.output_text.push_back(Buffer);
 }
 
@@ -1755,7 +1755,7 @@ void AGOP::StarSightingTable(const AGOPInputs &in, AGOPOutputs &out)
 			return;
 		}
 
-		//Search elevation angle time from GMT of AOS (0° elev)
+		//Search elevation angle time from GMT of AOS (0ï¿½ elev)
 		err = FindLandmarkAOS(out, Station, acquisition.GMTAOS, in.ElevationAngle, GMT);
 
 		if (err)
@@ -2191,7 +2191,7 @@ void AGOP::RightAscension_Display(char *Buff, double angle)
 	if (angle < 0.0) angle += 360.0;
 	//Convert to seconds of right ascension
 	double angle2 = round(angle / 360.0*24.0*3600.0);
-	sprintf_s(Buff, 32, "%02.0f:%02.0f:%02.0f", floor(angle2 / 3600.0), floor(fmod(angle2, 3600.0) / 60.0), fmod(angle2, 60.0));
+	snprintf(Buff, 32, "%02.0f:%02.0f:%02.0f", floor(angle2 / 3600.0), floor(fmod(angle2, 3600.0) / 60.0), fmod(angle2, 60.0));
 }
 
 void AGOP::Declination_Display(char *Buff, double angle)
@@ -2199,11 +2199,11 @@ void AGOP::Declination_Display(char *Buff, double angle)
 	double angle2 = abs(round(angle*3600.0));
 	if (angle >= 0)
 	{
-		sprintf_s(Buff, 32, "+%02.0f:%02.0f:%02.0f", floor(angle2 / 3600.0), floor(fmod(angle2, 3600.0) / 60.0), fmod(angle2, 60.0));
+		snprintf(Buff, 32, "+%02.0f:%02.0f:%02.0f", floor(angle2 / 3600.0), floor(fmod(angle2, 3600.0) / 60.0), fmod(angle2, 60.0));
 	}
 	else
 	{
-		sprintf_s(Buff, 32, "-%02.0f:%02.0f:%02.0f", floor(angle2 / 3600.0), floor(fmod(angle2, 3600.0) / 60.0), fmod(angle2, 60.0));
+		snprintf(Buff, 32, "-%02.0f:%02.0f:%02.0f", floor(angle2 / 3600.0), floor(fmod(angle2, 3600.0) / 60.0), fmod(angle2, 60.0));
 	}
 }
 
@@ -2530,7 +2530,7 @@ VECTOR3 AGOP::GetAOTNBVector(double EL, double AZ, double ReticleAngle, double S
 
 VECTOR3 AGOP::VectorPointingToHorizon(EphemerisData sv, VECTOR3 plane, bool sol) const
 {
-	//Vector pointíng to Earth
+	//Vector pointï¿½ng to Earth
 	VECTOR3 e;
 	double R_E, alpha;
 
@@ -2587,7 +2587,7 @@ bool AGOP::InstrumentLimitCheck(const AGOPInputs &in, VECTOR3 u_NB) const
 			//Within 5 degrees of Y-Z plane?
 			if (abs(u_NB.x) < cos(85.0*RAD))
 			{
-				//In BSS pitch limits (-10° to +70.0°)?
+				//In BSS pitch limits (-10ï¿½ to +70.0ï¿½)?
 				if (u_NB.y < 0.0)
 				{
 					if (acos(u_NB.z) < 70.0*RAD) return true;
@@ -2605,7 +2605,7 @@ bool AGOP::InstrumentLimitCheck(const AGOPInputs &in, VECTOR3 u_NB) const
 			//Within 5 degrees of X-Z plane?
 			if (asin(abs(u_NB.y)) < 5.0*RAD)
 			{
-				//In BSS pitch limits (-5° to +35.0°)?
+				//In BSS pitch limits (-5ï¿½ to +35.0ï¿½)?
 				if (u_NB.z < 0.0)
 				{
 					if (acos(u_NB.x) <= 5.0*RAD) return true;
@@ -2634,7 +2634,7 @@ bool AGOP::InstrumentLimitCheck(const AGOPInputs &in, VECTOR3 u_NB) const
 		//Within 5 degrees of X-Z plane?
 		if (asin(abs(u_NB.y)) < 5.0*RAD)
 		{
-			//In BSS pitch limits (-15° to +36.5°)?
+			//In BSS pitch limits (-15ï¿½ to +36.5ï¿½)?
 			if (u_NB.z < 0.0)
 			{
 				if (acos(u_NB.x) <= 15.0*RAD) return true;
@@ -2728,7 +2728,7 @@ VECTOR3 Station_ECT(double GMT, double R_E_sin_lat, double R_E_cos_lat, double s
 
 int AGOP::FindLandmarkAOS(AGOPOutputs &out, StationData station, double GMT_start, double ElevationAngle, double &GMT_elev)
 {
-	//GMT assumed to be 0° elevation crossing time
+	//GMT assumed to be 0ï¿½ elevation crossing time
 	EphemerisData sv;
 	VECTOR3 R_S, N, rho;
 	double TL, TR, GMT, sinang, sinang_desired, eps;

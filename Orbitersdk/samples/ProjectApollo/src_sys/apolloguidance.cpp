@@ -24,7 +24,9 @@
 
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "inttypes.h"
 #include <stdio.h>
@@ -320,7 +322,7 @@ typedef union
 		unsigned Trap31B:1;
 		unsigned Trap32:1;
 	} u;
-	unsigned long word;
+	uint32_t word;
 } AGCState;
 
 //
@@ -332,7 +334,7 @@ typedef union
 	struct {
 		unsigned RadarGateCounter:4;
 	} u;
-	unsigned long word;
+	uint32_t word;
 } AGCState2;
 
 void ApolloGuidance::SaveState(FILEHANDLE scn)

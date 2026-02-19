@@ -25,7 +25,9 @@
 #define ORBITER_MODULE
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "stdio.h"
 #include "math.h"
@@ -122,7 +124,7 @@ void VAB::clbkSetClassCaps(FILEHANDLE cfg) {
     ClearAttExhaustRefs();
 
 	VECTOR3 meshoffset = _V(0,0,0);
-    meshindexVAB = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\VAB_exterior"), &meshoffset);
+    meshindexVAB = AddMesh(oapiLoadMeshGlobal("ProjectApollo/VAB_exterior"), &meshoffset);
 	SetMeshVisibilityMode(meshindexVAB, MESHVIS_ALWAYS);
 
 	//

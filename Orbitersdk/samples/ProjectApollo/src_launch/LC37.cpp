@@ -25,7 +25,9 @@
 #define ORBITER_MODULE
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "stdio.h"
 #include "math.h"
@@ -448,7 +450,7 @@ int LC37::clbkConsumeDirectKey(char *kstate) {
 		RESETKEY(kstate, OAPI_KEY_NUMPAD3);
 	}
 
-    meshindexMSS = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\CanaveralLC34MSS"), &meshoffsetMSS);
+    meshindexMSS = AddMesh(oapiLoadMeshGlobal("ProjectApollo/CanaveralLC34MSS"), &meshoffsetMSS);
 	SetMeshVisibilityMode(meshindexMSS, MESHVIS_ALWAYS);
 	sprintf(oapiDebugString(), "x %f y %f z %f", meshoffsetMSS.x, meshoffsetMSS.y, meshoffsetMSS.z);
 */

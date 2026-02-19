@@ -25,7 +25,9 @@
 #include "Hsystems.h"
 #include "Esystems.h"
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include <stdio.h>
 #include <math.h>
@@ -550,7 +552,7 @@ void H_system::Create_h_ExteriorVentPipe(char* line) {
 	out = (h_Valve*)GetPointerByString("HYDRAULIC:EXTERIOR_ENVIRONMENT:IN");
 	if (!out) {
 		char errorBuffer[255];
-		sprintf_s(errorBuffer, sizeof(errorBuffer), "Fatal Error, could not connect %s to EXTERIOR_ENVIRONMENT:IN", name);
+		snprintf(errorBuffer, sizeof(errorBuffer), "Fatal Error, could not connect %s to EXTERIOR_ENVIRONMENT:IN", name);
 		oapiWriteLogError(errorBuffer);
 	}
 

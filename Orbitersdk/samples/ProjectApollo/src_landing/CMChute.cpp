@@ -24,7 +24,9 @@
 //############################################################################//
 #define ORBITER_MODULE
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>,<fstream> )
+#endif
 #include "Orbitersdk.h"
 //############################################################################//
 #include "stdio.h"
@@ -104,7 +106,7 @@ void CMChute::clbkSetClassCaps(FILEHANDLE cfg)
  //Drogue   
  if(mode==CH_DROGUE){
   VECTOR3 meshoffset=_V(0,0,11.2);
-  meshindex[3]=AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Apollo_2chute"),&meshoffset);
+  meshindex[3]=AddMesh(oapiLoadMeshGlobal("ProjectApollo/Apollo_2chute"),&meshoffset);
   SetMeshVisibilityMode(meshindex[3],MESHVIS_ALWAYS);
   static MGROUP_SCALE chute(meshindex[3],NULL,0,_V(0,0,-10.912),_V(0.001,0.001,0.001)); 
   anim[3]=CreateAnimation(0.0);
@@ -116,9 +118,9 @@ void CMChute::clbkSetClassCaps(FILEHANDLE cfg)
   VECTOR3 meshoffset1=_V(0,-0.25,3.9);
   VECTOR3 meshoffset2=_V(0,-1.38,23.3); 
   VECTOR3 meshoffset3=_V(0,-1.9,15.95);
-  meshindex[0]=AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Apollo_3chuteEX"),&meshoffset1);
-  meshindex[1]=AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Apollo_3chuteHD"),&meshoffset2);  
-  meshindex[2]=AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Apollo_3chute")  ,&meshoffset3);
+  meshindex[0]=AddMesh(oapiLoadMeshGlobal("ProjectApollo/Apollo_3chuteEX"),&meshoffset1);
+  meshindex[1]=AddMesh(oapiLoadMeshGlobal("ProjectApollo/Apollo_3chuteHD"),&meshoffset2);  
+  meshindex[2]=AddMesh(oapiLoadMeshGlobal("ProjectApollo/Apollo_3chute")  ,&meshoffset3);
   SetMeshVisibilityMode(meshindex[0],MESHVIS_NEVER);
   SetMeshVisibilityMode(meshindex[1],MESHVIS_NEVER); 
   SetMeshVisibilityMode(meshindex[2],MESHVIS_NEVER);

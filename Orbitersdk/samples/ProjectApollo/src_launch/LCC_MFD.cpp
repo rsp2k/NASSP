@@ -122,7 +122,7 @@ void  LCC_MFD::LoadCheckoutProgram(const char *str)
 {
 	char str2[128];
 
-	sprintf_s(str2, 128, "Config\\ProjectApollo\\Checkout\\%s.csv", str);
+	snprintf(str2, 128, "Config/ProjectApollo/Checkout/%s.csv", str);
 
 	pLCC->SLCCLoadProgram(str2);
 }

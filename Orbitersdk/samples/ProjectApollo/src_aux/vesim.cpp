@@ -300,7 +300,7 @@ BOOL CALLBACK VesimEnumJoysticksCB(const DIDEVICEINSTANCE* pdidInstance, VOID* p
 }
 
 std::string getDeviceInputFileName(char* vesselStationName, std::string deviceName, bool isUserCfg) {
-	std::string ret("Config\\ProjectApollo\\Vesim\\");
+	std::string ret("Config/ProjectApollo/Vesim/");
 	ret.append(vesselStationName);
 	ret.append(" - ");
 	ret.append(deviceName);

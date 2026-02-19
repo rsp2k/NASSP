@@ -23,7 +23,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 
 #include "Orbitersdk.h"
 #include "soundlib.h"
@@ -5462,6 +5464,12 @@ void EMS::LoadState(FILEHANDLE scn) {
 	}
 }
 
+#ifndef _WIN32
+// GDI bitmap export not available on Linux
+bool EMS::WriteScrollToFile() {
+	return false;
+}
+#else
 bool EMS::WriteScrollToFile() {
 	char sdate[9];
 	char stime[9];
@@ -5472,9 +5480,9 @@ bool EMS::WriteScrollToFile() {
 	int height = EMS_SCROLL_LENGTH_PY;
 
 	/////////////////////////////////////////////////////////
-    // Get the drawing surface, apply the scribe line and create a corresponding 
+    // Get the drawing surface, apply the scribe line and create a corresponding
     // bitmap with the same dimensions
-	
+
 	HDC hMemDC = CreateCompatibleDC(0);
 	HBITMAP hBitmap = LoadBitmap(g_Param.hDLL, MAKEINTRESOURCE (IDB_EMS_SCROLL_LEO));
 	HGDIOBJ hOld = SelectObject(hMemDC, hBitmap);
@@ -5515,6 +5523,7 @@ bool EMS::WriteScrollToFile() {
 	DeleteDC(hMemDC);
 	return ret;
 }
+#endif
 
 void EMS::SetReference(const VECTOR3& ref, const VECTOR3& _dir)
 {
@@ -5549,6 +5558,7 @@ void EMS::DrawSwitchVC(int id, int event, SURFHANDLE surf)
 	if (anim_RSI_indicator != -1) sat->SetAnimation(anim_RSI_indicator, RSIRotation / PI2);
 }
 
+#ifdef _WIN32
 // The following code was found and supplied by computerex at orbiter-forum.  The code is from the MSDN sample code library.
 PBITMAPINFO CreateBitmapInfoStruct(HBITMAP hBmp)
 { 
@@ -5671,7 +5681,8 @@ bool CreateBMPFile(LPTSTR pszFile, PBITMAPINFO pbi, HBITMAP hBMP, HDC hDC) {
 	   return false;
 	}
 
-	// Free memory. 
+	// Free memory.
 	GlobalFree((HGLOBAL)lpBits);
 	return true;
 }
+#endif // _WIN32

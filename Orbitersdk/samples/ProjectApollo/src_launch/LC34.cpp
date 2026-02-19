@@ -25,7 +25,9 @@
 #define ORBITER_MODULE
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "stdio.h"
 #include "math.h"
@@ -149,11 +151,11 @@ void LC34::clbkSetClassCaps(FILEHANDLE cfg) {
     ClearAttExhaustRefs();
 
 	VECTOR3 meshoffset = _V(0,0,0);
-    meshindexLUT = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\CanaveralLC34LUT"), &meshoffset);
+    meshindexLUT = AddMesh(oapiLoadMeshGlobal("ProjectApollo/CanaveralLC34LUT"), &meshoffset);
 	SetMeshVisibilityMode(meshindexLUT, MESHVIS_ALWAYS);
 
 	meshoffset = _V(0.74, -0.18, 2.61);
-    meshindexMSS = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\CanaveralLC34MSS"), &meshoffset);
+    meshindexMSS = AddMesh(oapiLoadMeshGlobal("ProjectApollo/CanaveralLC34MSS"), &meshoffset);
 	SetMeshVisibilityMode(meshindexMSS, MESHVIS_ALWAYS);
 
 	DefineAnimations();
@@ -667,7 +669,7 @@ int LC34::clbkConsumeDirectKey(char *kstate) {
 		RESETKEY(kstate, OAPI_KEY_NUMPAD3);
 	}
 
-    meshindexMSS = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\CanaveralLC34MSS"), &meshoffsetMSS);
+    meshindexMSS = AddMesh(oapiLoadMeshGlobal("ProjectApollo/CanaveralLC34MSS"), &meshoffsetMSS);
 	SetMeshVisibilityMode(meshindexMSS, MESHVIS_ALWAYS);
 	sprintf(oapiDebugString(), "x %f y %f z %f", meshoffsetMSS.x, meshoffsetMSS.y, meshoffsetMSS.z);
 */

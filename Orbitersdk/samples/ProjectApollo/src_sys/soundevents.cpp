@@ -25,7 +25,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include <stdio.h>
 #include <string.h>
@@ -64,7 +66,9 @@ SoundEvent::SoundEvent()
 	lastplayed=-1;
     SoundEventLoaded =false;
 
+#ifdef DIRECTSOUNDENABLED
 	apDSBuffer = 0;
+#endif
 }
 
 SoundEvent::~SoundEvent()
@@ -358,7 +362,7 @@ int SoundEvent::LoadMissionLandingSoundArray(const SoundLib &soundlib,char *soun
 
 
 
-	_snprintf(SoundPath, 255, "%s\\%s\\%s", soundlib.basepath,
+	_snprintf(SoundPath, 255, "%s/%s/%s", soundlib.basepath,
 		                                    soundlib.missionpath, soundname);
 TRACE(SoundPath);
 
@@ -385,7 +389,7 @@ TRACE(SoundPath);
 
 
 
- 	_snprintf(rootfilenames, 255, "%s\\%s\\%s", soundlib.basepath,soundlib.missionpath, buffers);
+ 	_snprintf(rootfilenames, 255, "%s/%s/%s", soundlib.basepath,soundlib.missionpath, buffers);
 
 	fgets(lines,255,fp);
 
@@ -744,6 +748,7 @@ int SoundEvent::LoadMissionTimeSoundArray(const SoundLib &soundlib, char *soundn
 	return true;
 }
 
+#ifdef DIRECTSOUNDENABLED
 int SoundEvent::InitDirectSound()
 {
 
@@ -798,7 +803,14 @@ int SoundEvent::InitDirectSound()
 
     return(true);
 }
+#else
+int SoundEvent::InitDirectSound()
+{
+	return(false);
+}
+#endif
 
+#ifdef DIRECTSOUNDENABLED
 int SoundEvent::PlaySound(char *filenames,int newbuffer, double offset)
 {
     HMMIO m_hmmio;
@@ -1131,9 +1143,16 @@ TRACE ("APPEL CREATE SOUND BUFFER");
         apDSBuffer[0]->Play( 0, 0, 0L );
 
 
-    return(true);  
+    return(true);
 }
+#else
+int SoundEvent::PlaySound(char *filenames,int newbuffer, double offset)
+{
+    return(false);
+}
+#endif
 
+#ifdef DIRECTSOUNDENABLED
 int SoundEvent::IsPlaying()
 {
     DWORD dwStatus = 0;
@@ -1190,3 +1209,24 @@ int SoundEvent::Done()
     apDSBuffer[0]->Unlock( pDSLockedBuffer, dwDSLockedBufferSize, NULL, 0 );
     return(true);
 }
+#else
+int SoundEvent::IsPlaying()
+{
+	return(false);
+}
+
+int SoundEvent::Finish(double offsetfinish)
+{
+	return(false);
+}
+
+int SoundEvent::Stop()
+{
+	return(false);
+}
+
+int SoundEvent::Done()
+{
+	return(false);
+}
+#endif

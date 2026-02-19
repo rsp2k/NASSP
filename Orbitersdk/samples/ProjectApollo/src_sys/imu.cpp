@@ -23,7 +23,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include <stdio.h>
 #include <math.h>
@@ -739,7 +741,7 @@ typedef union
 		unsigned Initialized:1;
 		unsigned Caged:1;
 	} u;
-	unsigned long word;
+	uint32_t word;
 } IMUState;
 
 void IMU::LoadState(FILEHANDLE scn)

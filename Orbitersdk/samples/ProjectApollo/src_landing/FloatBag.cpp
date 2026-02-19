@@ -25,7 +25,9 @@
 #define ORBITER_MODULE
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 
 #include "stdio.h"
@@ -74,7 +76,7 @@ void FloatBag::clbkSetClassCaps(FILEHANDLE cfg) {
     ClearAttExhaustRefs();
 
 	VECTOR3 meshoffset = _V(0, 0, -1.2);
-    UINT meshindex = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\CM-Balloons"), &meshoffset);
+    UINT meshindex = AddMesh(oapiLoadMeshGlobal("ProjectApollo/CM-Balloons"), &meshoffset);
 	SetMeshVisibilityMode(meshindex, MESHVIS_ALWAYS);
 
 	static UINT balloon1_groups[1] = {0};

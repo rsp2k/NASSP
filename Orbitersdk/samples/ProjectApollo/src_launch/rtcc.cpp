@@ -503,10 +503,10 @@ SpaceDigitals::SpaceDigitals()
 
 CheckoutMonitor::CheckoutMonitor()
 {
-	sprintf_s(VEH, "");
+	VEH[0] = '\0';
 	GET = 0.0;
 	GMT = 0.0;
-	sprintf_s(VID, "");
+	VID[0] = '\0';
 	Pos = _V(0, 0, 0);
 	Vel = _V(0, 0, 0);
 	V_i = 0.0;
@@ -534,8 +534,8 @@ CheckoutMonitor::CheckoutMonitor()
 	R_Day[2] = 0;
 	A = 0.0;
 	K_Fac = 0.0;
-	sprintf_s(CFG, "");
-	sprintf_s(RF, "");
+	CFG[0] = '\0';
+	RF[0] = '\0';
 	WT = 0.0;
 	WC = 0.0;
 	WL = 0.0;
@@ -566,7 +566,7 @@ CheckoutMonitor::CheckoutMonitor()
 	EB2 = 0.0;
 	EE2 = 0.0;
 	U_T = _V(-2, 0, 0); //Indicator to blank display (value < -2)
-	sprintf_s(Option, "");
+	Option[0] = '\0';
 
 	unit = 0;
 	TABlank = false;
@@ -577,16 +577,16 @@ CheckoutMonitor::CheckoutMonitor()
 
 DetailedManeuverTable::DetailedManeuverTable()
 {
-	sprintf_s(C_STA_ID, "");
+	C_STA_ID[0] = '\0';
 	C_GMTV = 0.0;
 	C_GETV = 0.0;
-	sprintf_s(CODE, "");
-	sprintf_s(L_STA_ID, "");
+	CODE[0] = '\0';
+	L_STA_ID[0] = '\0';
 	L_GMTV = 0.0;
 	L_GETV = 0.0;
-	sprintf_s(REF, "");
+	REF[0] = '\0';
 	X_VEH = ' ';
-	sprintf_s(X_STA_ID, "");
+	X_STA_ID[0] = '\0';
 	X_GMTV = 0.0;
 	X_GETV = 0.0;
 	GETR = 0.0;
@@ -603,7 +603,7 @@ DetailedManeuverTable::DetailedManeuverTable()
 	DT_U = 0.0;
 	DT_TO = 0.0;
 	DV_TO = 0.0;
-	sprintf_s(REFSMMAT_Code, "");
+	REFSMMAT_Code[0] = '\0';
 	DEL_P = 0.0;
 	DEL_Y = 0.0;
 	VG = _V(0, 0, 0);
@@ -636,8 +636,8 @@ DetailedManeuverTable::DetailedManeuverTable()
 	YD = 0.0;
 	UntilDay = false;
 	TimeUntil = 0.0;
-	sprintf_s(PGNS_Veh, "");
-	sprintf_s(AGS_Veh, "");
+	PGNS_Veh[0] = '\0';
+	AGS_Veh[0] = '\0';
 	PGNS_GETI = 0.0;
 	PGNS_DV = _V(0, 0, 0);
 	AGS_GETI = 0.0;
@@ -651,7 +651,7 @@ DetailedManeuverTable::DetailedManeuverTable()
 	CFP_ELEV = 0.0;
 	CFP_TPI = 0.0;
 	CFP_DT = 0.0;
-	sprintf_s(CFP_OPTION, "");
+	CFP_OPTION[0] = '\0';
 	isCSMTV = true;
 	Attitude = 0;
 }
@@ -834,10 +834,10 @@ void MPTManeuver::SaveState(FILEHANDLE scn, char *start_str, char *end_str)
 
 	oapiWriteLine(scn, start_str);
 	
-	sprintf_s(Buff, code.c_str());
+	snprintf(Buff, sizeof(Buff), code.c_str());
 	oapiWriteScenario_string(scn, "code", Buff);
 	CommonBlock.SaveState(scn);
-	sprintf_s(Buff, StationIDFrozen.c_str());
+	snprintf(Buff, sizeof(Buff), StationIDFrozen.c_str());
 	oapiWriteScenario_string(scn, "StationIDFrozen", Buff);
 	papiWriteScenario_double(scn, "GMTFrozen", GMTFrozen);
 	oapiWriteScenario_int(scn, "AttitudeCode", AttitudeCode);
@@ -1251,7 +1251,7 @@ void MissionPlanTable::SaveState(FILEHANDLE scn, char *start_str, char *end_str)
 	char Buff[128], Buff2[128];
 	oapiWriteLine(scn, start_str);
 	oapiWriteScenario_int(scn, "ManeuverNum", ManeuverNum);
-	sprintf_s(Buff, StationID.c_str());
+	snprintf(Buff, sizeof(Buff), StationID.c_str());
 	oapiWriteScenario_string(scn, "StationID", Buff);
 	papiWriteScenario_double(scn, "GMTAV", GMTAV);
 	papiWriteScenario_double(scn, "KFactor", KFactor);
@@ -1274,8 +1274,8 @@ void MissionPlanTable::SaveState(FILEHANDLE scn, char *start_str, char *end_str)
 	oapiWriteScenario_int(scn, "LastExecutedManeuver", LastExecutedManeuver);
 	for (unsigned i = 0;i < ManeuverNum;i++)
 	{
-		sprintf_s(Buff, "MAN%d_BEGIN", i + 1);
-		sprintf_s(Buff2, "MAN%d_END", i + 1);
+		snprintf(Buff, sizeof(Buff), "MAN%d_BEGIN", i + 1);
+		snprintf(Buff2, sizeof(Buff2), "MAN%d_END", i + 1);
 		mantable[i].SaveState(scn, Buff, Buff2);
 	}
 	oapiWriteLine(scn, end_str);
@@ -1300,8 +1300,8 @@ void MissionPlanTable::LoadState(FILEHANDLE scn, char *end_str)
 			{
 				mantable.resize(ManeuverNum);
 				mannum = 0;
-				sprintf_s(manbuff, "MAN%d_BEGIN", mannum + 1);
-				sprintf_s(manbuff2, "MAN%d_END", mannum + 1);
+				snprintf(manbuff, sizeof(manbuff), "MAN%d_BEGIN", mannum + 1);
+				snprintf(manbuff2, sizeof(manbuff2), "MAN%d_END", mannum + 1);
 			}
 			else
 			{
@@ -1346,8 +1346,8 @@ void MissionPlanTable::LoadState(FILEHANDLE scn, char *end_str)
 				{
 					mantable[mannum].LoadState(scn, manbuff2);
 					mannum++;
-					sprintf_s(manbuff, "MAN%d_BEGIN", mannum + 1);
-					sprintf_s(manbuff2, "MAN%d_END", mannum + 1);
+					snprintf(manbuff, sizeof(manbuff), "MAN%d_BEGIN", mannum + 1);
+					snprintf(manbuff2, sizeof(manbuff2), "MAN%d_END", mannum + 1);
 				}
 			}
 		}
@@ -1431,7 +1431,7 @@ RTCC::RTEConstraintsTable::RTEConstraintsTable()
 	ATPCoordinates[4][6] = -40.0*RAD;
 	ATPCoordinates[4][7] = 170.0*RAD;
 
-	sprintf_s(RTEManeuverCode, "CSU");
+	snprintf(RTEManeuverCode, sizeof(RTEManeuverCode), "CSU");
 	EntryProfile = 2; //manual reentry to the steep target line
 }
 
@@ -1734,7 +1734,7 @@ void RTCC::GMEDSaveTable::SaveState(FILEHANDLE scn, char* start_str, char* end_s
 
 		if (strtemp != "")
 		{
-			sprintf_s(buffer, "%d %s %lf %lf", i, G41_Instruments[i].ID, G41_Instruments[i].RX, G41_Instruments[i].RY);
+			snprintf(buffer, sizeof(buffer), "%d %s %lf %lf", i, G41_Instruments[i].ID, G41_Instruments[i].RX, G41_Instruments[i].RY);
 			oapiWriteScenario_string(scn, "G41_Instrument", buffer);
 		}
 	}
@@ -2009,7 +2009,7 @@ int RTCC::QMSEARCH(std::string file)
 	char Buff[128];
 	int card, day, azimuth, opportunity, err;
 
-	sprintf_s(Buff, ".\\Config\\ProjectApollo\\RTCC\\%s.txt", file.c_str());
+	snprintf(Buff, sizeof(Buff), "./Config/ProjectApollo/RTCC/%s.txt", file.c_str());
 
 	ifstream sfptable(Buff);
 
@@ -2215,7 +2215,7 @@ int RTCC::QMMBLD(std::string file)
 	//This function loads the TLI targeting parameters for the launch day
 	//Loaded file has to have the punch card format from MSC memo 69-FM-171 (NTRS ID 19740072570). One punch card = one line
 	char Buff[128];
-	sprintf_s(Buff, ".\\Config\\ProjectApollo\\RTCC\\%s.txt", file.c_str());
+	snprintf(Buff, sizeof(Buff), "./Config/ProjectApollo/RTCC/%s.txt", file.c_str());
 
 	const double R_Earth = 6378165.0;
 	const double ER2HR2ToM2SEC2 = pow(R_Earth / 3600.0, 2);
@@ -2482,7 +2482,7 @@ void RTCC::LoadMissionInitParameters(int year, int month, int day)
 {
 	//This function loads launch day specific parameters that might be updated and might be saved/loaded
 	char Buff[128];
-	sprintf_s(Buff, ".\\Config\\ProjectApollo\\RTCC\\%d-%02d-%02d Init.txt", year, month, day);
+	snprintf(Buff, sizeof(Buff), "./Config/ProjectApollo/RTCC/%d-%02d-%02d Init.txt", year, month, day);
 
 	ifstream startable(Buff);
 	if (startable.is_open())
@@ -2493,7 +2493,7 @@ void RTCC::LoadMissionInitParameters(int year, int month, int day)
 
 		while (getline(startable, line))
 		{
-			sprintf_s(Buff, line.c_str());
+			snprintf(Buff, sizeof(Buff), line.c_str());
 
 			papiReadScenario_int(Buff, "LDPPDwellOrbits", GZGENCSN.LDPPDwellOrbits);
 			papiReadScenario_double(Buff, "PZLOIPLN_HP_LLS", PZLOIPLN.HP_LLS);
@@ -2596,7 +2596,7 @@ bool RTCC::LoadMissionConstantsFile(std::string file)
 {
 	//This function loads mission specific constants that will rarely be changed or saved/loaded
 	char Buff[128];
-	sprintf_s(Buff, ".\\Config\\ProjectApollo\\RTCC\\%s.txt", file.c_str());
+	snprintf(Buff, sizeof(Buff), "./Config/ProjectApollo/RTCC/%s.txt", file.c_str());
 
 	ifstream missionfile(Buff);
 	if (missionfile.is_open())
@@ -2609,7 +2609,7 @@ bool RTCC::LoadMissionConstantsFile(std::string file)
 
 		while (getline(missionfile, line))
 		{
-			sprintf_s(Buff, line.c_str());
+			snprintf(Buff, sizeof(Buff), line.c_str());
 
 			papiReadScenario_int(Buff, "AGCEpoch", SystemParameters.AGCEpoch);
 			papiReadScenario_double(Buff, "TEPHEM0", SystemParameters.TEPHEM0); //Only load for Skylark
@@ -10212,8 +10212,8 @@ bool RTCC::DockingInitiationProcessor(DKIOpt opt)
 	}
 	PMIN = opt.PMIN + R_E;
 
-	//For compatibility with AGC. Rendezvous from above is usually done with a elevation angle of 208.3°, but the DKI wants an angle from 0° to 180°
-	//So both 28.3° or 208.3° can be input and give the same result. This operation is equivalent to what the routine QRDTPI in Skylark does.
+	//For compatibility with AGC. Rendezvous from above is usually done with a elevation angle of 208.3ï¿½, but the DKI wants an angle from 0ï¿½ to 180ï¿½
+	//So both 28.3ï¿½ or 208.3ï¿½ can be input and give the same result. This operation is equivalent to what the routine QRDTPI in Skylark does.
 	if (Elev > PI)
 	{
 		Elev = Elev - PI;
@@ -13046,15 +13046,15 @@ void RTCC::PMXSPT(std::string source, int n)
 		message.push_back("INVALID CONFIGURATION CODE OR THRUSTER CODE - MPT UNCHANGED.");
 		break;
 	case 7:
-		sprintf_s(Buffer, "PERIFOCUS CONVERGENCE FAILED FOR MANEUVER %d - FINAL SOLUTION ACCEPTED.", RTCCONLINEMON.IntBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "PERIFOCUS CONVERGENCE FAILED FOR MANEUVER %d - FINAL SOLUTION ACCEPTED.", RTCCONLINEMON.IntBuffer[0]);
 		message.push_back(Buffer);
 		break;
 	case 8:
-		sprintf_s(Buffer, "AEG ERROR COMPUTING MANEUVER %d - NO SOLUTION AVAILABLE.", RTCCONLINEMON.IntBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "AEG ERROR COMPUTING MANEUVER %d - NO SOLUTION AVAILABLE.", RTCCONLINEMON.IntBuffer[0]);
 		message.push_back(Buffer);
 		break;
 	case 9:
-		sprintf_s(Buffer, "PERIFOCUS ADJUST MANEUVER %d IS AN ILLEGAL REQUEST.", RTCCONLINEMON.IntBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "PERIFOCUS ADJUST MANEUVER %d IS AN ILLEGAL REQUEST.", RTCCONLINEMON.IntBuffer[0]);
 		message.push_back(Buffer);
 		break;
 	case 10:
@@ -13118,15 +13118,15 @@ void RTCC::PMXSPT(std::string source, int n)
 		OnlinePrintTimeDDHHMMSS(RTCCONLINEMON.DoubleBuffer[0], temp1);
 		message.push_back("EXECUTION VECTOR FOR MANEUVER " + RTCCONLINEMON.TextBuffer[0] + ", BEGIN TIME = " + temp1);
 		OnlinePrintTimeDDHHMMSS(RTCCONLINEMON.DoubleBuffer[1], temp1);
-		sprintf_s(Buffer, "%.1lf", RTCCONLINEMON.DoubleBuffer[2]);
+		snprintf(Buffer, sizeof(Buffer), "%.1lf", RTCCONLINEMON.DoubleBuffer[2]);
 		temp2.assign(Buffer);
-		sprintf_s(Buffer, "%.1lf", RTCCONLINEMON.DoubleBuffer[3]);
+		snprintf(Buffer, sizeof(Buffer), "%.1lf", RTCCONLINEMON.DoubleBuffer[3]);
 		temp3.assign(Buffer);
 		message.push_back("T = " + temp1 + " AREA = " + temp2 + " WEIGHT = " + temp3);
-		sprintf_s(Buffer, "R = %.8lf %.8lf %.8lf", RTCCONLINEMON.VectorBuffer[0].x, RTCCONLINEMON.VectorBuffer[0].y, RTCCONLINEMON.VectorBuffer[0].z);
+		snprintf(Buffer, sizeof(Buffer), "R = %.8lf %.8lf %.8lf", RTCCONLINEMON.VectorBuffer[0].x, RTCCONLINEMON.VectorBuffer[0].y, RTCCONLINEMON.VectorBuffer[0].z);
 		temp1.assign(Buffer);
 		message.push_back(temp1);
-		sprintf_s(Buffer, "V = %.8lf %.8lf %.8lf", RTCCONLINEMON.VectorBuffer[1].x, RTCCONLINEMON.VectorBuffer[1].y, RTCCONLINEMON.VectorBuffer[1].z);
+		snprintf(Buffer, sizeof(Buffer), "V = %.8lf %.8lf %.8lf", RTCCONLINEMON.VectorBuffer[1].x, RTCCONLINEMON.VectorBuffer[1].y, RTCCONLINEMON.VectorBuffer[1].z);
 		temp1.assign(Buffer);
 		message.push_back(temp1);
 		break;
@@ -13170,7 +13170,7 @@ void RTCC::PMXSPT(std::string source, int n)
 		message.push_back("UNABLE TO FETCH VECTOR FOR RENDEZVOUS PLANNING REQUEST");
 		break;
 	case 50:
-		sprintf_s(Buffer, "ERROR CODE %d FROM POWERED FLIGHT ITERATOR. MNVR TRANSFERRED USING BEST PARAMETERS AVAILABLE", RTCCONLINEMON.IntBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "ERROR CODE %d FROM POWERED FLIGHT ITERATOR. MNVR TRANSFERRED USING BEST PARAMETERS AVAILABLE", RTCCONLINEMON.IntBuffer[0]);
 		message.push_back(Buffer);
 		break;
 	case 51:
@@ -13201,18 +13201,18 @@ void RTCC::PMXSPT(std::string source, int n)
 		message.push_back("FAILURE TO CONVERGE. PLANS DELETED.");
 		break;
 	case 60:
-		sprintf_s(Buffer, "ALL SUBSEQUENCE MANEUVERS TO %d MUST BE REPLACED/DELETED/CONFIRMED IN CHRONOLOGICAL ORDER DUE TO THIS CONFIGURATION CHANGE.", RTCCONLINEMON.IntBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "ALL SUBSEQUENCE MANEUVERS TO %d MUST BE REPLACED/DELETED/CONFIRMED IN CHRONOLOGICAL ORDER DUE TO THIS CONFIGURATION CHANGE.", RTCCONLINEMON.IntBuffer[0]);
 		message.push_back(Buffer);
 		break;
 	case 61:
-		sprintf_s(Buffer, "VECTOR FOR FREEZE REQUEST IS WITHIN RANGE OF MANEUVER %d - CANNOT FREEZE ON THIS VECTOR.", RTCCONLINEMON.IntBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "VECTOR FOR FREEZE REQUEST IS WITHIN RANGE OF MANEUVER %d - CANNOT FREEZE ON THIS VECTOR.", RTCCONLINEMON.IntBuffer[0]);
 		message.push_back(Buffer);
 		break;
 	case 62:
 		message.push_back("VECTOR FOR FREEZE REQUEST IS PRIOR TO FROZEN TLI - CANNOT FREEZE POST_TLI MANEUVER ON THIS VECTOR.");
 		break;
 	case 63:
-		sprintf_s(Buffer, "INVALID CONFIGURATION CODE (%d)", RTCCONLINEMON.IntBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "INVALID CONFIGURATION CODE (%d)", RTCCONLINEMON.IntBuffer[0]);
 		message.push_back(Buffer);
 		break;
 	case 64:
@@ -13316,16 +13316,16 @@ void RTCC::PMXSPT(std::string source, int n)
 			int hh, mm;
 			double ss;
 			OrbMech::SStoHHMMSS(RTCCONLINEMON.DoubleBuffer[0], hh, mm, ss, 0.01);
-			sprintf_s(Buffer, "LIFTOFF TIME(GMT) = 00/%02d/%02d/%05.2lf", hh, mm, ss);
+			snprintf(Buffer, sizeof(Buffer), "LIFTOFF TIME(GMT) = 00/%02d/%02d/%05.2lf", hh, mm, ss);
 			message.push_back(Buffer);
-			sprintf_s(Buffer, "LAUNCH AZIMUTH (DEG) = %.6lf", RTCCONLINEMON.DoubleBuffer[1]);
+			snprintf(Buffer, sizeof(Buffer), "LAUNCH AZIMUTH (DEG) = %.6lf", RTCCONLINEMON.DoubleBuffer[1]);
 			message.push_back(Buffer);
 			OrbMech::SStoHHMMSS(RTCCONLINEMON.DoubleBuffer[2], hh, mm, ss, 0.01);
-			sprintf_s(Buffer, "VECTOR TIME(HRS) = 00/%02d/%02d/%05.2lf CS = ECT", hh, mm, ss);
+			snprintf(Buffer, sizeof(Buffer), "VECTOR TIME(HRS) = 00/%02d/%02d/%05.2lf CS = ECT", hh, mm, ss);
 			message.push_back(Buffer);
-			sprintf_s(Buffer, "   R(ER) = %.10lf %.10lf %.10lf", RTCCONLINEMON.VectorBuffer[0].x, RTCCONLINEMON.VectorBuffer[0].y, RTCCONLINEMON.VectorBuffer[0].z);
+			snprintf(Buffer, sizeof(Buffer), "   R(ER) = %.10lf %.10lf %.10lf", RTCCONLINEMON.VectorBuffer[0].x, RTCCONLINEMON.VectorBuffer[0].y, RTCCONLINEMON.VectorBuffer[0].z);
 			message.push_back(Buffer);
-			sprintf_s(Buffer, "V(ER/HR) = %.10lf %.10lf %.10lf", RTCCONLINEMON.VectorBuffer[1].x, RTCCONLINEMON.VectorBuffer[1].y, RTCCONLINEMON.VectorBuffer[1].z);
+			snprintf(Buffer, sizeof(Buffer), "V(ER/HR) = %.10lf %.10lf %.10lf", RTCCONLINEMON.VectorBuffer[1].x, RTCCONLINEMON.VectorBuffer[1].y, RTCCONLINEMON.VectorBuffer[1].z);
 			message.push_back(Buffer);
 		}
 		break;
@@ -13357,7 +13357,7 @@ void RTCC::PMXSPT(std::string source, int n)
 		message.push_back("VECTOR NOT AVAILABLE");
 		break;
 	case 301:
-		sprintf_s(Buffer, "COMPUTATION FAILED WITH ERROR CODE %d", RTCCONLINEMON.IntBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "COMPUTATION FAILED WITH ERROR CODE %d", RTCCONLINEMON.IntBuffer[0]);
 		message.push_back(Buffer);
 		break;
 	case 302:
@@ -15627,11 +15627,11 @@ void RTCC::EMMDYNMC(int L, int queid, int ind, double param)
 		tab->TO = tcontab->T0;
 		if (tcontab->sv_present.RBI == BODY_EARTH)
 		{
-			sprintf_s(tab->REF1, "ECT");
+			snprintf(tab->REF1, sizeof(tab->REF1), "ECT");
 		}
 		else
 		{
-			sprintf_s(tab->REF1, "MCT");
+			snprintf(tab->REF1, sizeof(tab->REF1), "MCT");
 		}
 
 		if (mpt->LastExecutedManeuver == 0)
@@ -15647,16 +15647,16 @@ void RTCC::EMMDYNMC(int L, int queid, int ind, double param)
 
 	if (queid == 2)
 	{
-		sprintf_s(tab->STAID, tcontab->StationID.c_str());
+		snprintf(tab->STAID, sizeof(tab->STAID), tcontab->StationID.c_str());
 		tab->GMTID = mpt->GMTAV;
 		tab->GETID = GETfromGMT(mpt->GMTAV);
 		if (L == 1)
 		{
-			sprintf_s(tab->VEHID, "CSM");
+			snprintf(tab->VEHID, sizeof(tab->VEHID), "CSM");
 		}
 		else
 		{
-			sprintf_s(tab->VEHID, "LEM");
+			snprintf(tab->VEHID, sizeof(tab->VEHID), "LEM");
 		}
 	}
 
@@ -15833,11 +15833,11 @@ void RTCC::EMMDYNMC(int L, int queid, int ind, double param)
 
 		if (sv_pred.RBI == BODY_EARTH)
 		{
-			sprintf_s(tab->REF2, "ECT");
+			snprintf(tab->REF2, sizeof(tab->REF2), "ECT");
 		}
 		else
 		{
-			sprintf_s(tab->REF2, "MCT");
+			snprintf(tab->REF2, sizeof(tab->REF2), "MCT");
 		}
 
 		tab->REVR = CapeCrossingRev(L, sv_pred.GMT);
@@ -15909,12 +15909,12 @@ void RTCC::EMMDYNMC(int L, int queid, int ind, double param)
 		if (DetermineSVBody(EPHEM.table.front()) == BODY_EARTH)
 		{
 			out = 1;
-			sprintf_s(tab->REF3, "ECT");
+			snprintf(tab->REF3, sizeof(tab->REF3), "ECT");
 		}
 		else
 		{
 			out = 3;
-			sprintf_s(tab->REF3, "MCT");
+			snprintf(tab->REF3, sizeof(tab->REF3), "MCT");
 		}
 
 		ELVCNV(EPHEM.table, 0, out, tab2.table);
@@ -15953,11 +15953,11 @@ void RTCC::EMMDYNMC(int L, int queid, int ind, double param)
 
 		if (sv_L.RBI == BODY_EARTH)
 		{
-			sprintf_s(tab->REF3, "ECT");
+			snprintf(tab->REF3, sizeof(tab->REF3), "ECT");
 		}
 		else
 		{
-			sprintf_s(tab->REF3, "MCT");
+			snprintf(tab->REF3, sizeof(tab->REF3), "MCT");
 		}
 
 		double lat, lng, alt;
@@ -16367,11 +16367,11 @@ int RTCC::EMDSPACE(int queid, int option, double val, double incl, double ascnod
 	{
 		if (EZETVMED.SpaceDigVehID == 1)
 		{
-			sprintf_s(EZSPACE.VEHID, "CSM");
+			snprintf(EZSPACE.VEHID, sizeof(EZSPACE.VEHID), "CSM");
 		}
 		else
 		{
-			sprintf_s(EZSPACE.VEHID, "LEM");
+			snprintf(EZSPACE.VEHID, sizeof(EZSPACE.VEHID), "LEM");
 		}
 	}
 
@@ -16380,7 +16380,7 @@ int RTCC::EMDSPACE(int queid, int option, double val, double incl, double ascnod
 		double cfg_weight;
 
 		EZSPACE.TUP = ephtab->EPHEM.Header.TUP;
-		sprintf_s(EZSPACE.VecID, mpt->StationID.c_str());
+		snprintf(EZSPACE.VecID, sizeof(EZSPACE.VecID), mpt->StationID.c_str());
 		if (tctab->TUP > 0)
 		{
 			if (mpt->LastExecutedManeuver == 0)
@@ -22625,13 +22625,13 @@ void RTCC::EMDCHECK(int veh, int opt, double param, double THTime, int ref, bool
 
 	if (veh == RTCC_MPT_LM)
 	{
-		sprintf_s(EZCHECKDIS.VEH, "LM");
+		snprintf(EZCHECKDIS.VEH, sizeof(EZCHECKDIS.VEH), "LM");
 	}
 	else
 	{
-		sprintf_s(EZCHECKDIS.VEH, "CSM");
+		snprintf(EZCHECKDIS.VEH, sizeof(EZCHECKDIS.VEH), "CSM");
 	}
-	sprintf_s(EZCHECKDIS.VID, "%s", table->StationID.c_str());
+	snprintf(EZCHECKDIS.VID, sizeof(EZCHECKDIS.VID), "%s", table->StationID.c_str());
 	EZCHECKDIS.GET = GETfromGMT(sv_out.GMT);
 	EZCHECKDIS.GMT = sv_out.GMT;
 
@@ -24552,7 +24552,7 @@ void RTCC::PMDDMT(int MPT_ID, unsigned ManNo, int REFSMMAT_ID, bool HeadsUp, Det
 
 	man = &table->mantable[ManNo - 1];
 
-	sprintf_s(res.CODE, man->code.c_str());
+	snprintf(res.CODE, sizeof(res.CODE), man->code.c_str());
 	res.Attitude = man->AttitudeCode;
 	res.GETI = GETfromGMT(man->GMTI);
 	if (man->AttitudeCode == RTCC_ATTITUDE_SIVB_IGM)
@@ -24619,14 +24619,14 @@ void RTCC::PMDDMT(int MPT_ID, unsigned ManNo, int REFSMMAT_ID, bool HeadsUp, Det
 	res.WEDGE_ANG = 0.0;
 	res.DH = 0.0;
 
-	sprintf_s(res.PGNS_Veh, "");
-	sprintf_s(res.AGS_Veh, "");
+	res.PGNS_Veh[0] = '\0';
+	res.AGS_Veh[0] = '\0';
 
 	if (man->AttitudeCode == 5)
 	{
 		res.PGNS_DV = _V(0, 0, 0);
 		res.AGS_DV = man->dV_LVLH / 0.3048;
-		sprintf_s(res.AGS_Veh, "LM");
+		snprintf(res.AGS_Veh, sizeof(res.AGS_Veh), "LM");
 	}
 	else if (man->AttitudeCode == 4)
 	{
@@ -24638,11 +24638,11 @@ void RTCC::PMDDMT(int MPT_ID, unsigned ManNo, int REFSMMAT_ID, bool HeadsUp, Det
 
 		if (MPT_ID == RTCC_MPT_CSM)
 		{
-			sprintf_s(res.PGNS_Veh, "CSM");
+			snprintf(res.PGNS_Veh, sizeof(res.PGNS_Veh), "CSM");
 		}
 		else
 		{
-			sprintf_s(res.PGNS_Veh, "LM");
+			snprintf(res.PGNS_Veh, sizeof(res.PGNS_Veh), "LM");
 		}
 	}
 	else
@@ -24653,13 +24653,13 @@ void RTCC::PMDDMT(int MPT_ID, unsigned ManNo, int REFSMMAT_ID, bool HeadsUp, Det
 
 	if (MPT_ID == RTCC_MPT_CSM)
 	{
-		sprintf_s(res.C_STA_ID, table->StationID.c_str());
+		snprintf(res.C_STA_ID, sizeof(res.C_STA_ID), table->StationID.c_str());
 		res.C_GMTV = table->GMTAV;
 		res.C_GETV = GETfromGMT(table->GMTAV);
 	}
 	else
 	{
-		sprintf_s(res.L_STA_ID, table->StationID.c_str());
+		snprintf(res.L_STA_ID, sizeof(res.L_STA_ID), table->StationID.c_str());
 		res.L_GMTV = table->GMTAV;
 		res.L_GETV = GETfromGMT(table->GMTAV);
 	}
@@ -24678,12 +24678,12 @@ void RTCC::PMDDMT(int MPT_ID, unsigned ManNo, int REFSMMAT_ID, bool HeadsUp, Det
 	if (man->RefBodyInd == BODY_EARTH)
 	{
 		mu = OrbMech::mu_Earth;
-		sprintf_s(res.REF, "EARTH");
+		snprintf(res.REF, sizeof(res.REF), "EARTH");
 	}
 	else
 	{
 		mu = OrbMech::mu_Moon;
-		sprintf_s(res.REF, "LUNAR");
+		snprintf(res.REF, sizeof(res.REF), "LUNAR");
 	}
 
 	bool UseOtherMPT;
@@ -24709,7 +24709,7 @@ void RTCC::PMDDMT(int MPT_ID, unsigned ManNo, int REFSMMAT_ID, bool HeadsUp, Det
 	if (REFSMMAT_ID == 100)
 	{
 		REFSMMAT = PIDREF(man->A_T, man->R_BI, man->V_BI, man->P_G, man->Y_G, HeadsUp);
-		sprintf_s(res.REFSMMAT_Code, "DES");
+		snprintf(res.REFSMMAT_Code, sizeof(res.REFSMMAT_Code), "DES");
 	}
 	else
 	{
@@ -26637,12 +26637,12 @@ void RTCC::PMMREAST(int med, EphemerisData *sv)
 			if (med_f75.Type == "TCUA")
 			{
 				critical = 2;
-				sprintf_s(typname, "TCUA");
+				snprintf(typname, sizeof(typname), "TCUA");
 			}
 			else if (med_f75.Type == "FCUA")
 			{
 				critical = 3;
-				sprintf_s(typname, "FCUA");
+				snprintf(typname, sizeof(typname), "FCUA");
 			}
 			else
 			{
@@ -26656,11 +26656,11 @@ void RTCC::PMMREAST(int med, EphemerisData *sv)
 			dvmax = PZREAP.DVMAX*0.3048;
 			if (PZREAP.RTEIsPTPSite)
 			{
-				sprintf_s(typname, "PTP");
+				snprintf(typname, sizeof(typname), "PTP");
 			}
 			else
 			{
-				sprintf_s(typname, "ATP");
+				snprintf(typname, sizeof(typname), "ATP");
 			}
 			
 			TZMINI = PZREAP.RTETimeOfLanding*3600.0;
@@ -26721,7 +26721,7 @@ void RTCC::PMMREAST(int med, EphemerisData *sv)
 			if (med_f75.Type == "FCUA")
 			{
 				SMODE = 16;
-				sprintf_s(typname, "FCUA");
+				snprintf(typname, sizeof(typname), "FCUA");
 			}
 			else
 			{
@@ -26740,11 +26740,11 @@ void RTCC::PMMREAST(int med, EphemerisData *sv)
 			SMODE = 14;
 			if (PZREAP.RTEIsPTPSite)
 			{
-				sprintf_s(typname, "PTP");
+				snprintf(typname, sizeof(typname), "PTP");
 			}
 			else
 			{
-				sprintf_s(typname, "ATP");
+				snprintf(typname, sizeof(typname), "ATP");
 			}
 			TZMINI = PZREAP.RTETimeOfLanding*3600.0;
 			TZMAXI = 0.0;
@@ -26754,7 +26754,7 @@ void RTCC::PMMREAST(int med, EphemerisData *sv)
 			if (med_f77.Site == "FCUA")
 			{
 				SMODE = 36;
-				sprintf_s(typname, "FCUA");
+				snprintf(typname, sizeof(typname), "FCUA");
 				TZMINI = PZREAP.TZMIN*3600.0;
 				TZMAXI = PZREAP.TZMAX*3600.0;
 
@@ -26767,11 +26767,11 @@ void RTCC::PMMREAST(int med, EphemerisData *sv)
 				SMODE = 34;
 				if (PZREAP.RTEIsPTPSite)
 				{
-					sprintf_s(typname, "PTP");
+					snprintf(typname, sizeof(typname), "PTP");
 				}
 				else
 				{
-					sprintf_s(typname, "ATP");
+					snprintf(typname, sizeof(typname), "ATP");
 				}
 				TZMINI = PZREAP.RTETimeOfLanding*3600.0;
 				TZMAXI = 0.0;
@@ -27188,7 +27188,7 @@ void RTCC::PMMREDIG(bool mpt)
 	RTEDigitalSolutionTable RID;
 
 	char Buff[64];
-	sprintf_s(Buff, 5, "%s", med_f80.ManeuverCode.c_str());
+	snprintf(Buff, 5, "%s", med_f80.ManeuverCode.c_str());
 	double gmt;
 
 	if (med_f80.ASTCode == 0)
@@ -28656,13 +28656,13 @@ bool RTCC::GMGMED(char *str)
 	char Buffer[128];
 	if (err == 0)
 	{
-		sprintf_s(Buffer, "%c%s OK", medtype, code.c_str());
+		snprintf(Buffer, sizeof(Buffer), "%c%s OK", medtype, code.c_str());
 		RTCCONLINEMON.TextBuffer[0].assign(Buffer);
 		GMSPRINT("GMGMED", 51);
 	}
 	else
 	{
-		sprintf_s(Buffer, "%c%s ERR %d PARM %d", medtype, code.c_str(), err, param + 1);
+		snprintf(Buffer, sizeof(Buffer), "%c%s ERR %d PARM %d", medtype, code.c_str(), err, param + 1);
 		RTCCONLINEMON.TextBuffer[0].assign(Buffer);
 		GMSPRINT("GMGMED", 51);
 	}
@@ -34663,16 +34663,16 @@ void RTCC::EMGSTSTM(int L, MATRIX3 REFS, int id, double gmt)
 	OrbMech::format_time_HHMMSS(Buff2, GETfromGMT(gmt));
 	if (L == 1)
 	{
-		sprintf_s(Buff3, "CSM");
+		snprintf(Buff3, sizeof(Buff3), "CSM");
 	}
 	else
 	{
-		sprintf_s(Buff3, "LEM");
+		snprintf(Buff3, sizeof(Buff3), "LEM");
 	}
 
-	sprintf_s(Buffer, "NEW IMU MATRIX %s%03d %s", Buff1, tab->data[id - 1].ID, Buff3);
+	snprintf(Buffer, sizeof(Buffer), "NEW IMU MATRIX %s%03d %s", Buff1, tab->data[id - 1].ID, Buff3);
 	RTCCONLINEMON.TextBuffer[0].assign(Buffer);
-	sprintf_s(Buffer, "GET = %s", Buff2);
+	snprintf(Buffer, sizeof(Buffer), "GET = %s", Buff2);
 	RTCCONLINEMON.TextBuffer[1].assign(Buffer);
 	RTCCONLINEMON.MatrixBuffer = tab->data[id - 1].REFSMMAT;
 	EMGPRINT("EMGSTSTM", 19);
@@ -34682,7 +34682,7 @@ void RTCC::FormatREFSMMATCode(int ID, int num, char *buff)
 {
 	char buff2[4];
 	EMGSTGENName(ID, buff2);
-	sprintf_s(buff, 7, "%s%03d", buff2, num);
+	snprintf(buff, 7, "%s%03d", buff2, num);
 }
 
 void RTCC::EMGSTGENName(int ID, char *Buffer)
@@ -34690,43 +34690,43 @@ void RTCC::EMGSTGENName(int ID, char *Buffer)
 	switch (ID)
 	{
 	case RTCC_REFSMMAT_TYPE_CUR:
-		sprintf_s(Buffer, 4, "CUR");
+		snprintf(Buffer, 4, "CUR");
 		break;
 	case RTCC_REFSMMAT_TYPE_PCR:
-		sprintf_s(Buffer, 4, "PCR");
+		snprintf(Buffer, 4, "PCR");
 		break;
 	case RTCC_REFSMMAT_TYPE_TLM:
-		sprintf_s(Buffer, 4, "TLM");
+		snprintf(Buffer, 4, "TLM");
 		break;
 	case RTCC_REFSMMAT_TYPE_OST:
-		sprintf_s(Buffer, 4, "OST");
+		snprintf(Buffer, 4, "OST");
 		break;
 	case RTCC_REFSMMAT_TYPE_MED:
-		sprintf_s(Buffer, 4, "MED");
+		snprintf(Buffer, 4, "MED");
 		break;
 	case RTCC_REFSMMAT_TYPE_DMT:
-		sprintf_s(Buffer, 4, "DMT");
+		snprintf(Buffer, 4, "DMT");
 		break;
 	case RTCC_REFSMMAT_TYPE_DOD:
-		sprintf_s(Buffer, 4, "DOD");
+		snprintf(Buffer, 4, "DOD");
 		break;
 	case RTCC_REFSMMAT_TYPE_LCV:
-		sprintf_s(Buffer, 4, "LCV");
+		snprintf(Buffer, 4, "LCV");
 		break;
 	case RTCC_REFSMMAT_TYPE_AGS:
-		sprintf_s(Buffer, 4, "AGS");
+		snprintf(Buffer, 4, "AGS");
 		break;
 	case RTCC_REFSMMAT_TYPE_DOK:
-		sprintf_s(Buffer, 4, "DOK");
+		snprintf(Buffer, 4, "DOK");
 		break;
 	case RTCC_REFSMMAT_TYPE_LLA:
-		sprintf_s(Buffer, 4, "LLA");
+		snprintf(Buffer, 4, "LLA");
 		break;
 	case RTCC_REFSMMAT_TYPE_LLD:
-		sprintf_s(Buffer, 4, "LLD");
+		snprintf(Buffer, 4, "LLD");
 		break;
 	default:
-		sprintf_s(Buffer, 4, "");
+		Buffer[0] = '\0';
 		break;
 	}
 }
@@ -34808,20 +34808,20 @@ void RTCC::EMGPRINT(std::string source, int i)
 		message.push_back(RTCCONLINEMON.TextBuffer[0] + " BELOW " + RTCCONLINEMON.TextBuffer[1] + " ALTITUDE");
 		if (RTCCONLINEMON.DoubleBuffer[0] >= 0)
 		{
-			sprintf_s(Buffer, "GET = %s LAT = %06.2lf N", RTCCONLINEMON.TextBuffer[2].c_str(), RTCCONLINEMON.DoubleBuffer[0]);
+			snprintf(Buffer, sizeof(Buffer), "GET = %s LAT = %06.2lf N", RTCCONLINEMON.TextBuffer[2].c_str(), RTCCONLINEMON.DoubleBuffer[0]);
 		}
 		else
 		{
-			sprintf_s(Buffer, "GET = %s LAT = %06.2lf S", RTCCONLINEMON.TextBuffer[2].c_str(), abs(RTCCONLINEMON.DoubleBuffer[0]));
+			snprintf(Buffer, sizeof(Buffer), "GET = %s LAT = %06.2lf S", RTCCONLINEMON.TextBuffer[2].c_str(), abs(RTCCONLINEMON.DoubleBuffer[0]));
 		}
 		message.push_back(Buffer);
 		if (RTCCONLINEMON.DoubleBuffer[1] >= 0)
 		{
-			sprintf_s(Buffer, "LON = %06.2lf E", RTCCONLINEMON.DoubleBuffer[1]);
+			snprintf(Buffer, sizeof(Buffer), "LON = %06.2lf E", RTCCONLINEMON.DoubleBuffer[1]);
 		}
 		else
 		{
-			sprintf_s(Buffer, "LON = %06.2lf W", abs(RTCCONLINEMON.DoubleBuffer[1]));
+			snprintf(Buffer, sizeof(Buffer), "LON = %06.2lf W", abs(RTCCONLINEMON.DoubleBuffer[1]));
 		}
 		message.push_back(Buffer);
 		break;
@@ -34832,30 +34832,30 @@ void RTCC::EMGPRINT(std::string source, int i)
 		message.push_back(RTCCONLINEMON.TextBuffer[0] + " MINIMUM EPHEMERIS WAS NOT GENERATED");
 		break;
 	case 14:
-		sprintf_s(Buffer, "%s ORBITAL ELEM. FOR UPDATE NO. %d", RTCCONLINEMON.TextBuffer[0].c_str(), RTCCONLINEMON.IntBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "%s ORBITAL ELEM. FOR UPDATE NO. %d", RTCCONLINEMON.TextBuffer[0].c_str(), RTCCONLINEMON.IntBuffer[0]);
 		message.push_back(Buffer);
-		sprintf_s(Buffer, "A = %.1lf NM MEAN ANOMALY = %.2lf H(AP) = %.0lf", RTCCONLINEMON.DoubleBuffer[0], RTCCONLINEMON.DoubleBuffer[1], RTCCONLINEMON.DoubleBuffer[2]);
+		snprintf(Buffer, sizeof(Buffer), "A = %.1lf NM MEAN ANOMALY = %.2lf H(AP) = %.0lf", RTCCONLINEMON.DoubleBuffer[0], RTCCONLINEMON.DoubleBuffer[1], RTCCONLINEMON.DoubleBuffer[2]);
 		message.push_back(Buffer);
-		sprintf_s(Buffer, "E = %.3lf ARG. PERIGEE = %.2lf H(PER) = %.0lf", RTCCONLINEMON.DoubleBuffer[3], RTCCONLINEMON.DoubleBuffer[4], RTCCONLINEMON.DoubleBuffer[5]);
+		snprintf(Buffer, sizeof(Buffer), "E = %.3lf ARG. PERIGEE = %.2lf H(PER) = %.0lf", RTCCONLINEMON.DoubleBuffer[3], RTCCONLINEMON.DoubleBuffer[4], RTCCONLINEMON.DoubleBuffer[5]);
 		message.push_back(Buffer);
-		sprintf_s(Buffer, "I = %.2lf ARG ASCEND. NODE = %.2lf", RTCCONLINEMON.DoubleBuffer[6], RTCCONLINEMON.DoubleBuffer[7]);
+		snprintf(Buffer, sizeof(Buffer), "I = %.2lf ARG ASCEND. NODE = %.2lf", RTCCONLINEMON.DoubleBuffer[6], RTCCONLINEMON.DoubleBuffer[7]);
 		message.push_back(Buffer);
 		break;
 	case 15:
 		message.push_back(RTCCONLINEMON.TextBuffer[0] + " EPHEMERIS LIMITS " + RTCCONLINEMON.TextBuffer[1] + " TO " + RTCCONLINEMON.TextBuffer[2] + " GMT");
 		break;
 	case 17:
-		sprintf_s(Buffer, "ERROR RETURN FROM MANEUVER INTEGRATOR, ERROR CODE = %d MANEUVER NO. = %d MPT = %s", RTCCONLINEMON.IntBuffer[0], RTCCONLINEMON.IntBuffer[1], RTCCONLINEMON.TextBuffer[0].c_str());
+		snprintf(Buffer, sizeof(Buffer), "ERROR RETURN FROM MANEUVER INTEGRATOR, ERROR CODE = %d MANEUVER NO. = %d MPT = %s", RTCCONLINEMON.IntBuffer[0], RTCCONLINEMON.IntBuffer[1], RTCCONLINEMON.TextBuffer[0].c_str());
 		message.push_back(Buffer);
 		break;
 	case 19:
 		message.push_back(RTCCONLINEMON.TextBuffer[0]);
 		message.push_back(RTCCONLINEMON.TextBuffer[1]);
-		sprintf_s(Buffer, "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m11, RTCCONLINEMON.MatrixBuffer.m12, RTCCONLINEMON.MatrixBuffer.m13);
+		snprintf(Buffer, sizeof(Buffer), "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m11, RTCCONLINEMON.MatrixBuffer.m12, RTCCONLINEMON.MatrixBuffer.m13);
 		message.push_back(Buffer);
-		sprintf_s(Buffer, "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m21, RTCCONLINEMON.MatrixBuffer.m22, RTCCONLINEMON.MatrixBuffer.m23);
+		snprintf(Buffer, sizeof(Buffer), "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m21, RTCCONLINEMON.MatrixBuffer.m22, RTCCONLINEMON.MatrixBuffer.m23);
 		message.push_back(Buffer);
-		sprintf_s(Buffer, "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m31, RTCCONLINEMON.MatrixBuffer.m32, RTCCONLINEMON.MatrixBuffer.m33);
+		snprintf(Buffer, sizeof(Buffer), "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m31, RTCCONLINEMON.MatrixBuffer.m32, RTCCONLINEMON.MatrixBuffer.m33);
 		message.push_back(Buffer);
 		break;
 	case 20:
@@ -34883,7 +34883,7 @@ void RTCC::EMGPRINT(std::string source, int i)
 		message.push_back("RMMASCND CONVERGENCE LIMIT");
 		break;
 	case 31:
-		sprintf_s(Buffer, "%d %s STATION CONTACTS GENERATED", RTCCONLINEMON.IntBuffer[0], RTCCONLINEMON.TextBuffer[0].c_str());
+		snprintf(Buffer, sizeof(Buffer), "%d %s STATION CONTACTS GENERATED", RTCCONLINEMON.IntBuffer[0], RTCCONLINEMON.TextBuffer[0].c_str());
 		message.push_back(Buffer);
 		break;
 	case 32:
@@ -34902,9 +34902,9 @@ void RTCC::EMGPRINT(std::string source, int i)
 		//TBD: EMDGAGSN: Vector order of interpolation has been changed from 8 to NN
 		break;
 	case 37:
-		sprintf_s(Buffer, "TABLED STAR ARC - %.3lf DEGREES", RTCCONLINEMON.DoubleBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "TABLED STAR ARC - %.3lf DEGREES", RTCCONLINEMON.DoubleBuffer[0]);
 		message.push_back(Buffer);
-		sprintf_s(Buffer, "S/C SIGHTING ARC - %.3lf DEGREES", RTCCONLINEMON.DoubleBuffer[1]);
+		snprintf(Buffer, sizeof(Buffer), "S/C SIGHTING ARC - %.3lf DEGREES", RTCCONLINEMON.DoubleBuffer[1]);
 		message.push_back(Buffer);
 		break;
 	case 38:
@@ -34926,7 +34926,7 @@ void RTCC::EMGPRINT(std::string source, int i)
 		message.push_back("ANCHOR VECTOR IS LUNAR SURFACE - NO ELEMENTS CALCULATED");
 		break;
 	case 55:
-		sprintf_s(Buffer, "ERROR %d FROM EMXING", RTCCONLINEMON.IntBuffer[0]);
+		snprintf(Buffer, sizeof(Buffer), "ERROR %d FROM EMXING", RTCCONLINEMON.IntBuffer[0]);
 		message.push_back(Buffer);
 		message.push_back("FOR " + RTCCONLINEMON.TextBuffer[0] + ", "  +RTCCONLINEMON.TextBuffer[1]);
 		break;
@@ -37676,35 +37676,35 @@ RTCC_BMSVPS_1:
 		{
 		case 0:
 			sv = BZSTLM.HighSpeedCMCCSMVector;
-			sprintf_s(Buff, "CCHE");
+			snprintf(Buff, sizeof(Buff), "CCHE");
 			break;
 		case 1:
 			sv = BZSTLM.HighSpeedLGCCSMVector;
-			sprintf_s(Buff, "LCHE");
+			snprintf(Buff, sizeof(Buff), "LCHE");
 			break;
 		case 2:
 			sv = BZSTLM.HighSpeedAGSCSMVector;
-			sprintf_s(Buff, "ACHE");
+			snprintf(Buff, sizeof(Buff), "ACHE");
 			break;
 		case 3:
 			sv = BZSTLM.HighSpeedIUVector;
-			sprintf_s(Buff, "ICHE");
+			snprintf(Buff, sizeof(Buff), "ICHE");
 			break;
 		case 4:
 			sv = BZSTLM.HighSpeedCMCLEMVector;
-			sprintf_s(Buff, "CLHE");
+			snprintf(Buff, sizeof(Buff), "CLHE");
 			break;
 		case 5:
 			sv = BZSTLM.HighSpeedLGCLEMVector;
-			sprintf_s(Buff, "LLHE");
+			snprintf(Buff, sizeof(Buff), "LLHE");
 			break;
 		case 6:
 			sv = BZSTLM.HighSpeedAGSLEMVector;
-			sprintf_s(Buff, "ALHE");
+			snprintf(Buff, sizeof(Buff), "ALHE");
 			break;
 		case 7:
 			sv = BZSTLM.HighSpeedIUVector;
-			sprintf_s(Buff, "ILHE");
+			snprintf(Buff, sizeof(Buff), "ILHE");
 			break;
 		}
 
@@ -37776,7 +37776,7 @@ RTCC_BMSVPS_1:
 		{
 			BZEVLVEC.data[tabid].ID++;
 		}
-		sprintf_s(Buff2, "%s%03d", Buff, BZEVLVEC.data[tabid].ID);
+		snprintf(Buff2, sizeof(Buff2), "%s%03d", Buff, BZEVLVEC.data[tabid].ID);
 		BZEVLVEC.data[tabid].VectorCode.assign(Buff2);
 	}
 	//To usable slot?
@@ -37809,28 +37809,28 @@ RTCC_BMSVPS_1:
 		switch (etabid)
 		{
 		case 0:
-			sprintf_s(Buff, "CCHU");
+			snprintf(Buff, sizeof(Buff), "CCHU");
 			break;
 		case 1:
-			sprintf_s(Buff, "LCHU");
+			snprintf(Buff, sizeof(Buff), "LCHU");
 			break;
 		case 2:
-			sprintf_s(Buff, "ACHU");
+			snprintf(Buff, sizeof(Buff), "ACHU");
 			break;
 		case 3:
-			sprintf_s(Buff, "ICHU");
+			snprintf(Buff, sizeof(Buff), "ICHU");
 			break;
 		case 4:
-			sprintf_s(Buff, "CLHU");
+			snprintf(Buff, sizeof(Buff), "CLHU");
 			break;
 		case 5:
-			sprintf_s(Buff, "LLHU");
+			snprintf(Buff, sizeof(Buff), "LLHU");
 			break;
 		case 6:
-			sprintf_s(Buff, "ALHU");
+			snprintf(Buff, sizeof(Buff), "ALHU");
 			break;
 		case 7:
-			sprintf_s(Buff, "ILHU");
+			snprintf(Buff, sizeof(Buff), "ILHU");
 			break;
 		}
 
@@ -37846,7 +37846,7 @@ RTCC_BMSVPS_1:
 		{
 			BZUSEVEC.data[utabid].ID++;
 		}
-		sprintf_s(Buff2, "%s%03d", Buff, BZUSEVEC.data[utabid].ID);
+		snprintf(Buff2, sizeof(Buff2), "%s%03d", Buff, BZUSEVEC.data[utabid].ID);
 		BZUSEVEC.data[utabid].VectorCode.assign(Buff2);
 
 		RTCCONLINEMON.TextBuffer[0] = BZUSEVEC.data[utabid].VectorCode;
@@ -38536,11 +38536,11 @@ void RTCC::LMXPRNTR(std::string source, int n)
 		break;
 	case 10:
 		message.push_back(RTCCONLINEMON.TextBuffer[0] + " REFSMMAT");
-		sprintf_s(Buffer, "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m11, RTCCONLINEMON.MatrixBuffer.m12, RTCCONLINEMON.MatrixBuffer.m13);
+		snprintf(Buffer, sizeof(Buffer), "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m11, RTCCONLINEMON.MatrixBuffer.m12, RTCCONLINEMON.MatrixBuffer.m13);
 		message.push_back(Buffer);
-		sprintf_s(Buffer, "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m21, RTCCONLINEMON.MatrixBuffer.m22, RTCCONLINEMON.MatrixBuffer.m23);
+		snprintf(Buffer, sizeof(Buffer), "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m21, RTCCONLINEMON.MatrixBuffer.m22, RTCCONLINEMON.MatrixBuffer.m23);
 		message.push_back(Buffer);
-		sprintf_s(Buffer, "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m31, RTCCONLINEMON.MatrixBuffer.m32, RTCCONLINEMON.MatrixBuffer.m33);
+		snprintf(Buffer, sizeof(Buffer), "%+.7lf %+.7lf %+.7lf", RTCCONLINEMON.MatrixBuffer.m31, RTCCONLINEMON.MatrixBuffer.m32, RTCCONLINEMON.MatrixBuffer.m33);
 		message.push_back(Buffer);
 		break;
 	case 11:
@@ -38565,7 +38565,7 @@ void RTCC::EMSGSUPP(int QUEID, int refs, int refs2, unsigned man, bool headsup)
 	//Initialize star table
 	if (QUEID == 0)
 	{
-		ifstream startable(".\\Config\\ProjectApollo\\RTCC\\Star Table.txt");
+		ifstream startable("./Config/ProjectApollo/RTCC/Star Table.txt");
 		std::string line;
 		VECTOR3 temp;
 		unsigned i = 0;
@@ -39276,7 +39276,7 @@ void RTCC::EMMGSTMP()
 				//Not occulated, check trunnion angle
 				S_SM = mul(RM, u);
 				OrbMech::CALCSXA(SMNB, S_SM, TA, SA);
-				//Trunnion angle below 50°?
+				//Trunnion angle below 50ï¿½?
 				if (TA <= 50.0*RAD)
 				{
 					//Found one
@@ -39333,7 +39333,7 @@ void RTCC::EMMGSTMP()
 		EZJGSTTB.Landmark_GET = 0.0;
 		VECTOR3 u = EZJGSTAR[EZGSTMED.G14_Star - 1];
 		char buff[4];
-		sprintf_s(buff, "%03d", EZGSTMED.G14_Star);
+		snprintf(buff, sizeof(buff), "%03d", EZGSTMED.G14_Star);
 		EZJGSTTB.Landmark_SC.assign(buff);
 		EZJGSTTB.Landmark_LOS = u;
 		OrbMech::latlong_from_r(u, EZJGSTTB.Landmark_DEC, EZJGSTTB.Landmark_RA);
@@ -39827,7 +39827,7 @@ void RTCC::EMDGLMST()
 	//Item 3: DKAN
 	if (EZJGSTBL.MODE == 2)
 	{
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.DKAN);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.DKAN);
 		LOSTDisplayBuffer[2].assign(Buffer);
 	}
 	else
@@ -39838,11 +39838,11 @@ void RTCC::EMDGLMST()
 	//Item 4-6: LM Docking Attitude
 	if (EZJGSTBL.MODE == 2)
 	{
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.LM_ATT.x*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.LM_ATT.x*DEG);
 		LOSTDisplayBuffer[3].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.LM_ATT.y*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.LM_ATT.y*DEG);
 		LOSTDisplayBuffer[4].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.LM_ATT.z*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.LM_ATT.z*DEG);
 		LOSTDisplayBuffer[5].assign(Buffer);
 	}
 	else
@@ -39856,11 +39856,11 @@ void RTCC::EMDGLMST()
 	//Item 7-9: LM Docking Attitude
 	if (EZJGSTBL.MODE == 2)
 	{
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.CSM_ATT.x*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.CSM_ATT.x*DEG);
 		LOSTDisplayBuffer[6].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.CSM_ATT.y*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.CSM_ATT.y*DEG);
 		LOSTDisplayBuffer[7].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.CSM_ATT.z*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.CSM_ATT.z*DEG);
 		LOSTDisplayBuffer[8].assign(Buffer);
 	}
 	else
@@ -39927,7 +39927,7 @@ void RTCC::EMDGLMST()
 	//Item 12: OGA
 	if (EZJGSTBL.MODE == 7)
 	{
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.OGA*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.OGA*DEG);
 		LOSTDisplayBuffer[11].assign(Buffer);
 	}
 	else
@@ -39940,7 +39940,7 @@ void RTCC::EMDGLMST()
 	{
 		if (EZJGSTBL.star1 > 0)
 		{
-			sprintf_s(Buffer, "%03d", EZJGSTBL.star1);
+			snprintf(Buffer, sizeof(Buffer), "%03d", EZJGSTBL.star1);
 			LOSTDisplayBuffer[12].assign(Buffer);
 		}
 		else
@@ -39949,7 +39949,7 @@ void RTCC::EMDGLMST()
 		}
 		if (EZJGSTBL.star2 > 0)
 		{
-			sprintf_s(Buffer, "%03d", EZJGSTBL.star2);
+			snprintf(Buffer, sizeof(Buffer), "%03d", EZJGSTBL.star2);
 			LOSTDisplayBuffer[13].assign(Buffer);
 		}
 		else
@@ -39995,17 +39995,17 @@ void RTCC::EMDGLMST()
 	//Item 19-24: Att 1 and 2
 	if (EZJGSTBL.MODE == 4 || EZJGSTBL.MODE == 5 || EZJGSTBL.MODE == 7)
 	{
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.Att1.x*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.Att1.x*DEG);
 		LOSTDisplayBuffer[18].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.Att1.y*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.Att1.y*DEG);
 		LOSTDisplayBuffer[19].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.Att1.z*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.Att1.z*DEG);
 		LOSTDisplayBuffer[20].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.Att2.x*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.Att2.x*DEG);
 		LOSTDisplayBuffer[21].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.Att2.y*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.Att2.y*DEG);
 		LOSTDisplayBuffer[22].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.Att2.z*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.Att2.z*DEG);
 		LOSTDisplayBuffer[23].assign(Buffer);
 	}
 	else
@@ -40049,11 +40049,11 @@ void RTCC::EMDGLMST()
 	//Item 29-30: A2
 	if (EZJGSTBL.MODE == 5 || EZJGSTBL.MODE == 7)
 	{
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.A1_1*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.A1_1*DEG);
 		LOSTDisplayBuffer[26].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.A2_1*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.A2_1*DEG);
 		LOSTDisplayBuffer[28].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.A2_2*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.A2_2*DEG);
 		LOSTDisplayBuffer[29].assign(Buffer);
 	}
 	else
@@ -40063,7 +40063,7 @@ void RTCC::EMDGLMST()
 
 	if (EZJGSTBL.MODE == 4 || EZJGSTBL.MODE == 5 || EZJGSTBL.MODE == 7)
 	{
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.A1_2*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.A1_2*DEG);
 		LOSTDisplayBuffer[27].assign(Buffer);
 	}
 	else
@@ -40074,10 +40074,10 @@ void RTCC::EMDGLMST()
 	//Item 31-32: Detent
 	if (EZJGSTBL.MODE == 4 || EZJGSTBL.MODE == 5 || EZJGSTBL.MODE == 7)
 	{
-		sprintf_s(Buffer, "%d", EZJGSTBL.D1);
+		snprintf(Buffer, sizeof(Buffer), "%d", EZJGSTBL.D1);
 		LOSTDisplayBuffer[30].assign(Buffer);
 
-		sprintf_s(Buffer, "%d", EZJGSTBL.D2);
+		snprintf(Buffer, sizeof(Buffer), "%d", EZJGSTBL.D2);
 		LOSTDisplayBuffer[31].assign(Buffer);
 	}
 	else
@@ -40144,18 +40144,18 @@ void RTCC::EMDGLMST()
 	//Item 51-53: Realign attitude (FDAI)
 	if (EZJGSTBL.showRealign)
 	{
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.GIMB_ANG.x*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.GIMB_ANG.x*DEG);
 		LOSTDisplayBuffer[47].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.GIMB_ANG.y*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.GIMB_ANG.y*DEG);
 		LOSTDisplayBuffer[48].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.GIMB_ANG.z*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.GIMB_ANG.z*DEG);
 		LOSTDisplayBuffer[49].assign(Buffer);
 
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.FDAI_ANG.x*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.FDAI_ANG.x*DEG);
 		LOSTDisplayBuffer[50].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.FDAI_ANG.y*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.FDAI_ANG.y*DEG);
 		LOSTDisplayBuffer[51].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.FDAI_ANG.z*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.FDAI_ANG.z*DEG);
 		LOSTDisplayBuffer[52].assign(Buffer);
 	}
 	else
@@ -40167,11 +40167,11 @@ void RTCC::EMDGLMST()
 	//Item 57-59: Presently stored attitude (MED)
 	if (EZJGSTBL.MODE == 7)
 	{
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.StoredAttMED.x*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.StoredAttMED.x*DEG);
 		LOSTDisplayBuffer[56].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.StoredAttMED.y*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.StoredAttMED.y*DEG);
 		LOSTDisplayBuffer[57].assign(Buffer);
-		sprintf_s(Buffer, "%05.1lf", EZJGSTBL.StoredAttMED.z*DEG);
+		snprintf(Buffer, sizeof(Buffer), "%05.1lf", EZJGSTBL.StoredAttMED.z*DEG);
 		LOSTDisplayBuffer[58].assign(Buffer);
 	}
 	else
@@ -40193,7 +40193,7 @@ void RTCC::EMDGLMST()
 
 			for (unsigned i = 0; i < 9; i++)
 			{
-				sprintf_s(Buffer, "%+010.7lf", refs.REFSMMAT.data[i]);
+				snprintf(Buffer, sizeof(Buffer), "%+010.7lf", refs.REFSMMAT.data[i]);
 				LOSTDisplayBuffer[i + 61].assign(Buffer);
 			}
 		}
@@ -40233,7 +40233,7 @@ void RTCC::EMDGLMST()
 
 			for (unsigned i = 0; i < 9; i++)
 			{
-				sprintf_s(Buffer, "%+010.7lf", refs.REFSMMAT.data[i]);
+				snprintf(Buffer, sizeof(Buffer), "%+010.7lf", refs.REFSMMAT.data[i]);
 				LOSTDisplayBuffer[i + 72].assign(Buffer);
 			}
 		}

@@ -23,7 +23,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 
 #include "nasspdefs.h"
@@ -269,7 +271,7 @@ typedef union {
 		unsigned int FireTJM:1;
 		unsigned int FirePCM:1;
 	} u;
-	unsigned long word;
+	uint32_t word;
 } MainState;
 
 int LES::GetMainState()
@@ -298,7 +300,7 @@ void LES::AddEngines()
 	//
 	// Yes, the jettison engines _are_ supposed to point in different
 	// directions! It's intended to rotate the LES after jettison to
-	// move it away from the Saturn. Angles chosen for 4° thrust vector.
+	// move it away from the Saturn. Angles chosen for 4ï¿½ thrust vector.
 	//
 
 	VECTOR3 m_exhaust_ref1 = _V(sin(30.0*RAD), 0, cos(30.0*RAD));

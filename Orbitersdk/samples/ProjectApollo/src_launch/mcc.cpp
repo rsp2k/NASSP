@@ -22,7 +22,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "soundlib.h"
 #include "apolloguidance.h"
@@ -568,7 +570,7 @@ void MCC::Init(){
 	// MISSION STATE
 	MissionPhase = 0;
 	setState(MMST_PRELAUNCH);
-	// Earth Revolutions count up from 1, 1st Moon Revolution starts at -180° longitude around the time of LOI.
+	// Earth Revolutions count up from 1, 1st Moon Revolution starts at -180ï¿½ longitude around the time of LOI.
 	EarthRev = 1;
 	MoonRev = 0;
 
@@ -2968,46 +2970,46 @@ void MCC::drawPad(bool writetofile){
 			double ss;
 
 			buffer3 = "ENTRY UPDATE\nPREBURN\n";
-			sprintf_s(buffer2, "X%s AREA\nXX%+5.1f DV TO\n", form->Area[0], form->dVTO[0]);
+			snprintf(buffer2, sizeof(buffer2), "X%s AREA\nXX%+5.1f DV TO\n", form->Area[0], form->dVTO[0]);
 			buffer3.append(buffer2);
-			sprintf_s(buffer2, "XXX%03.0f R400K\nXXX%03.0f P400K\nXXX%03.0f Y400K\n", form->Att400K[0].x, form->Att400K[0].y, form->Att400K[0].z);
+			snprintf(buffer2, sizeof(buffer2), "XXX%03.0f R400K\nXXX%03.0f P400K\nXXX%03.0f Y400K\n", form->Att400K[0].x, form->Att400K[0].y, form->Att400K[0].z);
 			buffer3.append(buffer2);
-			sprintf_s(buffer2, "%+07.1f RTGO .05G\n%+06.0f VIO .05G\n", form->RTGO[0], form->VIO[0]);
+			snprintf(buffer2, sizeof(buffer2), "%+07.1f RTGO .05G\n%+06.0f VIO .05G\n", form->RTGO[0], form->VIO[0]);
 			buffer3.append(buffer2);
 			OrbMech::SStoHHMMSS(form->Ret05[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%0d:%02.0f RET .05G\n%+07.2f LAT\n%+07.2f LONG\n", mm, ss, form->Lat[0], form->Lng[0]);
+			snprintf(buffer2, sizeof(buffer2), "XX%0d:%02.0f RET .05G\n%+07.2f LAT\n%+07.2f LONG\n", mm, ss, form->Lat[0], form->Lng[0]);
 			buffer3.append(buffer2);
 			OrbMech::SStoHHMMSS(form->Ret2[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%0d:%02.0f RET .2G\n%+07.1lf DRE (55°) N66\n", mm, ss, form->DRE[0]);
+			snprintf(buffer2, sizeof(buffer2), "XX%0d:%02.0f RET .2G\n%+07.1lf DRE (55ï¿½) N66\n", mm, ss, form->DRE[0]);
 			buffer3.append(buffer2);
 			OrbMech::SStoHHMMSS(form->RetBBO[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%0d:%02.0f RETBBO\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%0d:%02.0f RETBBO\n", mm, ss);
 			buffer3.append(buffer2);
 			OrbMech::SStoHHMMSS(form->RetEBO[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%0d:%02.0f RETEBO\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%0d:%02.0f RETEBO\n", mm, ss);
 			buffer3.append(buffer2);
 			OrbMech::SStoHHMMSS(form->RetDrog[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%0d:%02.0f RETDROG\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%0d:%02.0f RETDROG\n", mm, ss);
 			buffer3.append(buffer2);
-			sprintf_s(buffer2, "POSTBURN\nXXX%03.0f R400K\n%+07.1f RTGO .05G\n%+06.0f VIO .05G\n", form->PB_R400K[0], form->PB_RTGO[0], form->PB_VIO[0]);
+			snprintf(buffer2, sizeof(buffer2), "POSTBURN\nXXX%03.0f R400K\n%+07.1f RTGO .05G\n%+06.0f VIO .05G\n", form->PB_R400K[0], form->PB_RTGO[0], form->PB_VIO[0]);
 			buffer3.append(buffer2);
 			OrbMech::SStoHHMMSS(form->PB_Ret05[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%0d:%02.0f RET .05G\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%0d:%02.0f RET .05G\n", mm, ss);
 			buffer3.append(buffer2);
 			OrbMech::SStoHHMMSS(form->PB_Ret2[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%0d:%02.0f RET .2G\n%+07.1lf DRE +/-100nm N66\n", mm, ss, form->PB_DRE[0]);
+			snprintf(buffer2, sizeof(buffer2), "XX%0d:%02.0f RET .2G\n%+07.1lf DRE +/-100nm N66\n", mm, ss, form->PB_DRE[0]);
 			buffer3.append(buffer2);
 			OrbMech::SStoHHMMSS(form->PB_RetBBO[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%0d:%02.0f RETBBO\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%0d:%02.0f RETBBO\n", mm, ss);
 			buffer3.append(buffer2);
 			OrbMech::SStoHHMMSS(form->PB_RetEBO[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%0d:%02.0f RETEBO\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%0d:%02.0f RETEBO\n", mm, ss);
 			buffer3.append(buffer2);
 			OrbMech::SStoHHMMSS(form->PB_RetDrog[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%0d:%02.0f RETDROG\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%0d:%02.0f RETDROG\n", mm, ss);
 			buffer3.append(buffer2);
 
-			sprintf_s(buffer, "%s", buffer3.c_str());
+			snprintf(buffer, sizeof(buffer), "%s", buffer3.c_str());
 			oapiAnnotationSetText(NHpad, buffer);
 		}
 		break;
@@ -3066,43 +3068,43 @@ void MCC::drawPad(bool writetofile){
 			buffer3 = "LUNAR ENTRY\n";
 
 			OrbMech::format_time_HHHMMSS(tmpbuf, form->GETHorCheck[0]);
-			sprintf_s(buffer2, "%s AREA\nXXX%03.0f R 0.05G\nXXX%03.0f P 0.05G\nXXX%03.0f Y 0.05G\n%s GET HOR CHK\n", form->Area[0], form->Att05[0].x, form->Att05[0].y, form->Att05[0].z, tmpbuf);
+			snprintf(buffer2, sizeof(buffer2), "%s AREA\nXXX%03.0f R 0.05G\nXXX%03.0f P 0.05G\nXXX%03.0f Y 0.05G\n%s GET HOR CHK\n", form->Area[0], form->Att05[0].x, form->Att05[0].y, form->Att05[0].z, tmpbuf);
 			buffer3.append(buffer2);
 
-			sprintf_s(buffer2, "XXX%03.0f P\n%+07.2f LAT N61\n%+07.2f LONG\nXXX%04.1f MAX G\n", form->PitchHorCheck[0], form->Lat[0], form->Lng[0], form->MaxG[0]);
+			snprintf(buffer2, sizeof(buffer2), "XXX%03.0f P\n%+07.2f LAT N61\n%+07.2f LONG\nXXX%04.1f MAX G\n", form->PitchHorCheck[0], form->Lat[0], form->Lng[0], form->MaxG[0]);
 			buffer3.append(buffer2);
 
 			OrbMech::format_time_HHHMMSS(tmpbuf, form->RRT[0]);
-			sprintf_s(buffer2, "%+06.0f V400K N60\n%+07.2f y400K\n%+07.1f RTGO EMS\n%+06.0f VI0\n%s RRT\n", form->V400K[0], form->Gamma400K[0], form->RTGO[0], form->VIO[0], tmpbuf);
+			snprintf(buffer2, sizeof(buffer2), "%+06.0f V400K N60\n%+07.2f y400K\n%+07.1f RTGO EMS\n%+06.0f VI0\n%s RRT\n", form->V400K[0], form->Gamma400K[0], form->RTGO[0], form->VIO[0], tmpbuf);
 			buffer3.append(buffer2);
 
 			OrbMech::SStoHHMMSS(form->RET05[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%02d:%02.0f RET 0.05G\nXXX%04.2f DO\n", mm, ss, form->DO[0]);
+			snprintf(buffer2, sizeof(buffer2), "XX%02d:%02.0f RET 0.05G\nXXX%04.2f DO\n", mm, ss, form->DO[0]);
 			buffer3.append(buffer2);
 
 			OrbMech::SStoHHMMSS(form->RETVCirc[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%02d:%02.0f RET V CIRC\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%02d:%02.0f RET V CIRC\n", mm, ss);
 			buffer3.append(buffer2);
 
 			OrbMech::SStoHHMMSS(form->RETBBO[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%02d:%02.0f RETBBO\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%02d:%02.0f RETBBO\n", mm, ss);
 			buffer3.append(buffer2);
 
 			OrbMech::SStoHHMMSS(form->RETEBO[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%02d:%02.0f RETEBO\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%02d:%02.0f RETEBO\n", mm, ss);
 			buffer3.append(buffer2);
 
 			OrbMech::SStoHHMMSS(form->RETDRO[0], hh, mm, ss);
-			sprintf_s(buffer2, "XX%02d:%02.0f RETDRO\n", mm, ss);
+			snprintf(buffer2, sizeof(buffer2), "XX%02d:%02.0f RETDRO\n", mm, ss);
 			buffer3.append(buffer2);
 
-			sprintf_s(buffer2, "XXXX%02d SXTS\n%+06.1f0 SFT\n%+05.1f00 TRN\nXXX%03d BSS\nXX%+05.1f SPA\nXXX%+04.1f SXP\n", form->SXTS[0], form->SFT[0], form->TRN[0], form->BSS[0], form->SPA[0], form->SXP[0]);
+			snprintf(buffer2, sizeof(buffer2), "XXXX%02d SXTS\n%+06.1f0 SFT\n%+05.1f00 TRN\nXXX%03d BSS\nXX%+05.1f SPA\nXXX%+04.1f SXP\n", form->SXTS[0], form->SFT[0], form->TRN[0], form->BSS[0], form->SPA[0], form->SXP[0]);
 			buffer3.append(buffer2);
 
-			sprintf_s(buffer2, "XXXX%s LIFT VECTOR\nRemarks:\n%s", form->LiftVector[0], form->remarks[0]);
+			snprintf(buffer2, sizeof(buffer2), "XXXX%s LIFT VECTOR\nRemarks:\n%s", form->LiftVector[0], form->remarks[0]);
 			buffer3.append(buffer2);
 
-			sprintf_s(buffer, "%s", buffer3.c_str());
+			snprintf(buffer, sizeof(buffer), "%s", buffer3.c_str());
 			oapiAnnotationSetText(NHpad, buffer);
 		}
 		break;
@@ -3119,19 +3121,19 @@ void MCC::drawPad(bool writetofile){
 			OrbMech::format_time_HHHMMSS(tmpbuf, form->TB6P);
 			OrbMech::SStoHHMMSS(form->BurnTime, hh, mm, ss);
 
-			sprintf_s(buffer2, "%s TB6p\nXXX%03.0f R\nXXX%03.0f P TLI\nXXX%03.0f Y\nXXX%d:%02.0f BT\n%07.1f DVC\n%+05.0f VI\nXXX%03.0f R\nXXX%03.0f P SEP\nXXX%03.0f Y\n", tmpbuf, form->IgnATT.x, form->IgnATT.y, form->IgnATT.z, mm, ss, form->dVC, form->VI, form->SepATT.x, form->SepATT.y, form->SepATT.z);
+			snprintf(buffer2, sizeof(buffer2), "%s TB6p\nXXX%03.0f R\nXXX%03.0f P TLI\nXXX%03.0f Y\nXXX%d:%02.0f BT\n%07.1f DVC\n%+05.0f VI\nXXX%03.0f R\nXXX%03.0f P SEP\nXXX%03.0f Y\n", tmpbuf, form->IgnATT.x, form->IgnATT.y, form->IgnATT.z, mm, ss, form->dVC, form->VI, form->SepATT.x, form->SepATT.y, form->SepATT.z);
 			buffer3.append(buffer2);
 
 			if (form->type == 2)
 			{
-				sprintf_s(buffer2, "XXX%03.0f R\nXXX%03.0f P EXTRACTION\nXXX%03.0f Y\n", form->ExtATT.x, form->ExtATT.y, form->ExtATT.z);
+				snprintf(buffer2, sizeof(buffer2), "XXX%03.0f R\nXXX%03.0f P EXTRACTION\nXXX%03.0f Y\n", form->ExtATT.x, form->ExtATT.y, form->ExtATT.z);
 				buffer3.append(buffer2);
 			}
 
-			sprintf_s(buffer2, "Remarks: %s", form->remarks);
+			snprintf(buffer2, sizeof(buffer2), "Remarks: %s", form->remarks);
 			buffer3.append(buffer2);
 			
-			sprintf_s(buffer, "%s", buffer3.c_str());
+			snprintf(buffer, sizeof(buffer), "%s", buffer3.c_str());
 			oapiAnnotationSetText(NHpad, buffer);
 		}
 	break;
@@ -3170,11 +3172,11 @@ void MCC::drawPad(bool writetofile){
 			}
 			else if (form->type == 4)
 			{
-				sprintf(buffer, "%s180°: %d:%02d:%02.0f\n", buffer, hh, mm, ss);
+				sprintf(buffer, "%s180ï¿½: %d:%02d:%02.0f\n", buffer, hh, mm, ss);
 			}
 			else
 			{
-				sprintf(buffer, "%s150°: %d:%02d:%02.0f\n", buffer, hh, mm, ss);
+				sprintf(buffer, "%s150ï¿½: %d:%02d:%02.0f\n", buffer, hh, mm, ss);
 			}
 
 			OrbMech::SStoHHMMSS(form->AOSGET, hh, mm, ss);
@@ -3224,7 +3226,7 @@ void MCC::drawPad(bool writetofile){
 		else if (form->type == 5)
 		{
 			OrbMech::SStoHHMMSS(form->PMGET, hh, mm, ss);
-			sprintf(buffer, "%s180°: %d:%02d:%02.0f\n", buffer, hh, mm, ss);
+			sprintf(buffer, "%s180ï¿½: %d:%02d:%02.0f\n", buffer, hh, mm, ss);
 			OrbMech::SStoHHMMSS(form->AOSGET2, hh, mm, ss);
 			sprintf(buffer, "%sAOS WITH TEI: %d:%02d:%02.0f\n", buffer, hh, mm, ss);
 			OrbMech::SStoHHMMSS(form->AOSGET, hh, mm, ss);
@@ -3267,7 +3269,7 @@ void MCC::drawPad(bool writetofile){
 			else
 			{
 				OrbMech::SStoHHMMSS(form->T2[i], hh, mm, ss);
-				sprintf(buffer, "%sT2 %03d:%02d:%02.f (35°)\n", buffer, hh, mm, ss);
+				sprintf(buffer, "%sT2 %03d:%02d:%02.f (35ï¿½)\n", buffer, hh, mm, ss);
 			}
 
 
@@ -3648,7 +3650,7 @@ void MCC::drawPad(bool writetofile){
 		OrbMech::SStoHHMMSS(form->GET_Day, hh1, mm1, ss1, 0.01);
 		OrbMech::SStoHHMMSS(form->GET_Night, hh2, mm2, ss2, 0.01);
 
-		sprintf_s(buffer, "RETRO ORIENTATION\nMODE A: DAY\nHRS %05d\nMIN %05d\nSEC %06.2f\nR %06.2lf\nP %06.2lf\nY %06.2lf\nMODE B: NIGHT\nHRS %05d\nMIN %05d\nSEC %06.2f\nR %06.2lf\nP %06.2lf\nY %06.2lf",
+		snprintf(buffer, sizeof(buffer), "RETRO ORIENTATION\nMODE A: DAY\nHRS %05d\nMIN %05d\nSEC %06.2f\nR %06.2lf\nP %06.2lf\nY %06.2lf\nMODE B: NIGHT\nHRS %05d\nMIN %05d\nSEC %06.2f\nR %06.2lf\nP %06.2lf\nY %06.2lf",
 			hh1, mm1, ss1, form->RetroAtt_Day.x, form->RetroAtt_Day.y, form->RetroAtt_Day.z, hh2, mm2, ss2, form->RetroAtt_Night.x, form->RetroAtt_Night.y, form->RetroAtt_Night.z);
 
 		oapiAnnotationSetText(NHpad, buffer);

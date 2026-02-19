@@ -35,7 +35,9 @@ typedef unsigned long *DWORD_PTR;
 
 // X15 direct sound include to add landing sound
 
+#ifdef DIRECTSOUNDENABLED
 #include "dsound.h"
+#endif
 
 // MODIF x15  managing landing sound
 
@@ -83,12 +85,14 @@ protected:
 	int    mandatory ;
 	
 	SoundLib soundlib;
+#ifdef DIRECTSOUNDENABLED
 	LPDIRECTSOUND8  m_pDS;
 	LPDIRECTSOUNDBUFFER pDSBPrimary;
     LPDIRECTSOUNDBUFFER* apDSBuffer;
 
     VOID*   pDSLockedBuffer     ;
     DWORD   dwDSLockedBufferSize;
+#endif
 
 
 };

@@ -25,7 +25,9 @@
 // This is an abbreviated ST-124 IMU for the launch vehicle's use.
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "papi.h"
 #include "iu.h"
@@ -380,7 +382,7 @@ typedef union
 		unsigned Caged:1;
 		unsigned Failed:1;
 	} u;
-	unsigned long word;
+	uint32_t word;
 } IMUState;
 
 void LVIMU::LoadState(FILEHANDLE scn)

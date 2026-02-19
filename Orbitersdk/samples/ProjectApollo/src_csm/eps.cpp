@@ -22,7 +22,9 @@ See http://nassp.sourceforge.net/license/ for more details.
 
 **************************************************************************/
 
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include <stdio.h>
 

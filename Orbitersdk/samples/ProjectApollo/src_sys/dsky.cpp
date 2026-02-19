@@ -134,7 +134,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "stdio.h"
 #include "math.h"
@@ -262,7 +264,7 @@ void DSKY::Timestep(double simt)
 	{
 		FirstTimeStep = false;
 		soundlib.LoadSound(Sclick, BUTTON_SOUND);
-		FILEHANDLE DSKYOutConfig = oapiOpenFile("ProjectApollo\\DSKYOut.cfg", FILE_IN_ZEROONFAIL, CONFIG);
+		FILEHANDLE DSKYOutConfig = oapiOpenFile("ProjectApollo/DSKYOut.cfg", FILE_IN_ZEROONFAIL, CONFIG);
 		if (DSKYOutConfig) {
 			oapiReadItem_bool(DSKYOutConfig, "ENABLED", DSKYOutEnabled);
 			oapiReadItem_string(DSKYOutConfig, "IP", DSKYOutIp);
@@ -974,7 +976,7 @@ typedef union
 		unsigned ELOff:1;
 		unsigned PrioDispLight:1;
 	} u;
-	unsigned long word;
+	uint32_t word;
 } DSKYState;
 
 void DSKY::SaveState(FILEHANDLE scn, char *start_str, char *end_str)

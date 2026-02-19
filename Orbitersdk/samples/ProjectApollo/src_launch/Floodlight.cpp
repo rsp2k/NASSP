@@ -25,7 +25,9 @@
 #define ORBITER_MODULE
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "stdio.h"
 #include "math.h"
@@ -91,7 +93,7 @@ void Floodlight::clbkSetClassCaps(FILEHANDLE cfg) {
     ClearExhaustRefs();
     ClearAttExhaustRefs();
 
-	tex = oapiRegisterExhaustTexture("ProjectApollo\\Floodlight");
+	tex = oapiRegisterExhaustTexture("ProjectApollo/Floodlight");
 	ph = CreatePropellantResource(100.0);
 	th = CreateThruster (_V(0, 0, 0), _V(0, 0, -1), 0.0 , ph);
 	SetThrusterLevel(th, 1.0);

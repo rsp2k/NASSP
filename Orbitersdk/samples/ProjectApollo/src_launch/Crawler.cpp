@@ -25,7 +25,9 @@
 #define ORBITER_MODULE
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 
 #include "stdio.h"
@@ -131,7 +133,7 @@ void Crawler::clbkSetClassCaps(FILEHANDLE cfg) {
 
 	// Front cabin panel
 	VECTOR3 meshoffset = _V(16.366, 4.675, 19.812);
-    meshidxPanel = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Crawler_centerpanel"), &meshoffset);
+    meshidxPanel = AddMesh(oapiLoadMeshGlobal("ProjectApollo/Crawler_centerpanel"), &meshoffset);
 	SetMeshVisibilityMode(meshidxPanel, MESHVIS_ALWAYS);
 
     // Speed indicator
@@ -156,7 +158,7 @@ void Crawler::clbkSetClassCaps(FILEHANDLE cfg) {
 
 	// Rear cabin panel
 	meshoffset = _V(-15.057, 4.675, -15.298);
-    meshidxPanelReverse = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Crawler_centerpanel_reverse"), &meshoffset);
+    meshidxPanelReverse = AddMesh(oapiLoadMeshGlobal("ProjectApollo/Crawler_centerpanel_reverse"), &meshoffset);
 	SetMeshVisibilityMode(meshidxPanelReverse, MESHVIS_ALWAYS);
 
     // Speed indicator (reverse)
@@ -181,11 +183,11 @@ void Crawler::clbkSetClassCaps(FILEHANDLE cfg) {
 
 	// Crawler
 	meshoffset = _V(0.767, 3.387, 2.534);
-    meshidxCrawler = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Crawler_Mainbody"), &meshoffset);
+    meshidxCrawler = AddMesh(oapiLoadMeshGlobal("ProjectApollo/Crawler_Mainbody"), &meshoffset);
 	SetMeshVisibilityMode(meshidxCrawler, MESHVIS_ALWAYS);
 
 	// Tracks
-	MESHHANDLE track = oapiLoadMeshGlobal("ProjectApollo\\Crawler_drivetrucks");
+	MESHHANDLE track = oapiLoadMeshGlobal("ProjectApollo/Crawler_drivetrucks");
 	meshoffset = _V(14.539, 1.765, 15.512);
     meshidxTruck1 = AddMesh(track, &meshoffset);
 	SetMeshVisibilityMode(meshidxTruck1, MESHVIS_ALWAYS);
@@ -488,42 +490,42 @@ int Crawler::clbkConsumeDirectKey(char *kstate) {
 	if (KEYDOWN(kstate, OAPI_KEY_NUMPAD4)) {
 		DelMesh(panelMeshidx);
 		panelMeshoffset.x += step; 
-	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Crawler_drivetrucks"), &panelMeshoffset);
+	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo/Crawler_drivetrucks"), &panelMeshoffset);
 		SetMeshVisibilityMode(panelMeshidx, MESHVIS_ALWAYS);
 		RESETKEY(kstate, OAPI_KEY_NUMPAD4);
 	}
 	if (KEYDOWN(kstate, OAPI_KEY_NUMPAD6)) {
 		DelMesh(panelMeshidx);
 		panelMeshoffset.x -= step; 
-	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Crawler_drivetrucks"), &panelMeshoffset);
+	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo/Crawler_drivetrucks"), &panelMeshoffset);
 		SetMeshVisibilityMode(panelMeshidx, MESHVIS_ALWAYS);
 		RESETKEY(kstate, OAPI_KEY_NUMPAD6);
 	}
 	if (KEYDOWN(kstate, OAPI_KEY_NUMPAD8)) {
 		DelMesh(panelMeshidx);
 		panelMeshoffset.y += step; 
-	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Crawler_drivetrucks"), &panelMeshoffset);
+	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo/Crawler_drivetrucks"), &panelMeshoffset);
 		SetMeshVisibilityMode(panelMeshidx, MESHVIS_ALWAYS);
 		RESETKEY(kstate, OAPI_KEY_NUMPAD8);
 	}
 	if (KEYDOWN(kstate, OAPI_KEY_NUMPAD2)) {
 		DelMesh(panelMeshidx);
 		panelMeshoffset.y -= step; 
-	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Crawler_drivetrucks"), &panelMeshoffset);
+	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo/Crawler_drivetrucks"), &panelMeshoffset);
 		SetMeshVisibilityMode(panelMeshidx, MESHVIS_ALWAYS);
 		RESETKEY(kstate, OAPI_KEY_NUMPAD2);
 	}
 	if (KEYDOWN(kstate, OAPI_KEY_NUMPAD1)) {
 		DelMesh(panelMeshidx);
 		panelMeshoffset.z += step; 
-	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Crawler_drivetrucks"), &panelMeshoffset);
+	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo/Crawler_drivetrucks"), &panelMeshoffset);
 		SetMeshVisibilityMode(panelMeshidx, MESHVIS_ALWAYS);
 		RESETKEY(kstate, OAPI_KEY_NUMPAD1);
 	}
 	if (KEYDOWN(kstate, OAPI_KEY_NUMPAD3)) {
 		DelMesh(panelMeshidx);
 		panelMeshoffset.z -= step; 
-	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\Crawler_drivetrucks"), &panelMeshoffset);
+	    panelMeshidx = AddMesh(oapiLoadMeshGlobal("ProjectApollo/Crawler_drivetrucks"), &panelMeshoffset);
 		SetMeshVisibilityMode(panelMeshidx, MESHVIS_ALWAYS);
 		RESETKEY(kstate, OAPI_KEY_NUMPAD3);
 	}

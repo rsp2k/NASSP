@@ -25,7 +25,9 @@
 #define ORBITER_MODULE
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "nasspsound.h"
 #include "soundlib.h"
@@ -46,8 +48,8 @@
 HINSTANCE g_hDLL;
 char trace_file[] = "ProjectApollo ML.log";
 
-const static char* MESHNAME_MOBILE_LAUNCHER = "ProjectApollo\\Saturn5ML";
-const static char* MESHNAME_ML_MILKSTOOL = "ProjectApollo\\Saturn1bML";
+const static char* MESHNAME_MOBILE_LAUNCHER = "ProjectApollo/Saturn5ML";
+const static char* MESHNAME_ML_MILKSTOOL = "ProjectApollo/Saturn1bML";
 
 // States
 #define STATE_VABBUILD		   -2
@@ -178,7 +180,7 @@ void ML::clbkSetClassCaps(FILEHANDLE cfg) {
 
 	VECTOR3 meshoffset = _V(0,0,0);
 	meshindexML = AddMesh(oapiLoadMeshGlobal(IsSaturnV ? MESHNAME_MOBILE_LAUNCHER : MESHNAME_ML_MILKSTOOL), &meshoffset);
-    //meshindexML = AddMesh(oapiLoadMeshGlobal("ProjectApollo\\LUT"), &meshoffset);
+    //meshindexML = AddMesh(oapiLoadMeshGlobal("ProjectApollo/LUT"), &meshoffset);
 	SetMeshVisibilityMode(meshindexML, MESHVIS_ALWAYS);
 
 	DefineAnimations();

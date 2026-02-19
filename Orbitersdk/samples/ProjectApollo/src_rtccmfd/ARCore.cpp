@@ -509,7 +509,7 @@ int AR_GCore::MPTTrajectoryUpdate(VESSEL *ves, bool csm)
 		rtcc->BZUSEVEC.data[id].LandingSiteIndicator = false;
 	}
 	char Buff[16];
-	sprintf_s(Buff, "API%c%03d", letter, rtcc->BZUSEVEC.data[id].ID);
+	snprintf(Buff, sizeof(Buff), "API%c%03d", letter, rtcc->BZUSEVEC.data[id].ID);
 	rtcc->BZUSEVEC.data[id].VectorCode.assign(Buff);
 	return 0;
 }
@@ -1218,7 +1218,7 @@ void ARCore::UpdateGRRTime(VESSEL *v)
 	double ss;
 	char Buff[128];
 	OrbMech::SStoHHMMSS(T_L, hh, mm, ss, 0.01);
-	sprintf_s(Buff, "P12,IU1,%d:%d:%.2lf,%.3lf;", hh, mm, ss, Azi*DEG);
+	snprintf(Buff, sizeof(Buff), "P12,IU1,%d:%d:%.2lf,%.3lf;", hh, mm, ss, Azi*DEG);
 	GC->rtcc->GMGMED(Buff);
 }
 
@@ -1985,7 +1985,7 @@ void ARCore::ErasableMemoryFileRead()
 	std::ifstream file;
 	std::string line;
 
-	file.open(".\\Config\\ProjectApollo\\RTCC\\EMPs\\" + EMPFile + ".txt");
+	file.open("./Config/ProjectApollo/RTCC/EMPs/" + EMPFile + ".txt");
 
 	if (file.is_open() == false)
 	{
@@ -2029,7 +2029,7 @@ void ARCore::ErasableMemoryFileLoad(int blocknum)
 
 	if (EMPUplinkNumber <= 0) return;
 
-	file.open(".\\Config\\ProjectApollo\\RTCC\\EMPs\\" + EMPFile + ".txt");
+	file.open("./Config/ProjectApollo/RTCC/EMPs/" + EMPFile + ".txt");
 
 	if (file.is_open() == false)
 	{
@@ -5729,7 +5729,7 @@ int ARCore::subThread()
 
 			while (getline(medinputfile, line))
 			{
-				sprintf_s(GC->rtcc->RTCCMEDBUFFER, 256, line.c_str());
+				snprintf(GC->rtcc->RTCCMEDBUFFER, 256, line.c_str());
 				GC->rtcc->GMGMED(GC->rtcc->RTCCMEDBUFFER);
 			}
 		}

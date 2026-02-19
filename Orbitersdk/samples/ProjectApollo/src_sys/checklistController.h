@@ -43,7 +43,9 @@
 #include <deque>
 #include <string>
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include "nasspdefs.h"
 #include "connector.h"

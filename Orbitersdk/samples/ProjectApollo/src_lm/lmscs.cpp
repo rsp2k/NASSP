@@ -23,7 +23,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include <stdio.h>
 #include <math.h>
@@ -392,7 +394,7 @@ void ATCA::Timestep(double simt, double simdt) {
 		//Attitude Error Limiter
 		if (!K14)
 		{
-			//Limits attitude rate to 5.0°/s
+			//Limits attitude rate to 5.0ï¿½/s
 			if (K11)
 			{
 				Limiter(V_atterr.z, atterr_limit_dsc_ry);
@@ -405,7 +407,7 @@ void ATCA::Timestep(double simt, double simdt) {
 
 		if (!K15)
 		{
-			//Limits attitude rate to 10.0°/s
+			//Limits attitude rate to 10.0ï¿½/s
 			if (K12)
 			{
 				Limiter(V_atterr.y, atterr_limit_dsc_p);
@@ -418,7 +420,7 @@ void ATCA::Timestep(double simt, double simdt) {
 
 		if (!K16)
 		{
-			//Limits attitude rate to 5.0°/s
+			//Limits attitude rate to 5.0ï¿½/s
 			if (K13)
 			{
 				Limiter(V_atterr.x, atterr_limit_dsc_ry);
@@ -1028,7 +1030,7 @@ void ATCA::Timestep(double simt, double simdt) {
 			// New fire request
 			jet_start[x] = simt;
 			jet_stop[x] = 0;
-			//sprintf_s(Buffer, "Start %lf %d", jet_start[x], x);
+			//snprintf(Buffer, sizeof(Buffer), "Start %lf %d", jet_start[x], x);
 			//oapiWriteLog(Buffer);
 		}
 		else if (jet_request[x] == 0 && jet_last_request[x] == 1) {
@@ -1039,7 +1041,7 @@ void ATCA::Timestep(double simt, double simdt) {
 			{
 				jet_stop[x] = jet_start[x] + 0.013;
 			}
-			//sprintf_s(Buffer, "Stop %lf %d", jet_stop[x], x);
+			//snprintf(Buffer, sizeof(Buffer), "Stop %lf %d", jet_stop[x], x);
 			//oapiWriteLog(Buffer);
 		}
 		jet_last_request[x] = jet_request[x]; // Keep track of changes
@@ -1948,7 +1950,7 @@ void GASTA::Timestep(double simt)
 		gasta_att.x = atan2(sin(imu_att.z), cos(imu_att.z)*cos(imu_att.x));
 	}
 
-	//Map angles between 0° and 360°, just to be sure
+	//Map angles between 0ï¿½ and 360ï¿½, just to be sure
 	if (gasta_att.x < 0)
 	{
 		gasta_att.x += PI2;

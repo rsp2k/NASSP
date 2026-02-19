@@ -65,7 +65,7 @@ bool RTCC::CalculationMTP_C_PRIME(int fcn, LPVOID &pad, char * upString, char * 
 
 		OrbMech::SStoHHMMSS(LaunchMJD*3600.0, hh, mm, ss, 0.01);
 
-		sprintf_s(Buff, "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P10,CSM,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 
 		//P12: CSM GRR and Azimuth
@@ -74,16 +74,16 @@ bool RTCC::CalculationMTP_C_PRIME(int fcn, LPVOID &pad, char * upString, char * 
 		double Azi = lvdc->Azimuth*DEG;
 		double T_GRR = lvdc->T_L;
 
-		sprintf_s(Buff, "P12,CSM,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
+		snprintf(Buff, sizeof(Buff), "P12,CSM,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
 		GMGMED(Buff);
 
 		//P15: CMC clock zero
-		sprintf_s(Buff, "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
+		snprintf(Buff, sizeof(Buff), "P15,AGC,%d:%d:%.2lf;", hh, mm, ss);
 		GMGMED(Buff);
 
 		//P12: IU GRR and Azimuth
 		OrbMech::SStoHHMMSS(T_GRR, hh, mm, ss, 0.01);
-		sprintf_s(Buff, "P12,IU1,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
+		snprintf(Buff, sizeof(Buff), "P12,IU1,%d:%d:%.2lf,%.2lf;", hh, mm, ss, Azi);
 		GMGMED(Buff);
 
 		//Get actual liftoff REFSMMAT from telemetry
@@ -94,7 +94,7 @@ bool RTCC::CalculationMTP_C_PRIME(int fcn, LPVOID &pad, char * upString, char * 
 		GMGMED("G00,CSM,TLM,CSM,CUR;");
 
 		//F62: Interpolate SFP
-		sprintf_s(Buff, "F62,,1,%.3lf;", Azi);
+		snprintf(Buff, sizeof(Buff), "F62,,1,%.3lf;", Azi);
 		GMGMED(Buff);
 	}
 	break;
@@ -280,7 +280,7 @@ bool RTCC::CalculationMTP_C_PRIME(int fcn, LPVOID &pad, char * upString, char * 
 		//Set anchor vector time to 0, so that no trajectory updates are done anymore
 		EZANCHR1.AnchorVectors[9].Vector.GMT = 0.0;
 
-		sprintf(form->remarks, "TLI 10-minute abort pitch, 199°");
+		sprintf(form->remarks, "TLI 10-minute abort pitch, 199ï¿½");
 	}
 	break;
 	case 6: //TLI Evaluation
@@ -1784,7 +1784,7 @@ bool RTCC::CalculationMTP_C_PRIME(int fcn, LPVOID &pad, char * upString, char * 
 		//Calculate corridor control burn
 		EntryTargeting(&entopt, &res);
 
-		//If time to EI is more than 24 hours and the splashdown longitude is not within 2° of desired, then perform a longitude control burn
+		//If time to EI is more than 24 hours and the splashdown longitude is not within 2ï¿½ of desired, then perform a longitude control burn
 		if (MCCtime < calcParams.EI - 24.0*3600.0 && abs(res.longitude - entopt.lng) > 2.0*RAD)
 		{
 			entopt.type = 1;

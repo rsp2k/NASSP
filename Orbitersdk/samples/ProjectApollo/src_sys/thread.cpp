@@ -26,6 +26,10 @@
 #ifdef _WIN32
 #include <windows.h>
 #endif
+#include <chrono>
+#ifndef _WIN32
+#include <pthread.h>
+#endif
 
 KillableWorker::~KillableWorker() {
     Kill();
@@ -46,14 +50,22 @@ void KillableWorker::Start(std::function<void()>f) {
 // native thread API to do it
 void KillableWorker::Kill() {
     if (m_running) {
+        m_cancel_requested.store(true);
+        // Give the thread a brief window to notice the cancellation flag
+        auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(100);
+        while (m_running && std::chrono::steady_clock::now() < deadline) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+        if (m_running) {
+            // Thread didn't exit cooperatively -- force termination
 #ifdef _WIN32
-        DWORD exitcode = 0;
-        TerminateThread(m_thread.native_handle(), exitcode);
+            TerminateThread(m_thread.native_handle(), 0);
 #else
-#error Need to implement KillableWorker::Kill for this platform
+            pthread_cancel(m_thread.native_handle());
 #endif
+        }
         m_running = false;
     }
-    if(m_thread.joinable())
+    if (m_thread.joinable())
         m_thread.detach();
 }

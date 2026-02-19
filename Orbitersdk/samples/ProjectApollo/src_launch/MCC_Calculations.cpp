@@ -529,7 +529,7 @@ int MCC_Calculations::SPSRCSDecision(double a, VECTOR3 dV_LVLH)
 
 bool MCC_Calculations::REFSMMATDecision(VECTOR3 Att)
 {
-	if (cos(Att.z) > 0.5) //Yaw between 300° and 60°
+	if (cos(Att.z) > 0.5) //Yaw between 300ï¿½ and 60ï¿½
 	{
 		return true;
 	}
@@ -603,7 +603,7 @@ void MCC_Calculations::PrelaunchMissionInitialization()
 	char Buff[128];
 
 	//P80 MED: mission initialization
-	sprintf_s(Buff, "P80,1,CSM,%d,%d,%d;", pRTCC->GZGENCSN.MonthofLiftoff, pRTCC->GZGENCSN.DayofLiftoff, pRTCC->GZGENCSN.Year);
+	snprintf(Buff, sizeof(Buff), "P80,1,CSM,%d,%d,%d;", pRTCC->GZGENCSN.MonthofLiftoff, pRTCC->GZGENCSN.DayofLiftoff, pRTCC->GZGENCSN.Year);
 	pRTCC->GMGMED(Buff);
 }
 
@@ -666,7 +666,7 @@ void MCC_Calculations::DMissionRendezvousPlan(SV sv_A0, double &t_TPI0)
 	//Step 3: Insertion is 111:42 minutes after Phasing
 	pRTCC->calcParams.Insertion = pRTCC->calcParams.Phasing + 111.0*60.0 + 42.0;
 
-	//Step 4: CSI is two minutes (rounded) after 5° AOS of the TAN pass
+	//Step 4: CSI is two minutes (rounded) after 5ï¿½ AOS of the TAN pass
 	double CSI_guess, lat_TAN, lng_TAN, AOS_TAN, LOS_TAN;
 	lat_TAN = groundstations[13][0];
 	lng_TAN = groundstations[13][1];

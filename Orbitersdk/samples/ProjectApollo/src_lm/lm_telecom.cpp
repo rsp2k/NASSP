@@ -23,7 +23,9 @@
   **************************************************************************/
 
 // To force orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 #include <stdio.h>
 #include <math.h>
@@ -622,13 +624,13 @@ void LM_PCM::perform_io(double simt){
 				long errnumber = WSAGetLastError();
 				switch(errnumber){
 					// KNOWN CODES that we can ignore
-					case 10035: // Operation Would Block
+					case WSAEWOULDBLOCK: // Operation Would Block
 						// We can ignore this entirely. It's not an error.
 						break;
 
-					case 10038: // Socket isn't a socket
-					case 10053: // Software caused connection abort
-					case 10054: // Connection reset by peer
+					case WSAENOTSOCK: // Socket isn't a socket
+					case WSAECONNABORTED: // Software caused connection abort
+					case WSAECONNRESET: // Connection reset by peer
 						closesocket(AcceptSocket);
 						conn_state = 1; // Accept another
 						uplink_state = 0; rx_offset = 0;
@@ -653,13 +655,13 @@ void LM_PCM::perform_io(double simt){
 				long errnumber = WSAGetLastError();
 				switch(errnumber){
 					// KNOWN CODES that we can ignore
-					case 10035: // Operation Would Block
+					case WSAEWOULDBLOCK: // Operation Would Block
 						// We can ignore this entirely. It's not an error.
 						break;
 
-					case 10053: // Software caused connection abort
-					case 10038: // Socket isn't a socket
-					case 10054: // Connection reset by peer
+					case WSAECONNABORTED: // Software caused connection abort
+					case WSAENOTSOCK: // Socket isn't a socket
+					case WSAECONNRESET: // Connection reset by peer
 						closesocket(AcceptSocket);
 						conn_state = 1; // Accept another
 						uplink_state = 0; rx_offset = 0;
@@ -2932,7 +2934,7 @@ void LEM_SteerableAnt::Timestep(double simdt){
 
 	//sprintf(oapiDebugString(), "%f %f %f %f", HornSignalStrength[0], HornSignalStrength[1], HornSignalStrength[2], HornSignalStrength[3]);
 
-	//sprintf(oapiDebugString(), "Relative Angle: %f°, SignalStrength: %f", (relang[0]+ relang[1]+ relang[2]+ relang[3])/4*DEG, SignalStrength);
+	//sprintf(oapiDebugString(), "Relative Angle: %fï¿½, SignalStrength: %f", (relang[0]+ relang[1]+ relang[2]+ relang[3])/4*DEG, SignalStrength);
 	// sprintf(oapiDebugString(),"SBand Antenna Temp: %f AH %f",antenna.Temp,antheater.pumping);
 
 

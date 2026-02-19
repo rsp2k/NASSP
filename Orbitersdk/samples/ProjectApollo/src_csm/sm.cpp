@@ -23,7 +23,9 @@
   **************************************************************************/
 
 // To force Orbitersdk.h to use <fstream> in any compiler version
+#ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
+#endif
 #include "Orbitersdk.h"
 
 #include "nasspdefs.h"
@@ -850,7 +852,7 @@ typedef union {
 		unsigned int SMBusBPowered : 1;
 		unsigned int showSIMBay : 1;
 	} u;
-	unsigned long word;
+	uint32_t word;
 } MainState;
 
 int SM::GetMainState()

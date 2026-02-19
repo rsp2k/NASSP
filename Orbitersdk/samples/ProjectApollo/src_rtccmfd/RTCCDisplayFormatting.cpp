@@ -187,7 +187,7 @@ namespace rtcc
 	void RTCCDynamicDisplayData::DFLDouble(RTCCDisplay &disp, unsigned num, double val, const char* format, int x, int y, oapi::Sketchpad::TAlign_horizontal align) const
 	{
 		char Buff[64];
-		sprintf_s(Buff, format, val);
+		snprintf(Buff, sizeof(Buff), format, val);
 
 		DisplayFormatting(disp, num, Buff, x, y, align);
 	}
@@ -195,7 +195,7 @@ namespace rtcc
 	void RTCCDynamicDisplayData::DFLInteger(RTCCDisplay &disp, unsigned num, int val, const char* format, int x, int y, oapi::Sketchpad::TAlign_horizontal align) const
 	{
 		char Buff[64];
-		sprintf_s(Buff, format, val);
+		snprintf(Buff, sizeof(Buff), format, val);
 
 		DisplayFormatting(disp, num, Buff, x, y, align);
 	}
