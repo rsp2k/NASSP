@@ -202,6 +202,8 @@
 #if !defined(_PA_NASSPDEFS_H)
 #define _PA_NASSPDEFS_H
 
+#include "nassp_platform.h"
+
 //
 // Compatibility warning crap.
 //
@@ -209,7 +211,11 @@
 #if _MSC_VER > 1300
 #define strnicmp _strnicmp
 #define stricmp _stricmp
-#endif 
+#elif !defined(_WIN32)
+#include <strings.h>
+#define strnicmp strncasecmp
+#define stricmp strcasecmp
+#endif
 
 #define NASSP_VERSION 80002		///< https://nassp.space/index.php/Scenario_File_Options#Scenario_information
 

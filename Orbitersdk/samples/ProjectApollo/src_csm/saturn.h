@@ -26,6 +26,7 @@
 #if !defined(_PA_SATURN_H)
 #define _PA_SATURN_H
 
+#include <cstdint>
 
 //
 // I hate nested includes, but this is much easier than adding them to all the files
@@ -647,7 +648,7 @@ public:
 			unsigned Engind8:1;
 			unsigned LVRateLight:1;
 		};
-		unsigned long word;
+		uint32_t word;
 
 		LightState() { word = 0; };
 	};
@@ -664,7 +665,7 @@ public:
 			unsigned CryoStir:1;		///< Have the crew been asked to do a cryo stir?
 			unsigned KranzPlayed:1;		///< Has the Kranz audio been played yet?
 		};
-		unsigned long word;				///< Used to return all the flags as one 32-bit word for the scenario file.
+		uint32_t word;				///< Used to return all the flags as one 32-bit word for the scenario file.
 
 		A13State() { word = 0; };
 	};
@@ -685,7 +686,7 @@ public:
 			unsigned LESLegsCut:1;			///< Are the LES legs attached?
 			unsigned SIMBayPanelJett:1;		///< Has the SIM bay panel been jettisoned?
 		};
-		unsigned long word;
+		uint32_t word;
 
 		AttachState() { word = 0; };
 	};
@@ -699,7 +700,7 @@ public:
 			unsigned SLARotationLimit:8;	///< Maximum rotation limit in degrees when opening.
 			unsigned SLAWillSeparate:1;		///< Will the panels separate when they reach the limit?
 		};
-		unsigned long word;
+		uint32_t word;
 
 		SLAState() { word = 0; };
 	};
@@ -734,7 +735,7 @@ public:
 			unsigned unused7:1;						///< Spare
 			unsigned viewpos:5;						///< Position of the virtual cockpit viewpoint.
 		};
-		unsigned long word;
+		uint32_t word;
 
 		MainState() { word = 0; };
 	};
@@ -752,7 +753,7 @@ public:
 			unsigned Sextant_EyepieceStowed : 1;
 			unsigned Telescope_EyepieceStowed : 1;
 		};
-		unsigned long word;
+		uint32_t word;
 
 		CrewEquipmentState() { word = 0; };
 	};

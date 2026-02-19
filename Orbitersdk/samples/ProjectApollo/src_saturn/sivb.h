@@ -25,6 +25,7 @@
 #if !defined(_PA_SIVB_H)
 #define _PA_SIVB_H
 
+#include <cstdint>
 #include "PanelSDK/PanelSDK.h"
 #include "payload.h"
 #include "pyro.h"
@@ -218,7 +219,7 @@ public:
 			unsigned PayloadCreated:1;
 			unsigned Payloaddatatransfer:1;
 		};
-		unsigned long word;
+		uint32_t word;
 	} MainState;
 
 	///
