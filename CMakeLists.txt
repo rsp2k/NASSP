@@ -14,3 +14,14 @@ include(NasspMacros)
 include(FindOrbiterSDK)
 
 add_subdirectory(Orbitersdk/samples/ProjectApollo)
+
+# --- Install data files to the Orbiter tree ---
+# Module .so/.dll install rules are in NasspMacros.cmake (per-target).
+# Data files install to the Orbiter root alongside the modules.
+install(DIRECTORY Config/ProjectApollo  DESTINATION "${ORBITER_ROOT}/Config")
+install(DIRECTORY Meshes/ProjectApollo  DESTINATION "${ORBITER_ROOT}/Meshes")
+install(DIRECTORY Textures/ProjectApollo DESTINATION "${ORBITER_ROOT}/Textures")
+install(DIRECTORY Sound/ProjectApollo   DESTINATION "${ORBITER_ROOT}/Sound")
+install(DIRECTORY Missions/ProjectApollo DESTINATION "${ORBITER_ROOT}/Missions")
+install(DIRECTORY "Scenarios/Project Apollo - NASSP" DESTINATION "${ORBITER_ROOT}/Scenarios")
+install(DIRECTORY Doc/ DESTINATION "${ORBITER_ROOT}/Doc/Project Apollo - NASSP")
