@@ -26,7 +26,7 @@
 
 
 void debug_class::Open()
-{ex_file.open("modules\\lc_debug.txt");
+{ex_file.open("modules/lc_debug.txt");
 debug_mode=1;
 };
 void debug_class::Close()

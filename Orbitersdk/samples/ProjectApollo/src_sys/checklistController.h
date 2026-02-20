@@ -65,7 +65,7 @@ using namespace YExcel;
 #define ChecklistContainerStartString "<container>"
 #define ChecklistContainerEndString "</container>"
 
-#define DefaultChecklistFile "Doc\\Project Apollo - NASSP\\Check List\\Mission checklist\\Default Checklist.xls"
+#define DefaultChecklistFile "Doc/Project Apollo - NASSP/Check List/Mission checklist/Default Checklist.xls"
 
 struct SaturnEvents;
 /// -------------------------------------------------------------

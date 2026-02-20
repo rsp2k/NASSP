@@ -109,9 +109,10 @@ void PanelSDK::InitFromFile(char* FileName)
 	char name[40];
 	char type[40];
 	int stage;
-	sprintf(name, "Config\\\\%s.cfg", FileName);
+	sprintf(name, "Config/%s.cfg", FileName);
 
 	config_file = fopen(name, "rt");
+	if (!config_file) return;
 
 #ifdef _DEBUG
 	debug = fopen("ProjectApollo PanelSDK.log", "wt");
