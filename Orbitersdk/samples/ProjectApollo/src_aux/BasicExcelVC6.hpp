@@ -79,6 +79,7 @@
 #include <fstream>
 #include <map>
 #include <vector>
+#include <cstdint>
 using namespace std;
 
 #define UTF16
@@ -133,7 +134,7 @@ struct LittleEndian
 	#define READWRITE(Type) \
 	static void Read(const char* buffer, Type& retVal, int pos=0, int bytes=0)	\
 	{	\
-		retVal = Type(0);	\
+		retVal = (Type)(0);	\
 		if (bytes == 0) bytes = sizeof(Type);	\
 		for (size_t i=0; i<bytes; ++i)	\
 		{	\
@@ -159,7 +160,7 @@ struct LittleEndian
 	}	\
 	static void Read(const vector<char>& buffer, Type& retVal, int pos=0, int bytes=0)	\
 	{	\
-		retVal = Type(0);	\
+		retVal = (Type)(0);	\
 		if (bytes == 0) bytes = sizeof(Type);	\
 		for (size_t i=0; i<bytes; ++i)	\
 		{	\
@@ -191,8 +192,15 @@ struct LittleEndian
 	READWRITE(unsigned int)
 	READWRITE(long)
 	READWRITE(unsigned long)
+#ifdef _MSC_VER
 	READWRITE(__int64)
 	READWRITE(unsigned __int64)
+#else
+	// On LP64 (Linux), int64_t == long and uint64_t == unsigned long,
+	// so the READWRITE(long)/READWRITE(unsigned long) above already
+	// provide the 64-bit overloads. Only MSVC needs separate __int64 overloads
+	// because its long is 32-bit (LLP64).
+#endif
 
 	#undef READWRITE
 
@@ -333,7 +341,7 @@ protected:
 		void Write(char* block);
 		void Read(char* block);
 
-		__int64 fileType_;		// Magic number identifying this as a compound file system (0x0000)
+		int64_t fileType_;		// Magic number identifying this as a compound file system (0x0000)
 		int uk1_;					// Unknown constant (0x0008)
 		int uk2_;					// Unknown constant (0x000C)
 		int uk3_;					// Unknown constant (0x0010)
@@ -922,7 +930,7 @@ public:
 				private:
 					union 
 					{
-						__int64 intvalue_;
+						int64_t intvalue_;
 						double doublevalue_;
 					} intdouble_;
 				};

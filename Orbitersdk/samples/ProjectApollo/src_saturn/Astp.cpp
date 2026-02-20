@@ -31,6 +31,7 @@
 #define ORBITER_MODULE
 
 #include "Orbitersdk.h"
+#include "nassp_platform.h"
 #include "stdio.h"
 
 #include "PanelSDK/PanelSDK.h"

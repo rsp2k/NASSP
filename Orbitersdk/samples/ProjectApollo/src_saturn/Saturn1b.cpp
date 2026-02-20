@@ -100,8 +100,10 @@ Saturn1b::~Saturn1b()
 void Saturn1b::initSaturn1b()
 
 {
+#ifdef _WIN32
 	// Save DLL instance handle for later abuse
 	dllhandle = g_Param.hDLL;
+#endif
 	
 	//
 	// Do the basic initialisation from the

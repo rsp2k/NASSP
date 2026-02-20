@@ -40,7 +40,9 @@
   #include <cerrno>
 
   #define INVALID_SOCKET (-1)
+  #ifndef SOCKET_ERROR
   #define SOCKET_ERROR   (-1)
+  #endif
   typedef int SOCKET;
   #define closesocket(s) close(s)
   typedef struct sockaddr_in SOCKADDR_IN;
@@ -78,11 +80,30 @@
   #ifndef DWORD
     typedef uint32_t DWORD;
   #endif
+  #ifndef WORD
+    typedef unsigned short WORD;
+  #endif
+  #ifndef UINT
+    typedef unsigned int UINT;
+  #endif
+  typedef uintptr_t WPARAM;
+  typedef intptr_t LPARAM;
+  typedef wchar_t* LPWSTR;
+  #ifndef LONG
+    typedef long LONG;
+  #endif
+  #ifndef HBITMAP
+    typedef void* HBITMAP;
+  #endif
   #ifndef HINSTANCE
     typedef void* HINSTANCE;
   #endif
   #ifndef FAR
     #define FAR
+  #endif
+  // Windows calling conventions are no-ops on Linux/GCC
+  #ifndef __cdecl
+    #define __cdecl
   #endif
   #ifndef NO_ERROR
     #define NO_ERROR 0
@@ -101,11 +122,38 @@
 
   // -------------------------------------------------------------------
   // MSVC-specific string functions
+  // (guarded with #ifndef — Orbitersdk.h on Linux also provides these)
   // -------------------------------------------------------------------
   #include <strings.h>
-  #define _stricmp strcasecmp
-  #define _strnicmp strncasecmp
-  #define _snprintf snprintf
+  #ifndef _stricmp
+    #define _stricmp strcasecmp
+  #endif
+  #ifndef _strnicmp
+    #define _strnicmp strncasecmp
+  #endif
+  #ifndef _snprintf
+    #define _snprintf snprintf
+  #endif
+
+  // -------------------------------------------------------------------
+  // GDI color compatibility (used by RTCC MFD display code)
+  // -------------------------------------------------------------------
+  #ifndef COLORREF
+    typedef uint32_t COLORREF;
+  #endif
+  #ifndef RGB
+    #define RGB(r,g,b) ((COLORREF)(((uint8_t)(r)|((uint16_t)((uint8_t)(g))<<8))|(((uint32_t)(uint8_t)(b))<<16)))
+  #endif
+
+  // -------------------------------------------------------------------
+  // MSVC __min/__max macros (used by PanelSDK)
+  // -------------------------------------------------------------------
+  #ifndef __min
+    #define __min(a,b) (((a) < (b)) ? (a) : (b))
+  #endif
+  #ifndef __max
+    #define __max(a,b) (((a) > (b)) ? (a) : (b))
+  #endif
 
   // -------------------------------------------------------------------
   // String compatibility (_strdate, _strtime)
@@ -121,4 +169,38 @@
     struct tm *tm = localtime(&t);
     strftime(buf, 9, "%H:%M:%S", tm);
   }
+
+  // -------------------------------------------------------------------
+  // Boolean constants (Windows SDK provides TRUE/FALSE)
+  // -------------------------------------------------------------------
+  #ifndef TRUE
+    #define TRUE 1
+  #endif
+  #ifndef FALSE
+    #define FALSE 0
+  #endif
+
+  // -------------------------------------------------------------------
+  // LOWORD / HIWORD macros (Windows SDK)
+  // -------------------------------------------------------------------
+  #ifndef LOWORD
+    #define LOWORD(l) ((unsigned short)((unsigned int)(l) & 0xffff))
+  #endif
+  #ifndef HIWORD
+    #define HIWORD(l) ((unsigned short)(((unsigned int)(l) >> 16) & 0xffff))
+  #endif
+
+  // -------------------------------------------------------------------
+  // FIONBIO and ioctl support
+  // -------------------------------------------------------------------
+  #include <sys/ioctl.h>
+
+  // -------------------------------------------------------------------
+  // Fix Orbiter SDK oapiWriteLogError macro (uses __VA_ARGS__ without ##,
+  // causing GCC error when called with zero variadic args)
+  // -------------------------------------------------------------------
+  #ifdef oapiWriteLogError
+    #undef oapiWriteLogError
+  #endif
+  #define oapiWriteLogError(format, ...) __writeLogError(__FUNCTION__,__FILE__,__LINE__, format, ##__VA_ARGS__)
 #endif

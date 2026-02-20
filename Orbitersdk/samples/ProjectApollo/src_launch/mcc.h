@@ -259,7 +259,7 @@ public:
 	void AutoUpdateXmitGroundStation(VESSEL* Ves, const TrackingVesselType Type, const TrackingSlot Slot);	// Automaticially Update the Transmitting Ground Station
 	bool UpdateGroundStationPosition(unsigned int i, VECTOR3 &LocalPos, VECTOR3 &GlobalPos);
 	void UpdateRevCounters(const TrackingSlot Slot);
-	virtual void keyDown(DWORD key);						// Notification of keypress	
+	virtual void keyDown(unsigned int key);						// Notification of keypress	
 	void addMessage(char *msg);								// Add message into buffer
 	void redisplayMessages();								// Cause messages in ring buffer to be redisplayed
 	void pushCMCUplinkString(const char *str);              // Send sequence to CMC

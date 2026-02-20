@@ -23,7 +23,10 @@
   **************************************************************************/
 
 #pragma once
-#pragma warning(disable : 4996 ) 
+#ifdef _MSC_VER
+#pragma warning(disable : 4996 )
+#endif
+#include <cstring>
 
 
 // All inline functions and const variables should be static, see
@@ -149,6 +152,7 @@ static inline bool papiReadScenario_vec(char *line, char *item, VECTOR3 &v) {
 
 static inline void papiCameraSetAperture(double fov) {
 
+#ifdef _WIN32
 	// Artlav's camera aperture hack is working with the 20060929 version only
 	int version = oapiGetOrbiterVersion();
 	if (version != 60929) {
@@ -175,12 +179,16 @@ static inline void papiCameraSetAperture(double fov) {
 	pfovx=d;
 
 	oapiCameraSetAperture(fov);
-	*pfov=fov; 
+	*pfov=fov;
 	*pfovx=(fov*1.06869);
+#else
+	oapiCameraSetAperture(fov);
+#endif
 }
 
 static inline double papiCameraAperture() {
 
+#ifdef _WIN32
 	// Artlav's camera aperture hack is working with the 20060929 version only
 	int version = oapiGetOrbiterVersion();
 	if (version != 60929) {
@@ -203,6 +211,9 @@ static inline double papiCameraAperture() {
 	pfov=d;
 
 	return *pfov;
+#else
+	return oapiCameraAperture();
+#endif
 }
 
 static inline void papiWriteScenario_boolarr(FILEHANDLE scn, char *item, bool *v, int len) {

@@ -44,7 +44,7 @@ namespace rtcc
 	class RTCCDisplayPrint
 	{
 	public:
-		void Print(oapi::Sketchpad *skp, DWORD CW, DWORD WOFF, DWORD CH, DWORD HOFF, unsigned dispnum) const;
+		void Print(oapi::Sketchpad *skp, unsigned int CW, unsigned int WOFF, unsigned int CH, unsigned int HOFF, unsigned dispnum) const;
 	protected:
 		std::vector<RTCCDisplay> displays;
 	};

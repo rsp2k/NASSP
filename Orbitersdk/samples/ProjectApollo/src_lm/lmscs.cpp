@@ -48,7 +48,7 @@
 LEM_RGA::LEM_RGA()
 {
 	powered = false;
-	dc_source = false;
+	dc_source = NULL;
 	rates = _V(0, 0, 0);
 }
 

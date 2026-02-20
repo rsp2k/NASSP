@@ -117,14 +117,14 @@ static const int InstructionTiming[32] = {
 // own weird and wacky version.
 //
 
-#if _MSC_VER > 1200
-static const int64_t CONST64_1 = ~0377777777777LL;
-static const int64_t CONST64_2 = 0177777777777LL;
-static const int64_t CONST64_3 = 1LL;
-#else
+#if defined(_MSC_VER) && _MSC_VER <= 1200
 static const int64_t CONST64_1 = ~0377777777777i64;
 static const int64_t CONST64_2 = 0177777777777i64;
 static const int64_t CONST64_3 = 1i64;
+#else
+static const int64_t CONST64_1 = ~0377777777777LL;
+static const int64_t CONST64_2 = 0177777777777LL;
+static const int64_t CONST64_3 = 1LL;
 #endif
 
 //----------------------------------------------------------------------------

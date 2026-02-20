@@ -60,6 +60,8 @@ PMMAEG::PMMAEG()
 void PMMAEG::CALL(AEGHeader &header, AEGDataBlock &in, AEGDataBlock &out)
 {
 	AEGDataBlock tempblock;
+	double dt, theta_R;
+	bool firstpass = true;
 
 	header.ErrorInd = 0;
 
@@ -124,9 +126,6 @@ void PMMAEG::CALL(AEGHeader &header, AEGDataBlock &in, AEGDataBlock &out)
 
 	//Initial values for final state
 	CurrentBlock = in;
-
-	double dt, theta_R;
-	bool firstpass = true;
 
 	if (in.TIMA == 0 || in.TIMA >= 4)
 	{
@@ -347,6 +346,8 @@ void PMMLAEG::CALL(AEGHeader &header, AEGDataBlock &in, AEGDataBlock &out)
 	CELEMENTS coe_osc0, coe_osc1, coe_mean1;
 	MATRIX3 Rot;
 	VECTOR3 P, W;
+	double dt, theta_R;
+	bool firstpass = true;
 
 	header.ErrorInd = 0;
 
@@ -431,9 +432,6 @@ void PMMLAEG::CALL(AEGHeader &header, AEGDataBlock &in, AEGDataBlock &out)
 	}
 
 	coe_mean1 = in.coe_mean;
-
-	double dt, theta_R;
-	bool firstpass = true;
 
 	if (in.TIMA == 0 || in.TIMA >= 4)
 	{

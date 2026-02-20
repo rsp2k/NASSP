@@ -35,6 +35,10 @@ public:
 	void clbkPreStep(double simt, double simdt, double mjd);
 	void clbkPostStep(double simt, double simdt, double mjd);
 	void clbkDeleteVessel(OBJHANDLE hVessel);
+#ifdef _WIN32
 	static int MsgProc(UINT msg, UINT mfd, WPARAM wparam, LPARAM lparam);
+#else
+	static OAPI_MSGTYPE MsgProc(MFD_msg msg, MfdId mfd, MFDMODEOPENSPEC *param, VESSEL *vessel);
+#endif
 
 };

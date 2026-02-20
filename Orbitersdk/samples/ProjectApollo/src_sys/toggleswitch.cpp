@@ -314,7 +314,11 @@ bool TwoPositionSwitch::DoCheckMouseClick(int event, int mx, int my) {
 	///
 	/// \todo Get CTRL state properly if and when Orbiter supports it.
 	///
+	#ifdef _WIN32
 	SHORT ctrlState = GetKeyState(VK_SHIFT);
+	#else
+	short ctrlState = 0;
+	#endif
 
 	if (IsSpringLoaded())
 		SetHeld((ctrlState & 0x8000) != 0);
@@ -536,7 +540,11 @@ bool ThreePosSwitch::CheckMouseClick(int event, int mx, int my) {
 	///
 	/// \todo Get CTRL state properly if and when Orbiter supports it.
 	///
+	#ifdef _WIN32
 	SHORT ctrlState = GetKeyState(VK_SHIFT);
+	#else
+	short ctrlState = 0;
+	#endif
 
 	if (IsSpringLoaded())
 		SetHeld((ctrlState & 0x8000) != 0);
@@ -672,7 +680,11 @@ bool FivePosSwitch::CheckMouseClick(int event, int mx, int my) {
 	///
 	/// \todo Get CTRL state properly if and when Orbiter supports it.
 	///
+	#ifdef _WIN32
 	SHORT ctrlState = GetKeyState(VK_SHIFT);
+	#else
+	short ctrlState = 0;
+	#endif
 
 	if (IsSpringLoaded())
 		SetHeld((ctrlState & 0x8000) != 0);
@@ -741,7 +753,11 @@ bool FivePosSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 	///
 	/// \todo Get CTRL state properly if and when Orbiter supports it.
 	///
+	#ifdef _WIN32
 	SHORT ctrlState = GetKeyState(VK_SHIFT);
+	#else
+	short ctrlState = 0;
+	#endif
 
 	if (IsSpringLoaded())
 		SetHeld((ctrlState & 0x8000) != 0);
@@ -954,7 +970,11 @@ bool PushSwitch::CheckMouseClick(int event, int mx, int my) {
 	///
 	/// \todo Get CTRL state properly if and when Orbiter supports it.
 	///
+	#ifdef _WIN32
 	SHORT ctrlState = GetKeyState(VK_SHIFT);
+	#else
+	short ctrlState = 0;
+	#endif
 	SetHeld((ctrlState & 0x8000) != 0);
 
 	if (event & PANEL_MOUSE_LBDOWN) {
@@ -975,7 +995,11 @@ bool PushSwitch::CheckMouseClickVC(int event, VECTOR3 &p) {
 	///
 	/// \todo Get CTRL state properly if and when Orbiter supports it.
 	///
+	#ifdef _WIN32
 	SHORT ctrlState = GetKeyState(VK_SHIFT);
+	#else
+	short ctrlState = 0;
+	#endif
 	SetHeld((ctrlState & 0x8000) != 0);
 
 	if (event & PANEL_MOUSE_LBDOWN) {
@@ -2324,9 +2348,9 @@ ContinuousSwitch::~ContinuousSwitch()
 
 void ContinuousSwitch::Register(PanelSwitchScenarioHandler &scnh, char *n, double defaultVal, double minVal, double maxVal)
 {
-	//defaultValue: default display value (e.g. 0°)
-	//minValue: minimum displayed value (e.g. -4°)
-	//maxValue: maximum displayed value (e.g. +4°)
+	//defaultValue: default display value (e.g. 0ï¿½)
+	//minValue: minimum displayed value (e.g. -4ï¿½)
+	//maxValue: maximum displayed value (e.g. +4ï¿½)
 	//maxState: maximum number of bitmap positions
 
 	minValue = minVal;
@@ -2689,7 +2713,7 @@ void ContinuousRotationalSwitch::DrawSwitch(SURFHANDLE drawSurface)
 	{
 		srcx -= maxState;
 	}
-	//Default bitmap has alternating 15° positions up and down
+	//Default bitmap has alternating 15ï¿½ positions up and down
 	int srcx2, srcy;
 	if (maxState > 12)
 	{
@@ -3257,7 +3281,7 @@ void OrdealRotationalSwitch::DrawSwitch(SURFHANDLE drawSurface) {
 
 		switch (rotstate)
 		{
-		case 0: //-120°
+		case 0: //-120ï¿½
 			rt.left = 29 + x;
 			rt.top = 24 + y;
 			rt.right = 60 + x;
@@ -3265,7 +3289,7 @@ void OrdealRotationalSwitch::DrawSwitch(SURFHANDLE drawSurface) {
 			skp->Rectangle(rt.left, rt.top, rt.right, rt.bottom);
 			skp->Text(44 + x, 28 + y, label, strlen(label));
 			break;
-		case 1: //-90°
+		case 1: //-90ï¿½
 			rt.left = 35 + x;
 			rt.top = 30 + y;
 			rt.right = 59 + x;
@@ -3273,7 +3297,7 @@ void OrdealRotationalSwitch::DrawSwitch(SURFHANDLE drawSurface) {
 			skp->Rectangle(rt.left, rt.top, rt.right, rt.bottom);
 			skp->Text(49 + x, 31 + y, label, strlen(label));
 			break;
-		case 2: //-60°
+		case 2: //-60ï¿½
 			rt.left = 32 + x;
 			rt.top = 29 + y;
 			rt.right = 63 + x;
@@ -3281,7 +3305,7 @@ void OrdealRotationalSwitch::DrawSwitch(SURFHANDLE drawSurface) {
 			skp->Rectangle(rt.left, rt.top, rt.right, rt.bottom);
 			skp->Text(47 + x, 34 + y, label, strlen(label));
 			break;
-		case 3: //-30°
+		case 3: //-30ï¿½
 			rt.left = 29 + x;
 			rt.top = 29 + y;
 			rt.right = 60 + x;
@@ -3289,7 +3313,7 @@ void OrdealRotationalSwitch::DrawSwitch(SURFHANDLE drawSurface) {
 			skp->Rectangle(rt.left, rt.top, rt.right, rt.bottom);
 			skp->Text(44 + x, 34 + y, label, strlen(label));
 			break;
-		case 4: //0°
+		case 4: //0ï¿½
 			rt.left = 29 + x;
 			rt.top = 35 + y;
 			rt.right = 57 + x;
@@ -3297,8 +3321,8 @@ void OrdealRotationalSwitch::DrawSwitch(SURFHANDLE drawSurface) {
 			skp->Rectangle(rt.left, rt.top, rt.right, rt.bottom);
 			skp->Text(42 + x, 36 + y, label, strlen(label));
 			break;
-		case 5: //30°
-		case 6: //60°
+		case 5: //30ï¿½
+		case 6: //60ï¿½
 			rt.left = 28 + x;
 			rt.top = 30 + y;
 			rt.right = 54 + x;
@@ -3306,11 +3330,11 @@ void OrdealRotationalSwitch::DrawSwitch(SURFHANDLE drawSurface) {
 			skp->Rectangle(rt.left, rt.top, rt.right, rt.bottom);
 			skp->Text(37 + x, 34 + y, label, strlen(label));
 			break;
-		case 7: //90°
+		case 7: //90ï¿½
 			skp->Text(32 + x, 31 + y, label, strlen(label));
 			break;
-		case 8: //120°
-		case 9: //150°
+		case 8: //120ï¿½
+		case 9: //150ï¿½
 			rt.left = 25 + x;
 			rt.top = 24 + y;
 			rt.right = 55 + x;

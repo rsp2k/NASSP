@@ -74,13 +74,23 @@ DLLCLBK void ExitModule(HINSTANCE hDLL) {          // Called by Orbiter when mod
 	nGutsUsed = 0;
 }
 
+#ifdef _WIN32
 int ARoapiModule::MsgProc(UINT msg, UINT mfd, WPARAM wparam, LPARAM lparam) {  // Message parser, handling MFD open requests
 	switch (msg) {
 	case OAPI_MSG_MFD_OPENED:
-		return (int)(new ApolloRTCCMFD(LOWORD(wparam), HIWORD(wparam), (VESSEL*)lparam, mfd));    // Open an ephemeral RTCC instance each time we make a new RTCC MFD, plus F8, etc/ 
+		return (int)(new ApolloRTCCMFD(LOWORD(wparam), HIWORD(wparam), (VESSEL*)lparam, mfd));    // Open an ephemeral RTCC instance each time we make a new RTCC MFD, plus F8, etc/
 	}
 	return 0;
 }
+#else
+OAPI_MSGTYPE ARoapiModule::MsgProc(MFD_msg msg, MfdId mfd, MFDMODEOPENSPEC *param, VESSEL *vessel) {
+	switch (msg) {
+	case OAPI_MSG_MFD_OPENEDEX:
+		return (OAPI_MSGTYPE)(new ApolloRTCCMFD(param->w, param->h, vessel, mfd.internal ? (UINT)mfd.id : 0));
+	}
+	return NULL;
+}
+#endif
 
 ARoapiModule::ARoapiModule(HINSTANCE hDLL) : oapi::Module(hDLL) {}
 ARoapiModule::~ARoapiModule() {}

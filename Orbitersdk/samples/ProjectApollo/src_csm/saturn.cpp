@@ -54,12 +54,14 @@
 #include "iu.h"
 #include "Mission.h"
 
+#ifdef _WIN32
 #include <crtdbg.h>
+#endif
 
 extern "C" {
-#include <lua\lua.h>
-#include <lua\lualib.h>
-#include <lua\lauxlib.h>
+#include <lua.h>
+#include <lualib.h>
+#include <lauxlib.h>
 }
 
 //
@@ -300,6 +302,7 @@ void cbCSMVesim(int inputID, int eventType, int newValue, void *pdata) {
 	}
 }
 
+#ifdef _WIN32
 // DX8 callback for enumerating joysticks
 BOOL CALLBACK EnumJoysticksCallback(const DIDEVICEINSTANCE* pdidInstance, VOID* pSaturn)
 {
@@ -311,7 +314,7 @@ BOOL CALLBACK EnumJoysticksCallback(const DIDEVICEINSTANCE* pdidInstance, VOID* 
 
 	// Obtain an interface to the enumerated joystick.
     hr = sat->dx8ppv->CreateDevice(pdidInstance->guidInstance, &sat->dx8_joystick[sat->js_enabled], NULL);
-	
+
 	if(FAILED(hr)) {              // Did that work?
 		return DIENUM_CONTINUE; } // No, keep enumerating (if there's more)
 
@@ -349,6 +352,7 @@ BOOL CALLBACK EnumAxesCallback( const DIDEVICEOBJECTINSTANCE* pdidoi, VOID* pSat
 	}
     return DIENUM_CONTINUE;
 }
+#endif
 
 //
 // CAUTION: This disables the warning, which is triggered by the use of the "this" pointer in the 
@@ -578,6 +582,7 @@ Saturn::Saturn(OBJHANDLE hObj, int fmodel) : ProjectApolloConnectorVessel (hObj,
 	//Initialize the link to the MFD's debug function.
 	debugString = 0;
 	debugConnected = false;
+#ifdef _WIN32
 	HMODULE hdbg = GetModuleHandle("modules//plugin//ProjectApolloMFD.dll");
 	if (hdbg)
 	{
@@ -585,6 +590,7 @@ Saturn::Saturn(OBJHANDLE hObj, int fmodel) : ProjectApolloConnectorVessel (hObj,
 		if (debugString != 0)
 			debugConnected = true;
 	}
+#endif
 	if (!debugConnected)
 	{
 		debugString = &oapiDebugString;
@@ -622,6 +628,7 @@ Saturn::~Saturn()
 
 	ClearMissionManagementMemory();
 
+#ifdef _WIN32
 	// Release DirectX joystick stuff
 	if(enableVESIM || js_enabled > 0){
 		// Release joysticks
@@ -633,6 +640,7 @@ Saturn::~Saturn()
 		dx8ppv->Release();
 		dx8ppv = NULL;
 	}
+#endif
 
 	for (int i = 0; i < 2; i++) {
 		delete[] ReticleLineLen[i];
@@ -3647,9 +3655,9 @@ int Saturn::clbkConsumeDirectKey(char *kstate)
 	// Only override these keys if the user is holding no modifier keys, Alt only, or Ctrl + Alt.
 	if (GetAttitudeMode() == ATTITUDEMODE::ATTMODE_ROT && !(KEYMOD_CONTROL(kstate) && !KEYMOD_ALT(kstate)) && !KEYMOD_SHIFT(kstate)) {
 		// Possible deflection amounts are:
-		// No key modifiers: 10.5° (max proportional rate, but not hardover)
-		// Alt: 11.5° (full deflection, triggering direct switches)
-		// Ctrl + Alt: 1.51° (triggering breakout switches)
+		// No key modifiers: 10.5ï¿½ (max proportional rate, but not hardover)
+		// Alt: 11.5ï¿½ (full deflection, triggering direct switches)
+		// Ctrl + Alt: 1.51ï¿½ (triggering breakout switches)
 		double deflectionDegrees = KEYMOD_ALT(kstate) ? KEYMOD_CONTROL(kstate) ? 1.51 : 11.5 : 10.5;
 		double deflectionPercent = deflectionDegrees / 11.5;
 
@@ -4477,20 +4485,21 @@ void Saturn::GenericLoadStateSetup()
 	// Set up joysticks.
 	//
 
+#ifdef _WIN32
 	HRESULT hr;
-	// Having read the configuration file, set up DirectX...	
+	// Having read the configuration file, set up DirectX...
 	hr = DirectInput8Create(dllhandle, DIRECTINPUT_VERSION, IID_IDirectInput8, (void **)&dx8ppv, NULL); // Give us a DirectInput context
 	if (!FAILED(hr)) {
 		if (enableVESIM) {
 			for (int i=0; i<CSM_AXIS_INPUT_CNT; i++)
 				vesim.addInput(&vesim_csm_inputs[i]);
-			vesim.setupDevices("CSM", dx8ppv);		
+			vesim.setupDevices("CSM", dx8ppv);
 		}
 		else {
 			int x = 0;
 			// Enumerate attached joysticks until we find 2 or run out.
 			dx8ppv->EnumDevices(DI8DEVCLASS_GAMECTRL, EnumJoysticksCallback, this, DIEDFL_ATTACHEDONLY);
-			if (js_enabled == 0) {   // Did we get anything?			
+			if (js_enabled == 0) {   // Did we get anything?
 				dx8ppv->Release(); // No. Close down DirectInput
 				dx8ppv = NULL;     // otherwise it won't get closed later
 				//sprintf(oapiDebugString(), "DX8JS: No joysticks found");
@@ -4518,6 +4527,7 @@ void Saturn::GenericLoadStateSetup()
 		// We can't print an error message this early in initialization, so save this reason for later investigation.
 		dx8_failure = hr;
 	}
+#endif
 }
 
 void Saturn::SetGenericStageState()

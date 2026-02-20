@@ -6434,7 +6434,7 @@ bool ApolloRTCCMFD::REFSMMATUplinkCalc(char *str)
 {
 	char Buff1[4];
 	int type;
-	if (sscanf_s(str, "%s %d", Buff1, 4, &type) == 2)
+	if (sscanf(str, "%3s %d", Buff1, &type) == 2)
 	{
 		if (type >= 1 && type <= 2)
 		{

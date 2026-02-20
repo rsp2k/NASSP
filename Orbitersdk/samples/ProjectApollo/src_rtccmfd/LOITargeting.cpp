@@ -852,15 +852,17 @@ namespace rtcc
 			goto LOI_INTER_B3;
 		}
 		R_p = (R[2] + R[3]) / 2.0;
-		double dh2 = DELTAH(R_p, r_N, dw_a, U_L, R_N_u, U_S, SGN);
-		if (abs(dh2 - opt.dh_bias) < 0.1)
 		{
-			goto LOI_INTER_B3;
-		}
-		//Use the R_p with the dh nearest to dhbias as the solution. Write online message and dh for this Rp
-		if (abs(dh2 - opt.dh_bias) > abs(dh - opt.dh_bias))
-		{
-			R_p = (R[0] + R[1]) / 2.0;
+			double dh2 = DELTAH(R_p, r_N, dw_a, U_L, R_N_u, U_S, SGN);
+			if (abs(dh2 - opt.dh_bias) < 0.1)
+			{
+				goto LOI_INTER_B3;
+			}
+			//Use the R_p with the dh nearest to dhbias as the solution. Write online message and dh for this Rp
+			if (abs(dh2 - opt.dh_bias) > abs(dh - opt.dh_bias))
+			{
+				R_p = (R[0] + R[1]) / 2.0;
+			}
 		}
 	LOI_INTER_B3:
 		//DVDA(R_N, V_N, soln, 1.0, cos_dpsi_N, 0.0);

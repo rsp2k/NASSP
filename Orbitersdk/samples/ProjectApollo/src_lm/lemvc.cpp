@@ -34,10 +34,12 @@
 #include "nasspdefs.h"
 #include "nassputils.h"
 
+#ifdef _WIN32
 #ifdef _OPENORBITER
 #include <gcCoreAPI.h>
 #else
 #include <gcConst.h>
+#endif
 #endif
 
 #include "nasspsound.h"
@@ -3166,7 +3168,7 @@ void LEM::DefineVCAnimations()
 	MainPanelVC.AddSwitch(&ORDEALAltSetRotary, AID_VC_ROT_ORDEAL_01);
 	ORDEALAltSetRotary.SetReference(ORDEAL_RotLocation, ORDEAL_ROT_AXIS);
 	ORDEALAltSetRotary.DefineMeshGroup(VC_GRP_ORDEAL_Rot);
-	ORDEALAltSetRotary.SetInitialAnimState(133.0 / 285.0); //133° from 10 NM to 150 NM, 285° total range
+	ORDEALAltSetRotary.SetInitialAnimState(133.0 / 285.0); //133ï¿½ from 10 NM to 150 NM, 285ï¿½ total range
 
 	// ECS Panels
 	const VECTOR3 ECSRotAxisOCM = { -0.12642632210213, 0.0, 0.991976000253902 };
@@ -3559,6 +3561,7 @@ void LEM::SetStageSeqRelayLight(int m, bool state) {
 	oapiSetMaterial(vcmesh, m, mat);
 }
 
+#ifdef _WIN32
 #ifdef _OPENORBITER
 void LEM::SetVCLighting(UINT meshidx, DWORD *matList, MatProp EmissionMode, double state, int cnt)
 #else
@@ -3619,6 +3622,17 @@ void LEM::SetVCLighting(UINT meshidx, int material, int EmissionMode, double sta
 #endif
 		}
 }
+#else // !_WIN32
+void LEM::SetVCLighting(UINT meshidx, DWORD *matList, int EmissionMode, double state, int cnt)
+{
+	// D3D9 graphics client not available on Linux
+}
+
+void LEM::SetVCLighting(UINT meshidx, int material, int EmissionMode, double state, int cnt)
+{
+	// D3D9 graphics client not available on Linux
+}
+#endif // _WIN32
 
 void LEM::MoveFlashlight()
 {

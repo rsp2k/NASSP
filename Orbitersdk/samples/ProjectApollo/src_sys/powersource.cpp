@@ -29,6 +29,7 @@
 #endif
 #include "Orbitersdk.h"
 #include <stdio.h>
+#include <algorithm>
 
 #include "PanelSDK/PanelSDK.h"
 #include "PanelSDK/Internals/Esystems.h"
@@ -768,7 +769,7 @@ void BatteryCharger::UpdateFlow(double dt)
 	e_object::UpdateFlow(dt);
 
 	if (currentBattery && dcPower.Voltage() > SP_MIN_DCVOLTAGE && acPower->Voltage() > SP_MIN_ACVOLTAGE) {
-		Volts = max(10.0, currentBattery->Voltage());
+		Volts = std::max(10.0, currentBattery->Voltage());
 	} else {
 		Volts = 0;
 		Amperes = 0;

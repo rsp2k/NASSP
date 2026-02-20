@@ -2,13 +2,26 @@
 # Platform-specific compiler settings for NASSP
 
 if(NOT MSVC)
-  # GCC/Clang settings for Linux build
+  # C++-only flags
   add_compile_options(
-    -fpermissive
-    -Wno-write-strings
-    -Wno-narrowing
-    -Wno-unused-result
+    $<$<COMPILE_LANGUAGE:CXX>:-fpermissive>
+    $<$<COMPILE_LANGUAGE:CXX>:-Wno-write-strings>
+    $<$<COMPILE_LANGUAGE:CXX>:-Wno-narrowing>
   )
+  # Flags for both C and C++
+  add_compile_options(-Wno-unused-result)
+
+  # Force-include standard headers that GCC requires explicitly
+  # but MSVC provides transitively via windows.h
+  # (SHELL: prefix keeps -include and its argument together)
+  # <iterator> is needed for std::size, used by Orbiter SDK's _countof macro
+  add_compile_options(
+    "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include cstring>"
+    "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include iterator>"
+    "$<$<COMPILE_LANGUAGE:C>:SHELL:-include string.h>"
+    "SHELL:-include strings.h"
+  )
+
   # -Wno-format-overflow and -Wno-format-zero-length are GCC-only
   if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     add_compile_options(

@@ -173,11 +173,11 @@ void SMRCSPropellantSource::Timestep(double simt, double simdt) {
 			}
 		}
 		lastPropellantMass = p;
-		primPropellantMass = max(0, primPropellantMass);
+		primPropellantMass = max(0.0, primPropellantMass);
 
 		// propellant/thruster handling
 		//
-		// Nitrogen tetroxide (the oxidizer) has a freezing temperature of about 10°F (fuel much below)
+		// Nitrogen tetroxide (the oxidizer) has a freezing temperature of about 10ï¿½F (fuel much below)
 		// Min. pressure of 50 psi was chosen arbitrarily just to have reasonable engine behavior
 		//		
 		if (GetPackageTempF() > 10 && propellantPressurePSI > 50 && (primPropellantValve.IsOpen() || secPropellantValve.IsOpen())) {
@@ -501,7 +501,7 @@ void CMRCSPropellantSource::Timestep(double simt, double simdt) {
 			our_vessel->SetPropellantMass(source_prop, PropMass);
 
 			if (heliumValvesOpen && purgeValvesOpen && heliumQuantity > 0) {
-				heliumQuantity = max(0, heliumQuantity - (simdt / 15.));
+				heliumQuantity = max(0.0, heliumQuantity - (simdt / 15.));
 			}
 		}
 	}
@@ -516,7 +516,7 @@ void CMRCSPropellantSource::OpenHeliumValves() {
 
 	if (heliumValvesOpen) return;
 
-	// Cool down helium tank by 10°F
+	// Cool down helium tank by 10ï¿½F
 	heliumTank->SetTemp(FahrenheitToKelvin(KelvinToFahrenheit(heliumTank->GetTemp()) - 10.));
 	heliumValvesOpen = true;
 }
@@ -541,7 +541,7 @@ void CMRCSPropellantSource::SetPurgeLevel(bool on, double simdt) {
 			if (our_vessel->GetCMRCSStateCommanded(thrusters[i])) {
 				purgeLevel[i] = 1;
 				// Purging takes 15s with 5 thrusters active per system
-				heliumQuantity = max(0, heliumQuantity - (simdt / 75.));
+				heliumQuantity = max(0.0, heliumQuantity - (simdt / 75.));
 			} else {
 				purgeLevel[i] = 0;
 			}
@@ -562,10 +562,10 @@ double CMRCSPropellantSource::GetHeliumPressurePSI() {
 	if (!our_vessel) return 0;
 	
 	if (!heliumValvesOpen) {
-		// 4150 psi at 75°F
+		// 4150 psi at 75ï¿½F
 		return heliumTank->GetTemp() * 13.973;
 	} else {
-		// 3400 at 65°F to 800 psi at 0°F, linear depending on propellant quantity
+		// 3400 at 65ï¿½F to 800 psi at 0ï¿½F, linear depending on propellant quantity
 		double q = 1;
 		if (source_prop) 
 			q = our_vessel->GetPropellantMass(source_prop) / CM_RCS_FUEL_PER_TANK;

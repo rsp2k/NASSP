@@ -38,6 +38,7 @@ LCC_MFD::~LCC_MFD(void)
 	return;
 }
 
+#ifdef _WIN32
 int LCC_MFD::MsgProc(UINT msg, UINT mfd, WPARAM wparam, LPARAM lparam)
 {
 	switch (msg)
@@ -47,6 +48,17 @@ int LCC_MFD::MsgProc(UINT msg, UINT mfd, WPARAM wparam, LPARAM lparam)
 	}
 	return 0;
 }
+#else
+OAPI_MSGTYPE LCC_MFD::MsgProc(MFD_msg msg, MfdId mfd, MFDMODEOPENSPEC *param, VESSEL *vessel)
+{
+	switch (msg)
+	{
+	case OAPI_MSG_MFD_OPENEDEX:
+		return (OAPI_MSGTYPE)(new LCC_MFD(param->w, param->h, vessel));
+	}
+	return NULL;
+}
+#endif
 
 bool LCC_MFD::Update(oapi::Sketchpad* skp)
 {

@@ -4076,7 +4076,7 @@ void MCC::freePad(){
 }
 
 // Keypress handler
-void MCC::keyDown(DWORD key){
+void MCC::keyDown(unsigned int key){
 	char buf[MAX_MSGSIZE];
 	char menubuf[300];
 	

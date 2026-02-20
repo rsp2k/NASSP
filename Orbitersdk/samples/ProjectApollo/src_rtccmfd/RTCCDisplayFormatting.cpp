@@ -26,7 +26,7 @@ See http://nassp.sourceforge.net/license/ for more details.
 
 namespace rtcc
 {
-	void RTCCDisplayPrint::Print(oapi::Sketchpad* skp, DWORD CW, DWORD WOFF, DWORD CH, DWORD HOFF, unsigned dispnum) const
+	void RTCCDisplayPrint::Print(oapi::Sketchpad* skp, unsigned int CW, unsigned int WOFF, unsigned int CH, unsigned int HOFF, unsigned dispnum) const
 	{
 		for (unsigned i = 0; i < displays.size(); i++)
 		{

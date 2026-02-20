@@ -26,6 +26,7 @@
 #ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
 #endif
+#include <algorithm>
 #include "Orbitersdk.h"
 #include "stdio.h"
 #include "nasspdefs.h"
@@ -300,7 +301,7 @@ void Sat5Abort1::clbkPreStep(double simt, double simdt, double mjd) {
 		}
 		else if (!PanelsOpened) {
 			if (panelProc < RotationLimit) {
-				panelProc = min(RotationLimit, panelProc + simdt / 5.0);
+				panelProc = std::min(RotationLimit, panelProc + simdt / 5.0);
 				SetAnimation(panelAnim, panelProc);
 			}
 			else {

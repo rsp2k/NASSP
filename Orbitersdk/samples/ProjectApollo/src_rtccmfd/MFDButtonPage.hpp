@@ -26,6 +26,7 @@
 #define MFDButtonPage_H
 
 #include <Orbitersdk.h>
+#include "nassp_platform.h"
 #include <map>
 #include <vector>
 
@@ -397,7 +398,7 @@ int MFDButtonPage<MFDClass>::RegisterPage( const MFDBUTTONMENU * menu, int size 
 template <class MFDClass>
 bool MFDButtonPage<MFDClass>::PressKey( MFDClass * mfdInstance, DWORD key ) const
 {
-    typedef std::map<DWORD, MFDFunctionPtr>::const_iterator MapFuncIterator;
+    typedef typename std::map<DWORD, MFDFunctionPtr>::const_iterator MapFuncIterator;
     // First search for the key on this page
     MapFuncIterator it = m_pages.at(m_i).m_keys.find(key);
     if (it != m_pages.at(m_i).m_keys.end() )

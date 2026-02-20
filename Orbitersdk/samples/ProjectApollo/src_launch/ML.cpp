@@ -29,6 +29,7 @@
 #pragma include_alias( <fstream.h>, <fstream> )
 #endif
 #include "Orbitersdk.h"
+#include <algorithm>
 #include "nasspsound.h"
 #include "soundlib.h"
 #include "tracer.h"
@@ -379,11 +380,11 @@ void ML::clbkPreStep(double simt, double simdt, double mjd) {
 	case STATE_VABBUILD:
 
 		if (craneProc < 0.25) {
-			craneProc = min(0.25, craneProc + simdt / 600.0);
+			craneProc = std::min(0.25, craneProc + simdt / 600.0);
 			SetAnimation(craneAnim, craneProc);
 		}
 		if (cmarmProc < 0.09) {
-			cmarmProc = min(0.09, cmarmProc + simdt / 1000.0);
+			cmarmProc = std::min(0.09, cmarmProc + simdt / 1000.0);
 			SetAnimation(cmarmAnim, cmarmProc);
 		}
 		if (damperarmState.action != AnimState::OPEN) damperarmState.action = AnimState::OPENING;
@@ -400,11 +401,11 @@ void ML::clbkPreStep(double simt, double simdt, double mjd) {
 	case STATE_ROLLOUT:
 
 		if (craneProc > 0) {
-			craneProc = max(0, craneProc - simdt / 600.0);
+			craneProc = std::max(0.0, craneProc - simdt / 600.0);
 			SetAnimation(craneAnim, craneProc);
 		}
 		if (cmarmProc > 0.00001) {
-			cmarmProc = max(0.00001, cmarmProc - simdt / 1000.0);
+			cmarmProc = std::max(0.00001, cmarmProc - simdt / 1000.0);
 			SetAnimation(cmarmAnim, cmarmProc);
 		}
 
@@ -459,7 +460,7 @@ void ML::clbkPreStep(double simt, double simdt, double mjd) {
 	case STATE_PRELAUNCH:
 		// Move hammerhead crane, no clue if 60s are OK?
 		if (craneProc < 1) {
-			craneProc = min(1.0, craneProc + simdt / 60.0);
+			craneProc = std::min(1.0, craneProc + simdt / 60.0);
 			SetAnimation(craneAnim, craneProc);
 
 			// Move S2 AFT forward arm
@@ -485,7 +486,7 @@ void ML::clbkPreStep(double simt, double simdt, double mjd) {
 	case STATE_CMARM1:
 		// Move CM arm 12 deg, no clue if 60s are OK?
 		if (cmarmProc < 12.0 / 180.0) {
-			cmarmProc = min(12.0 / 180.0, cmarmProc + simdt / 60.0);
+			cmarmProc = std::min(12.0 / 180.0, cmarmProc + simdt / 60.0);
 			SetAnimation(cmarmAnim, cmarmProc);
 		}
 
@@ -504,7 +505,7 @@ void ML::clbkPreStep(double simt, double simdt, double mjd) {
 	case STATE_CMARM2:
 		// Move CM arm to 180 deg, no clue if 60s are OK?
 		if (cmarmProc < 1) {
-			cmarmProc = min(1.0, cmarmProc + simdt / 60.0);
+			cmarmProc = std::min(1.0, cmarmProc + simdt / 60.0);
 			SetAnimation(cmarmAnim, cmarmProc);
 		}
 
@@ -1211,7 +1212,7 @@ void ML::HoldDownForce(double MissionTime)
 		}
 		else if (MissionTime < 0.5)
 		{
-			double PinDragFactor = min(1.0, 1.0 - (MissionTime * 2.0));
+			double PinDragFactor = std::min(1.0, 1.0 - (MissionTime * 2.0));
 			sat->AddForce(_V(0, 0, -(sat->GetFirstStageThrust() * PinDragFactor)), _V(0, 0, 0));
 		}
 	}
@@ -1223,7 +1224,7 @@ void ML::HoldDownForce(double MissionTime)
 		}
 		else if (MissionTime < 0.5)
 		{
-			double PinDragFactor = min(1.0, 1.0 - (MissionTime * 2.0));
+			double PinDragFactor = std::min(1.0, 1.0 - (MissionTime * 2.0));
 			sat->AddForce(_V(0, 0, -(sat->GetFirstStageThrust() * PinDragFactor)), _V(0, 0, 0));
 		}
 	}

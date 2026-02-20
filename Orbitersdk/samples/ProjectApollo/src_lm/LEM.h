@@ -29,8 +29,10 @@
 #include "ORDEAL.h"
 
 // DS20060413 Include DirectInput
+#ifdef _WIN32
 #define DIRECTINPUT_VERSION 0x0800
 #include "dinput.h"
+#endif
 #include "vesim.h"
 #include "dsky.h"
 #include "IMU.h"
@@ -247,6 +249,8 @@ namespace mission
 
 // Callback for Vesim events
 void cbLMVesim(int inputID, int eventType, int newValue, void *pdata);
+
+class MCC;
 
 ///
 /// \ingroup LEM
@@ -639,17 +643,21 @@ public:
 	double DebugLineClearTimer;			// Timer for clearing debug line
 		
 	// DS20060413 DirectInput stuff
+#ifdef _WIN32
 	// Handle to DLL instance
 	HINSTANCE dllhandle;
 	// pointer to DirectInput class itself
 	LPDIRECTINPUT8 dx8ppv;
+#endif
 	// Joysticks-Enabled flag / counter - Zero if we aren't using DirectInput, nonzero is the number of joysticks we have.
 	int js_enabled;
+#ifdef _WIN32
 	// Pointers to DirectInput joystick devices
 	LPDIRECTINPUTDEVICE8 dx8_joystick[2]; // One for THC, one for RHC, ignore extras
 	DIDEVCAPS			 dx8_jscaps[2];   // Joystick capabilities
 	DIJOYSTATE2			 dx8_jstate[2];   // Joystick state
 	HRESULT				 dx8_failure;     // DX failure reason
+#endif
 	Vesim vesim;                          ///< Vessel Specific Input Mngr
 	int rhc_id;							  // Joystick # for the RHC
 	int rhc_rot_id;						  // ID of ROTATOR axis to use for RHC Z-axis
@@ -748,7 +756,7 @@ protected:
 	void SetPowerFailureLight(int m, bool state);
 	void SetStageSeqRelayLight(int m, bool state);
 
-#ifdef _OPENORBITER
+#if defined(_OPENORBITER) && defined(_WIN32)
 	void SetVCLighting(UINT meshidx, DWORD *matList, MatProp EmissionMode, double state, int cnt);
 	void SetVCLighting(UINT meshidx, int material, MatProp EmissionMode, double state, int cnt);
 #else

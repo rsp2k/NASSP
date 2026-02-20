@@ -1987,7 +1987,9 @@ void Saturn::JoystickTimestep()
 			sprintf(oapiDebugString(),"DX8JS: Joystick selected as RHC does not exist.");
 		}
 
+#ifdef _WIN32
 		HRESULT hr;
+#endif
 		ChannelValue val31;
 		e_object *direct_power1, *direct_power2;
 		val31 = agc.GetInputChannel(031); // Get current data
@@ -2065,7 +2067,8 @@ void Saturn::JoystickTimestep()
 			}
 			//sprintf(oapiDebugString(), "RHC: X/Y/Z = %d / %d / %d | rzx_id %d rot_id %d", rhc_x_pos, rhc_y_pos, rhc_rot_pos, rhc_rzx_id, rhc_rot_id);
 		}
-		else if (rhc_id != -1 && rhc_id < js_enabled) {	
+#ifdef _WIN32
+		else if (rhc_id != -1 && rhc_id < js_enabled) {
 			hr = dx8_joystick[rhc_id]->Poll();
 			if (FAILED(hr)) { // Did that work?
 				// Attempt to acquire the device
@@ -2075,7 +2078,7 @@ void Saturn::JoystickTimestep()
 				} else {
 					hr = dx8_joystick[rhc_id]->Poll();
 				}
-			}		
+			}
 			// Read data
 			dx8_joystick[rhc_id]->GetDeviceState(sizeof(dx8_jstate[rhc_id]), &dx8_jstate[rhc_id]);
 			rhc_x_pos = dx8_jstate[rhc_id].lX;
@@ -2108,8 +2111,10 @@ void Saturn::JoystickTimestep()
 					rhc_thctoggle_pressed = false;
 				}
 			}
+		}
+#endif
 		// Use Orbiter's attitude control as RHC
-		} else {
+		if (!enableVESIM && !(rhc_id != -1 && rhc_id < js_enabled)) {
 			// Roll
 			double rollLeft = rhc_keyboard_deflection[THGROUP_ATT_BANKLEFT - THGROUP_ATT_PITCHUP];
 			double rollRight = rhc_keyboard_deflection[THGROUP_ATT_BANKRIGHT - THGROUP_ATT_PITCHUP];
@@ -2522,6 +2527,7 @@ void Saturn::JoystickTimestep()
 				thc_rot_pos = vesim.getInputValue(CSM_AXIS_INPUT_RHC_Y);
 			}
 		}
+#ifdef _WIN32
 		else if (thc_id != -1 && thc_id < js_enabled){
 			hr = dx8_joystick[thc_id]->Poll();
 			if (FAILED(hr)) { // Did that work?
@@ -2532,7 +2538,7 @@ void Saturn::JoystickTimestep()
 				} else {
 					hr = dx8_joystick[thc_id]->Poll();
 				}
-			}		
+			}
 			// Read data
 			dx8_joystick[thc_id]->GetDeviceState(sizeof(dx8_jstate[thc_id]), &dx8_jstate[thc_id]);
 			thc_x_pos = dx8_jstate[thc_id].lX;
@@ -2565,7 +2571,7 @@ void Saturn::JoystickTimestep()
 				}
 				//sprintf(oapiDebugString(),"THC: %d", dx8_jstate[thc_id].rgdwPOV[thc_pov_id]);
 			}
-			
+
 			// RCS mode toggle
 			if (rhc_thctoggle && rhc_id == -1 && rhc_thctoggle_id != -1) {
 				if (dx8_jstate[thc_id].rgbButtons[rhc_thctoggle_id]) {
@@ -2577,9 +2583,10 @@ void Saturn::JoystickTimestep()
 					rhc_thctoggle_pressed = false;
 				}
 			}
-
+		}
+#endif
 		// Use Orbiter's attitude control as THC
-		} else {
+		if (!enableVESIM && !(thc_id != -1 && thc_id < js_enabled)) {
 			// Up/down
 			if (GetManualControlLevel(THGROUP_ATT_DOWN) > 0) {
 				thc_y_pos = (int) ((1. - GetManualControlLevel(THGROUP_ATT_DOWN)) * 32768.);

@@ -548,13 +548,13 @@ void VAB::clbkPostStep (double simt, double simdt, double mjd) {
 		double da = simdt / 90.0;
 		if (highBay1Door_Status == DOOR_CLOSING) {
 			if (highBay1Door_Proc > 0.0)
-				highBay1Door_Proc = max(0.0, highBay1Door_Proc - da);
+				highBay1Door_Proc = std::max(0.0, highBay1Door_Proc - da);
 			else
 				highBay1Door_Status = DOOR_CLOSED;
 
 		} else { // door opening
 			if (highBay1Door_Proc < 1.0)
-				highBay1Door_Proc = min(1.0, highBay1Door_Proc + da);
+				highBay1Door_Proc = std::min(1.0, highBay1Door_Proc + da);
 			else
 				highBay1Door_Status = DOOR_OPEN;
 		}
@@ -566,13 +566,13 @@ void VAB::clbkPostStep (double simt, double simdt, double mjd) {
 		double da = simdt / 90.0;
 		if (highBay3Door_Status == DOOR_CLOSING) {
 			if (highBay3Door_Proc > 0.0)
-				highBay3Door_Proc = max(0.0, highBay3Door_Proc - da);
+				highBay3Door_Proc = std::max(0.0, highBay3Door_Proc - da);
 			else
 				highBay3Door_Status = DOOR_CLOSED;
 
 		} else { // door opening
 			if (highBay3Door_Proc < 1.0)
-				highBay3Door_Proc = min(1.0, highBay3Door_Proc + da);
+				highBay3Door_Proc = std::min(1.0, highBay3Door_Proc + da);
 			else
 				highBay3Door_Status = DOOR_OPEN;
 		}
@@ -591,7 +591,7 @@ void VAB::clbkPostStep (double simt, double simdt, double mjd) {
 			if (crane_Status == CRANE_BUILDING) {
 				if (platform_Proc[0] > 0) {
 					for (i = 0; i < 5; i++) {
-						platform_Proc[i] = max(0.0, platform_Proc[i] - simdt / 1000.0);
+						platform_Proc[i] = std::max(0.0, platform_Proc[i] - simdt / 1000.0);
 					}
 				} else {
 					if (ml) {
@@ -603,7 +603,7 @@ void VAB::clbkPostStep (double simt, double simdt, double mjd) {
 			} else { // unbuilding
 				if (platform_Proc[0] < 1.0) {
 					for (i = 0; i < 5; i++) {
-						platform_Proc[i] = min(1.0, platform_Proc[i] + simdt / 1000.0);
+						platform_Proc[i] = std::min(1.0, platform_Proc[i] + simdt / 1000.0);
 					}
 					if (ml) {
 						ml->SetVABBuildState();
@@ -643,7 +643,7 @@ void VAB::clbkPostStep (double simt, double simdt, double mjd) {
 
 			if (crane_Status == CRANE_BUILDING) {
 				if (crane_Proc < 1.0)
-					crane_Proc = min(1.0, crane_Proc + da);
+					crane_Proc = std::min(1.0, crane_Proc + da);
 				else
 					crane_Status = CRANE_END;
 
@@ -660,7 +660,7 @@ void VAB::clbkPostStep (double simt, double simdt, double mjd) {
 
 				// Platforms
 				if (lav && crane_Proc > 0.8 && platform_Proc[lav->GetBuildStatus() - 1] < 1.0)
-					platform_Proc[lav->GetBuildStatus() - 1] = min(1.0, platform_Proc[lav->GetBuildStatus() - 1] + simdt / 1000.0);
+					platform_Proc[lav->GetBuildStatus() - 1] = std::min(1.0, platform_Proc[lav->GetBuildStatus() - 1] + simdt / 1000.0);
 
 				// Saturn Stage 1
 				if (currentAnimCrane == (int) animCrane[0])
@@ -668,7 +668,7 @@ void VAB::clbkPostStep (double simt, double simdt, double mjd) {
 
 			} else { // unbuilding
 				if (crane_Proc > 0.00001)
-					crane_Proc = max(0.00001, crane_Proc - da);
+					crane_Proc = std::max(0.00001, crane_Proc - da);
 				else
 					crane_Status = CRANE_BEGIN;
 
@@ -685,7 +685,7 @@ void VAB::clbkPostStep (double simt, double simdt, double mjd) {
 
 				// Platforms
 				if (lav &&  crane_Proc < 0.95 && crane_Proc > 0.8 && platform_Proc[lav->GetBuildStatus() - 1] > 0)
-					platform_Proc[lav->GetBuildStatus() - 1] = max(0, platform_Proc[lav->GetBuildStatus() - 1] - simdt / 1000.0);
+					platform_Proc[lav->GetBuildStatus() - 1] = std::max(0.0, platform_Proc[lav->GetBuildStatus() - 1] - simdt / 1000.0);
 
 				// Saturn Stage 1
 				if (currentAnimCrane == (int) animCrane[0]) {

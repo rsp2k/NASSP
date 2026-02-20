@@ -21,6 +21,7 @@ See http://nassp.sourceforge.net/license/ for more details.
 
 **************************************************************************/
 
+#include <algorithm>
 #include "rtcc.h"
 
 //TBD: BLMDFQ etc.
@@ -189,6 +190,9 @@ int RTCC::ELNMVC(double &TL, double TR, int L, unsigned &NumVec, int &TUP)
 	//64 = On if requested ephemeris is not being carried
 	//128 = On if requested interval does not overlap ephemeris span
 	int err = 0;
+	double TREQ, T_Mid;
+	unsigned LB, UB, Mid;
+	bool firstpass = true;
 
 	//Obtain pointer to ephemeris table name
 	OrbitEphemerisTable *tab;
@@ -240,9 +244,6 @@ int RTCC::ELNMVC(double &TL, double TR, int L, unsigned &NumVec, int &TUP)
 		goto RTCC_ELNMVC_2B;
 	}
 	//Set up counters and flags to find location of TL in ephemeris table
-	double TREQ, T_Mid;
-	unsigned LB, UB, Mid;
-	bool firstpass = true;
 	LB = 0;
 	UB = tab->EPHEM.table.size() - 1;
 	TREQ = TL;
@@ -800,6 +801,7 @@ void RTCC::ELVCTR(const ELVCTRInputTable &in, ELVCTROutputTable2 &out, Ephemeris
 	}
 
 	unsigned nvec = 0;
+	unsigned V;
 	double TS_stored = 0, TE_stored = 0;
 	bool restore = false;
 	unsigned ORER = in.ORER;
@@ -879,21 +881,23 @@ void RTCC::ELVCTR(const ELVCTRInputTable &in, ELVCTROutputTable2 &out, Ephemeris
 		}
 		goto RTCC_ELVCTR_H;
 	RTCC_ELVCTR_3:
-		ORER = 1;
-		unsigned E = 0;
-		while (EPH.table[E].GMT <= in.GMT)
 		{
-			//Direct hit
-			if (EPH.table[E].GMT == in.GMT)
+			ORER = 1;
+			unsigned E = 0;
+			while (EPH.table[E].GMT <= in.GMT)
 			{
-				goto RTCC_ELVCTR_5A;
+				//Direct hit
+				if (EPH.table[E].GMT == in.GMT)
+				{
+					goto RTCC_ELVCTR_5A;
+				}
+				E++;
 			}
-			E++;
+			TE = EPH.table[E].GMT;
+			TS = EPH.table[E - 1].GMT;
 		}
-		TE = EPH.table[E].GMT;
-		TS = EPH.table[E - 1].GMT;
 	RTCC_ELVCTR_H:
-		unsigned V = 0;
+		V = 0;
 		while (TS >= EPH.table[V].GMT)
 		{
 			if (TS == EPH.table[V].GMT)
@@ -905,25 +909,27 @@ void RTCC::ELVCTR(const ELVCTRInputTable &in, ELVCTROutputTable2 &out, Ephemeris
 		out.ErrorCode = 255;
 		return;
 	RTCC_ELVCTR_4:
-		//Save stuff
-		restore = true;
-		nvec = EPH.Header.NumVec;
-		TS_stored = EPH.Header.TL;
-		TE_stored = EPH.Header.TR;
-		unsigned NV = 1;
-		while (abs (TE - EPH.table[NV - 1].GMT) > 0.000001) //To avoid floating point issues
 		{
-			if (TE < EPH.table[NV - 1].GMT)
+			//Save stuff
+			restore = true;
+			nvec = EPH.Header.NumVec;
+			TS_stored = EPH.Header.TL;
+			TE_stored = EPH.Header.TR;
+			unsigned NV = 1;
+			while (abs (TE - EPH.table[NV - 1].GMT) > 0.000001) //To avoid floating point issues
 			{
-				out.ErrorCode = 255;
-				return;
+				if (TE < EPH.table[NV - 1].GMT)
+				{
+					out.ErrorCode = 255;
+					return;
+				}
+				NV++;
 			}
-			NV++;
+			EPH.Header.NumVec = NV - V;
+			EPH.Header.Offset = V;
+			EPH.Header.TL = TS;
+			EPH.Header.TR = TE;
 		}
-		EPH.Header.NumVec = NV - V;
-		EPH.Header.Offset = V;
-		EPH.Header.TL = TS;
-		EPH.Header.TR = TE;
 	}
 
 RTCC_ELVCTR_5A:
@@ -1749,6 +1755,41 @@ void RTCC::PLAWDT(const PLAWDTInput &in, PLAWDTOutput &out)
 		}
 		//We need to consider S-IVB venting
 		mpt = GetMPTPointer(-in.TableCode);
+		{
+			//Search for TLI
+			bool tli = false;
+			unsigned tlinum;
+			for (unsigned i = 0;i < mpt->ManeuverNum;i++)
+			{
+				if (mpt->mantable[i].AttitudeCode == RTCC_ATTITUDE_SIVB_IGM)
+				{
+					tli = true;
+					tlinum = i;
+				}
+			}
+			//Do we have a TLI?
+			if (tli)
+			{
+				//Yes, end time for venting is TLI plus MCGVNT
+				T_NV = mpt->TimeToEndManeuver[tlinum] + SystemParameters.MCGVNT*3600.0;
+			}
+			else
+			{
+				//No, end time for venting is requested time
+				T_NV = T_UP;
+			}
+		}
+		//Convert to GET
+		T_NV = T_NV - GetGMTLO()*3600.0;
+		goto RTCC_PLAWDT_3_G;
+	}
+	//Option 1
+	mpt = GetMPTPointer(in.TableCode);
+	if (in.KFactorOpt)
+	{
+		out.KFactor = mpt->KFactor;
+	}
+	{
 		//Search for TLI
 		bool tli = false;
 		unsigned tlinum;
@@ -1771,37 +1812,6 @@ void RTCC::PLAWDT(const PLAWDTInput &in, PLAWDTOutput &out)
 			//No, end time for venting is requested time
 			T_NV = T_UP;
 		}
-		//Convert to GET
-		T_NV = T_NV - GetGMTLO()*3600.0;
-		goto RTCC_PLAWDT_3_G;
-	}
-	//Option 1
-	mpt = GetMPTPointer(in.TableCode);
-	if (in.KFactorOpt)
-	{
-		out.KFactor = mpt->KFactor;
-	}
-	//Search for TLI
-	bool tli = false;
-	unsigned tlinum;
-	for (unsigned i = 0;i < mpt->ManeuverNum;i++)
-	{
-		if (mpt->mantable[i].AttitudeCode == RTCC_ATTITUDE_SIVB_IGM)
-		{
-			tli = true;
-			tlinum = i;
-		}
-	}
-	//Do we have a TLI?
-	if (tli)
-	{
-		//Yes, end time for venting is TLI plus MCGVNT
-		T_NV = mpt->TimeToEndManeuver[tlinum] + SystemParameters.MCGVNT*3600.0;
-	}
-	else
-	{
-		//No, end time for venting is requested time
-		T_NV = T_UP;
 	}
 	//Convert to GET
 	T_NV = T_NV - GetGMTLO()*3600.0;
@@ -1940,7 +1950,7 @@ RTCC_PLAWDT_M_5:
 	if (CC[RTCC_CONFIG_C])
 	{
 		out.ConfigWeight = out.ConfigWeight + out.CSMWeight;
-		out.ConfigArea = max(out.ConfigArea, out.CSMArea);
+		out.ConfigArea = std::max(out.ConfigArea, out.CSMArea);
 	}
 	if (CC[RTCC_CONFIG_S] == false)
 	{
@@ -2011,12 +2021,12 @@ RTCC_PLAWDT_8_WDOT:
 	}
 RTCC_PLAWDT_8_Y:
 	out.ConfigWeight = out.ConfigWeight + out.SIVBWeight;
-	out.ConfigArea = max(out.ConfigArea, out.SIVBArea);
+	out.ConfigArea = std::max(out.ConfigArea, out.SIVBArea);
 RTCC_PLAWDT_8_Z:
 	if (CC[RTCC_CONFIG_A])
 	{
 		out.ConfigWeight = out.ConfigWeight + out.LMAscWeight;
-		out.ConfigArea = max(out.ConfigArea, out.LMAscArea);
+		out.ConfigArea = std::max(out.ConfigArea, out.LMAscArea);
 	}
 	else
 	{
@@ -2026,7 +2036,7 @@ RTCC_PLAWDT_8_Z:
 	if (CC[RTCC_CONFIG_D])
 	{
 		out.ConfigWeight = out.ConfigWeight + out.LMDscWeight;
-		out.ConfigArea = max(out.ConfigArea, out.LMDscArea);
+		out.ConfigArea = std::max(out.ConfigArea, out.LMDscArea);
 	}
 	else
 	{
@@ -2079,72 +2089,74 @@ bool RTCC::PLEFEM(int IND, double HOUR, int YEAR, VECTOR3 *R_EM, VECTOR3 *V_EM, 
 	//Is time contained in Sun/Moon data array?
 	if (j < 0 || j > 65) goto RTCC_PLEFEM_A;
 
-	double x[18];
-	bool des[4] = {false, false, false, false};
+	{
+		double x[18];
+		bool des[4] = {false, false, false, false};
 
-	//Which data to get?
-	switch (abs(IND))
-	{
-	case 1:
-		des[0] = des[1] = des[2] = true;
-		break;
-	case 2:
-		des[0] = des[1] = des[2] = des[3] = true;
-		break;
-	case 3:
-		des[1] = des[2] = des[3] = true;
-		break;
-	case 4:
-		des[1] = des[2] = true;
-		break;
-	case 5:
-		des[3] = true;
-		break;
-	default:
-		goto RTCC_PLEFEM_A;
+		//Which data to get?
+		switch (abs(IND))
+		{
+		case 1:
+			des[0] = des[1] = des[2] = true;
+			break;
+		case 2:
+			des[0] = des[1] = des[2] = des[3] = true;
+			break;
+		case 3:
+			des[1] = des[2] = des[3] = true;
+			break;
+		case 4:
+			des[1] = des[2] = true;
+			break;
+		case 5:
+			des[3] = true;
+			break;
+		default:
+			goto RTCC_PLEFEM_A;
+		}
+
+		for (k = 0;k < 18;k++)
+		{
+			if (k < 3)
+			{
+				//Sun position
+				if (des[0] == false) continue;
+			}
+			else if (k < 6)
+			{
+				//Moon position
+				if (des[1] == false) continue;
+			}
+			else if (k < 9)
+			{
+				//Moon velocity
+				if (des[2] == false) continue;
+			}
+			else
+			{
+				//Moon libration
+				if (des[3] == false) break;
+			}
+			x[k] = C[0] * MDGSUN.data[j][k] + C[1] * MDGSUN.data[j + 1][k] + C[2] * MDGSUN.data[j + 2][k] + C[3] * MDGSUN.data[j + 3][k] + C[4] * MDGSUN.data[j + 4][k] + C[5] * MDGSUN.data[j + 5][k];
+		}
+		if (des[0] && R_ES)
+		{
+			*R_ES = _V(x[0], x[1], x[2])*SystemParameters.MCCMCU;
+		}
+		if (des[1] && R_EM)
+		{
+			*R_EM = _V(x[3], x[4], x[5])*SystemParameters.MCCMCU;
+		}
+		if (des[2] && V_EM)
+		{
+			*V_EM = _V(x[6], x[7], x[8])*SystemParameters.MCCMCU / 3600.0;
+		}
+		if (des[3] && PNL)
+		{
+			*PNL = _M(x[9], x[10], x[11], x[12], x[13], x[14], x[15], x[16], x[17]);
+		}
 	}
 
-	for (k = 0;k < 18;k++)
-	{
-		if (k < 3)
-		{
-			//Sun position
-			if (des[0] == false) continue;
-		}
-		else if (k < 6)
-		{
-			//Moon position
-			if (des[1] == false) continue;
-		}
-		else if (k < 9)
-		{
-			//Moon velocity
-			if (des[2] == false) continue;
-		}
-		else
-		{
-			//Moon libration
-			if (des[3] == false) break;
-		}
-		x[k] = C[0] * MDGSUN.data[j][k] + C[1] * MDGSUN.data[j + 1][k] + C[2] * MDGSUN.data[j + 2][k] + C[3] * MDGSUN.data[j + 3][k] + C[4] * MDGSUN.data[j + 4][k] + C[5] * MDGSUN.data[j + 5][k];
-	}
-	if (des[0] && R_ES)
-	{
-		*R_ES = _V(x[0], x[1], x[2])*SystemParameters.MCCMCU;
-	}
-	if (des[1] && R_EM)
-	{
-		*R_EM = _V(x[3], x[4], x[5])*SystemParameters.MCCMCU;
-	}
-	if (des[2] && V_EM)
-	{
-		*V_EM = _V(x[6], x[7], x[8])*SystemParameters.MCCMCU / 3600.0;
-	}
-	if (des[3] && PNL)
-	{
-		*PNL = _M(x[9], x[10], x[11], x[12], x[13], x[14], x[15], x[16], x[17]);
-	}
-	
 	return false;
 RTCC_PLEFEM_A:
 	//Error return

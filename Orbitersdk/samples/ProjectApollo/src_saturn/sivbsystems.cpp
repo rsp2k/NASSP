@@ -97,7 +97,7 @@ const double R = 8314.4621;										// (L*Pa) / (mol*K)
 const double LH2_TANK_VOLUME = 294.27*1000.0;					// Liters
 const double M_H2 = 2.01588;									// g/mol
 const double LH2_ENTHALPY_VAPORIZATION = 0.44936*1000.0 / M_H2; // J/g
-const double GH2_TEMP = 83.3;									// K, value is 150°R
+const double GH2_TEMP = 83.3;									// K, value is 150ï¿½R
 const double CVS_VALVE_SIZE = 0.009;
 const double CVS_BYPASS_VALVE_SIZE = 0.002;
 const double LH2_NPV_VALVE_SIZE = 0.0226; //TBD: 0.09 works best for post TLI, might be a temperature issue
@@ -510,7 +510,7 @@ void SIVBSystems::CreateParticleEffects(double TRANZ)
 {
 	//TRANZ is CG location on z-axis (Orbiter)
 
-	//LH2 NPV: at STA 1601.9 (Saturn IB). Vent 1 is near position I, rotated 25° to position IV
+	//LH2 NPV: at STA 1601.9 (Saturn IB). Vent 1 is near position I, rotated 25ï¿½ to position IV
 	if (LH2_NPV_Stream1) vessel->DelExhaustStream(LH2_NPV_Stream1);
 	LH2_NPV_Stream1 = vessel->AddParticleStream(&lh2_npv_venting_spec, _V(-1.395485500267790, 2.992628312795018, 1601.9*0.0254 - TRANZ), _V(-0.422618261740699, 0.906307787036650, 0.0), &LH2_NPV_Stream_Lvl);
 	
@@ -524,7 +524,7 @@ void SIVBSystems::CreateParticleEffects(double TRANZ)
 	if (LH2_CVS_Stream2) vessel->DelExhaustStream(LH2_CVS_Stream2);
 	LH2_CVS_Stream2 = vessel->AddParticleStream(&lh2_cvs_venting_spec, _V(2.352827103720118, -2.352827103720118, 1600.0*0.0254 - TRANZ), _V(0.0, 0.0, -1.0), &LH2_CVS_Stream_Lvl);
 
-	//LOX NPV: at STA 1199.304 (Saturn IB). Vent I is near position IV, rotated 14°27' to position III
+	//LOX NPV: at STA 1199.304 (Saturn IB). Vent I is near position IV, rotated 14ï¿½27' to position III
 	if (LOX_NPV_Stream1) vessel->DelExhaustStream(LOX_NPV_Stream1);
 	LOX_NPV_Stream1 = vessel->AddParticleStream(&lox_npv_venting_spec, _V(-3.197543770821965, -0.823964704145541, 1199.304*0.0254 - TRANZ), _V(-0.968365769479699, -0.249535040625542, 0.0), &LOX_NPV_Stream_Lvl);
 
@@ -841,7 +841,7 @@ void SIVBSystems::UpdatePropellants()
 		{
 			double of = (MixtureRatio / (1.0 + MixtureRatio));
 			oxidMass -= (lastPropellantMass - p) * of;
-			oxidMass = max(oxidMass, 0);
+			oxidMass = max(oxidMass, 0.0);
 
 		}
 	}

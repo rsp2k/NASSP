@@ -25,6 +25,7 @@
 #ifndef __PROJECTAPOLLOMFD_H
 #define __PROJECTAPOLLOMFD_H
 
+#include "nassp_platform.h"
 #include "ProjectApolloMFDButtons.h"
 
 class Saturn;
@@ -128,7 +129,11 @@ public:
 	void ReadStatus (FILEHANDLE scn);
 	void StoreStatus (void) const;
 	void RecallStatus (void);
+#ifdef _WIN32
 	static int MsgProc (UINT msg, UINT mfd, WPARAM wparam, LPARAM lparam);
+#else
+	static OAPI_MSGTYPE MsgProc (MFD_msg msg, MfdId mfd, MFDMODEOPENSPEC *param, VESSEL *vessel);
+#endif
 
 protected:
 

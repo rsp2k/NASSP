@@ -69,6 +69,7 @@ void FDAI::Init(VESSEL *v)
 
 void FDAI::InitGL() {
 
+#ifdef _WIN32
 	GLuint      PixelFormat;
 	BITMAPINFOHEADER BIH;
 	int iSize = sizeof(BITMAPINFOHEADER);
@@ -82,7 +83,7 @@ void FDAI::InitGL() {
 	void* m_pBits;
 	hDC2 = CreateCompatibleDC(NULL);//we make a new DC and DIbitmap for OpenGL to draw onto
 	static  PIXELFORMATDESCRIPTOR pfd2;
-	DescribePixelFormat(hDC2, 1, sizeof(PIXELFORMATDESCRIPTOR), &pfd2);//just get a random pixel format.. 
+	DescribePixelFormat(hDC2, 1, sizeof(PIXELFORMATDESCRIPTOR), &pfd2);//just get a random pixel format..
 	BIH.biBitCount = pfd2.cColorBits;//to get the current bit depth.. !?
 	hBMP = CreateDIBSection(hDC2, (BITMAPINFO*)&BIH, DIB_RGB_COLORS, &m_pBits, NULL, 0);
 	hBMP_old = (HBITMAP)SelectObject(hDC2, hBMP);
@@ -91,7 +92,7 @@ void FDAI::InitGL() {
 		1,                                                          // Version Number
 		PFD_DRAW_TO_BITMAP |                                        // Format Must Support Bitmap Rendering
 		PFD_SUPPORT_OPENGL |
-		PFD_SUPPORT_GDI,											// Format Must Support OpenGL,                                           
+		PFD_SUPPORT_GDI,											// Format Must Support OpenGL,
 		0,//        PFD_TYPE_RGBA,                                              // Request An RGBA Format
 		16,															// Select Our Color Depth
 		0, 0, 0, 0, 0, 0,                                           // Color Bits Ignored
@@ -99,7 +100,7 @@ void FDAI::InitGL() {
 		0,                                                          // Shift Bit Ignored
 		0,                                                          // No Accumulation Buffer
 		0, 0, 0, 0,                                                 // Accumulation Bits Ignored
-		0,//16,                                                         // 16Bit Z-Buffer (Depth Buffer)  
+		0,//16,                                                         // 16Bit Z-Buffer (Depth Buffer)
 		0,                                                          // No Stencil Buffer
 		0,                                                          // No Auxiliary Buffer
 		0,//PFD_MAIN_PLANE,                                             // Main Drawing Layer
@@ -137,7 +138,7 @@ void FDAI::InitGL() {
 	glMatrixMode(GL_PROJECTION);                    // Select The Projection Matrix
 	glLoadIdentity();                               // Reset The Projection Matrix
 	gluPerspective(45.0f, 1.0, 1.0f, 1000.0f);
-	glMatrixMode(GL_MODELVIEW);                     // Select The Modelview Matrix          
+	glMatrixMode(GL_MODELVIEW);                     // Select The Modelview Matrix
 	glLoadIdentity();                               // Reset The Projection Matrix
 
 	//some ambiental setup
@@ -157,7 +158,7 @@ void FDAI::InitGL() {
 	//defining our geometry and composing a display list;
 	list_name = glGenLists(1);
 	glNewList(list_name, GL_COMPILE);
-	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);             // Clear The Screen And The Depth Buffer        
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);             // Clear The Screen And The Depth Buffer
 	glColor3f(1.0, 1.0, 1.0);
 	quadObj = gluNewQuadric();
 	gluQuadricTexture(quadObj, GL_TRUE);
@@ -165,12 +166,16 @@ void FDAI::InitGL() {
 	glEndList();
 
 	init = 1;		//that's it. If we made it so far, we can use OpenGL
+#else
+	// FDAI off-screen OpenGL rendering requires Windows GDI/WGL
+#endif
 }
 
 FDAI::~FDAI() {
 
 	if (init) {
 		gluDeleteQuadric(quadObj);
+#ifdef _WIN32
 		wglMakeCurrent(NULL, NULL);	//standard OpenGL release
 		BOOL ret = wglDeleteContext(hRC);
 		hRC = NULL;
@@ -178,6 +183,7 @@ FDAI::~FDAI() {
 		DeleteObject(hBMP);
 		DeleteDC(hDC2);
 		hDC2 = 0;
+#endif
 	}
 	oapiDestroySurface(hBallSurf);
 	oapiReleasePen(penBlack);
@@ -295,6 +301,7 @@ void FDAI::PaintMe(VECTOR3 rates, VECTOR3 errors, SURFHANDLE surf, SURFHANDLE hF
 
 	// Don't do the OpenGL calculations every timestep
 	if (smooth || lastPaintTime == -1 || ((length(lastPaintAtt - target) > 0.005 || oapiGetSysTime() > lastPaintTime + 2.0) && oapiGetSysTime() > lastPaintTime + 0.1)) {
+#ifdef _WIN32
 		int ret = wglMakeCurrent(hDC2, hRC);
 		MoveBall2D();
 		glCallList(list_name);	//render
@@ -306,6 +313,7 @@ void FDAI::PaintMe(VECTOR3 rates, VECTOR3 errors, SURFHANDLE surf, SURFHANDLE hF
 		HDC hDC = oapiGetDC(hBallSurf);
 		BitBlt(hDC, 0, 0, 180, 180, hDC2, 0, 0, SRCCOPY);
 		oapiReleaseDC(hBallSurf, hDC);
+#endif
 	}
 
 	oapiBlt(surf, hBallSurf, 43, 43, 10, 10, 150, 150, SURF_PREDEF_CK);//then we bitblt onto the panel.
@@ -496,6 +504,7 @@ void FDAI::SystemTimestep(double simdt) {
 
 int FDAI::LoadOGLBitmap(char *filename) {
 
+#ifdef _WIN32
 	unsigned char *l_texture;
 	int l_index, l_index2 = 0;
 	FILE *file;
@@ -538,6 +547,9 @@ int FDAI::LoadOGLBitmap(char *filename) {
 	free(l_texture);
 
 	return (num_texture);
+#else
+	return 0;
+#endif
 }
 
 // Helper function for getting the minimum of 4 floats
@@ -623,6 +635,7 @@ typedef sBGR *pBGR;
 // Returns the DI (Device Independent) bits of the Bitmap
 // Here I use 32 bit since it's easy to adress in memory and no
 // padding of the horizontal lines is required.
+#ifdef _WIN32
 pBGR MyGetDibBits(HDC hdcSrc, HBITMAP hBmpSrc, int nx, int ny)
 {
 	BITMAPINFO bi;
@@ -647,6 +660,7 @@ pBGR MyGetDibBits(HDC hdcSrc, HBITMAP hBmpSrc, int nx, int ny)
 	}
 	return buf;
 }
+#endif
 
 bool FDAI::IsPowered()
 

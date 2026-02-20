@@ -24,6 +24,7 @@
 
 #include "Mission.h"
 #include "OrbiterAPI.h"
+#include "nassp_platform.h"
 #include <map>
 
 std::map<std::string, mission::Mission*> pa_mission_hashmap;

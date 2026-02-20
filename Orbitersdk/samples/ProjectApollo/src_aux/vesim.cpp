@@ -24,12 +24,15 @@ See http://nassp.sourceforge.net/license/ for more details.
 
 #define SECURE
 
+#include <algorithm>
 #include <string>
 #include <sstream>
 #include "Orbitersdk.h"
 
+#ifdef _WIN32
 #define DIRECTINPUT_VERSION 0x0800
 #include "dinput.h"
+#endif
 
 #include "vesim.h"
 
@@ -218,13 +221,16 @@ VesimDevice::VesimDevice(Vesim *parent) : parent(parent), name("Keyboard") {
 	type = VESIM_DEVICETYPE_KEYBOARD; 
 };
 
-VesimDevice::VesimDevice(Vesim *parent, const char* deviceName, LPDIRECTINPUTDEVICE8 dx8_joystick) : 
+#ifdef _WIN32
+VesimDevice::VesimDevice(Vesim *parent, const char* deviceName, LPDIRECTINPUTDEVICE8 dx8_joystick) :
 	parent(parent),  name(deviceName), dx8_joystick(dx8_joystick) {
 	type = VESIM_DEVICETYPE_JOYSTICK;
 	dx8_joystick->SetDataFormat(&c_dfDIJoystick2);
 };
+#endif
 
 void VesimDevice::poolDevice() {
+#ifdef _WIN32
 	if (type == VESIM_DEVICETYPE_JOYSTICK) {
 		HRESULT hr = dx8_joystick->Poll();
 		if (FAILED(hr)) { // Did that work?
@@ -242,6 +248,7 @@ void VesimDevice::poolDevice() {
 		// Read data
 		dx8_joystick->GetDeviceState(sizeof(dx8_jstate), &dx8_jstate);
 	}
+#endif
 }
 
 VesimDevice::~VesimDevice() {
@@ -264,6 +271,7 @@ Vesim::Vesim(CbInputChanged cbInputChanged, void *pCbData) : cbInputChanged(cbIn
 }
 
 Vesim::~Vesim() {
+#ifdef _WIN32
 	int ndev = vdev.size();
 	for (int i = 0; i < ndev; i++) {
 		VesimDevice *d = &vdev[i];
@@ -272,11 +280,13 @@ Vesim::~Vesim() {
 			d->dx8_joystick->Release();
 		}
 	}
+#endif
 #ifdef _DEBUG
 	fclose(out_file);
 #endif
 }
 
+#ifdef _WIN32
 BOOL CALLBACK VesimEnumJoysticksCB(const DIDEVICEINSTANCE* pdidInstance, VOID* pVesim)
 {
 	class Vesim* ves = (Vesim*)pVesim; // Pointer to us
@@ -298,6 +308,7 @@ BOOL CALLBACK VesimEnumJoysticksCB(const DIDEVICEINSTANCE* pdidInstance, VOID* p
 
 	return DIENUM_CONTINUE; // and keep enumerating
 }
+#endif
 
 std::string getDeviceInputFileName(char* vesselStationName, std::string deviceName, bool isUserCfg) {
 	std::string ret("Config/ProjectApollo/Vesim/");
@@ -315,7 +326,9 @@ bool Vesim::setupDevices(char* vesselStationName, LPDIRECTINPUT8 dx8ppv){
 #endif
 	this->vesselStationName = vesselStationName;
 	this->dx8ppv = dx8ppv;
+#ifdef _WIN32
 	dx8ppv->EnumDevices(DI8DEVCLASS_GAMECTRL, VesimEnumJoysticksCB, this, DIEDFL_ATTACHEDONLY);
+#endif
 	int ndev = vdev.size();
 	for (int devid = 0; devid < ndev; devid++) {
 		std::string devicename = vdev[devid].name;
@@ -526,7 +539,7 @@ int Vesim::clbkConsumeBufferedKey(DWORD key, bool down, char *keystate) {
 		fprintf(out_file, "Key callback key:%d inpidx:%d \n", (int) key, inpidx);
 		fflush(out_file);
 #endif
-		boolean isSet = false;
+		bool isSet = false;
 		int newValue = 0;
 		if (inpidx >= 0) {
 			VesimInput *inp = &vinp[inpidx];
@@ -632,14 +645,14 @@ void  Vesim::poolDevices() {
 					if ((povval & 0xFFFF) != 0xFFFF) {																
 						double povcos = cos(PI*povval / 18000.0);
 						double povsin = sin(PI*povval / 18000.0);
-						double maxnorm = max(abs(povcos), abs(povsin));
+						double maxnorm = std::max(abs(povcos), abs(povsin));
 						povcos = povcos / maxnorm;
 						povsin = povsin / maxnorm;
 						if (povidx & 1) {
-							newValue = min((int)round(32768 - 327678.0*povcos), 65535);
+							newValue = std::min((int)round(32768 - 327678.0*povcos), 65535);
 						}
 						else {
-							newValue = min((int)round(32768 + 327678.0*povsin), 65535);
+							newValue = std::min((int)round(32768 + 327678.0*povsin), 65535);
 						}
 						isSet = true;						
 					}

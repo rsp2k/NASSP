@@ -28,6 +28,19 @@
 #endif
 #include "Orbitersdk.h"
 
+#ifndef _WIN32
+#include <cstdint>
+#ifndef DWORD
+typedef uint32_t DWORD;
+#endif
+#ifndef __min
+#define __min(a,b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef __max
+#define __max(a,b) (((a) > (b)) ? (a) : (b))
+#endif
+#endif
+
 class Mesh
 { public:
   Mesh();

@@ -25,8 +25,16 @@
 /// \bug Avoids bug in VC++
 #pragma once
 
-#include < GL\gl.h >                                
-#include < GL\glu.h >
+#include <GL/gl.h>
+#include <GL/glu.h>
+
+#ifndef _WIN32
+// Stub Windows GDI/WGL types for FDAI off-screen rendering
+// (functional implementation requires platform-specific rewrite)
+typedef void* HDC;
+typedef void* HGLRC;
+typedef void* HBITMAP;
+#endif
 
 class FDAI {
 

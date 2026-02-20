@@ -22,6 +22,7 @@
 
   **************************************************************************/
 
+#include "nassp_platform.h"
 #include "connector.h"
 #include "MFDconnector.h"
 
@@ -42,7 +43,11 @@ public:
 	void RecallStatus (void);
 	void substituteVariables(char *buffer,int buflen);
 
+#ifdef _WIN32
 	static int MsgProc (UINT msg, UINT mfd, WPARAM wparam, LPARAM lparam);
+#else
+	static OAPI_MSGTYPE MsgProc (MFD_msg msg, MfdId mfd, MFDMODEOPENSPEC *param, VESSEL *vessel);
+#endif
 
 	MFDConnector conn;
 	vector<ChecklistGroup> groups;

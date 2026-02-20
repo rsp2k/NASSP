@@ -22,6 +22,9 @@
 
   **************************************************************************/
 
+#include "nassp_platform.h"
+#include "Orbitersdk.h"
+
 //These are my best guess based on this https://www.nasa.gov/history/alsj/ApolloFlags-Condition.html and LROC quickmap
 //a11	8.2m	fell
 //a12	17.3m	standing

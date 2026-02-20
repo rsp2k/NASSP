@@ -112,8 +112,10 @@ SaturnV::SaturnV (OBJHANDLE hObj, int fmodel) : Saturn (hObj, fmodel),
 void SaturnV::initSaturnV()
 
 {
+#ifdef _WIN32
 	// DS20060301 Save DLL instance handle for later abuse
 	dllhandle = g_Param.hDLL;
+#endif
 
 	//
 	// Do the basic initialisation from the

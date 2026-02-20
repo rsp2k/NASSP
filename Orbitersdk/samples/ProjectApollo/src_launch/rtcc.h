@@ -27,6 +27,8 @@ See http://nassp.sourceforge.net/license/ for more details.
 #include <vector>
 #include <deque>
 #include <bitset>
+
+class MCC;
 #include "../src_sys/yaAGC/agc_engine.h"
 #include "../src_lm/yaAGS/aea_engine.h"
 #include "../src_rtccmfd/OrbMech.h"
@@ -314,7 +316,7 @@ struct EarthEntryOpt
 	double TIGguess; //Initial estimate for the TIG
 	double ReA = 0; //Reentry angle at entry interface, 0 starts iteration to find reentry angle
 	double lng; //Longitude of the desired splashdown coordinates
-	bool nominal; //Calculates minimum DV deorbit or nominal 31.7° line deorbit
+	bool nominal; //Calculates minimum DV deorbit or nominal 31.7ï¿½ line deorbit
 	int enginetype = RTCC_ENGINETYPE_CSMSPS;		//Engine type used for the maneuver
 	bool entrylongmanual; //Targeting a landing zone or a manual landing longitude
 	bool useSV = false;		//true if state vector is to be used
@@ -507,7 +509,7 @@ struct LunarLiftoffTimeOpt
 	LunarLiftoffTimeOpt();
 
 	//Flag that controls at which time CSI is done
-	//0: CSI is done 90° from insertion
+	//0: CSI is done 90ï¿½ from insertion
 	//1: CSI is done at an input elapsed time from insertion
 	//2: CSI is done at LM apocynthion
 	int I_BURN;
@@ -812,7 +814,7 @@ struct SPQOpt //Coelliptic Sequence Processor
 	bool N_PC = false;
 	//Plane change threshold
 	double GMT_BNPC = 0.0;
-	//Initial phase angle (0 = -180° to 180°, 1 = 0 to 180°, 2 = -180° to 0)
+	//Initial phase angle (0 = -180ï¿½ to 180ï¿½, 1 = 0 to 180ï¿½, 2 = -180ï¿½ to 0)
 	int I_Theta = 0;
 	//0 = CDH not scheduled, 1 = CDH scheduled
 	bool CDH = true;
@@ -3296,7 +3298,7 @@ public:
 		int Chaser = 3;
 		double CSMVectorTime = 0.0;
 		double ThresholdTime = 0.0;
-		//CSI Flag: 0 = CSI done 90° from insertion, negative: CSI at LM apocynthion, positive: CSI done at a delta time from insertion
+		//CSI Flag: 0 = CSI done 90ï¿½ from insertion, negative: CSI at LM apocynthion, positive: CSI done at a delta time from insertion
 		double CSI_Flag = -1.0;
 		//CDH Flag: 0 = CDH done at upcoming apsis after CSI, positive: CDH is done at N/2 after CSI, must be odd number
 		int CDH_Flag = 1;
@@ -4108,7 +4110,7 @@ public:
 		//Block 38
 		double ActualWedgeAngle;
 		//Block 40
-		double LDPPAzimuth = 0.0; //Greater or equal to zero, lower than 360°. If 0, LDPP will compute azimuth
+		double LDPPAzimuth = 0.0; //Greater or equal to zero, lower than 360ï¿½. If 0, LDPP will compute azimuth
 		//Block 41
 		double LDPPHeightofPDI = 50000.0*0.3048;
 		//Block 42 1st word
@@ -4281,7 +4283,7 @@ public:
 		int R31_BurnMode;				//1 = DV, 2 = DT, 3 = V, Gamma Target (only SPS)
 		double R31_dt;
 		double R31_dv;
-		int R31_AttitudeMode;			//1 = LVLH, 2 = 31.7° window line on horizon
+		int R31_AttitudeMode;			//1 = LVLH, 2 = 31.7ï¿½ window line on horizon
 		VECTOR3 R31_LVLHAttitude;
 		double R31_UllageTime;
 		bool R31_Use4UllageThrusters;	//0 = two thrusters, 1 = four thrusters

@@ -926,16 +926,19 @@ void LEM::JoystickTimestep(double simdt)
 		// 480 points per count.
 
 		// Read data
+#ifdef _WIN32
 		HRESULT hr;
+#endif
 		// Handle RHC
 		if (enableVESIM) {
 			if (GetAttitudeMode() == RCS_ROT) {
 				rhc_pos[0] = vesim.getInputValue(LM_AXIS_INPUT_ACAR);
 				rhc_pos[1] = vesim.getInputValue(LM_AXIS_INPUT_ACAP);
 				rhc_pos[2] = 65536 - vesim.getInputValue(LM_AXIS_INPUT_ACAY);
-				
+
 			}
 		}
+#ifdef _WIN32
 		else if (rhc_id != -1 && rhc_id < js_enabled) {
 			// CHECK FOR POWER HERE
 			hr = dx8_joystick[rhc_id]->Poll();
@@ -990,6 +993,7 @@ void LEM::JoystickTimestep(double simdt)
 				}
 			}
 		}
+#endif
 		else {
 
 			// No JS
@@ -1231,6 +1235,7 @@ void LEM::JoystickTimestep(double simdt)
 			}
 			ttca_throttle_pos_dig = (65536.0 - (double)ttca_throttle_pos) / 65536.0;
 		}
+#ifdef _WIN32
 		else if (thc_id != -1 && thc_id < js_enabled) {
 			hr = dx8_joystick[thc_id]->Poll();
 			if (FAILED(hr)) { // Did that work?
@@ -1296,6 +1301,7 @@ void LEM::JoystickTimestep(double simdt)
 				}
 			}
 		}
+#endif
 		else {
 			// No JS
 

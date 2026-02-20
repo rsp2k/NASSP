@@ -29,7 +29,9 @@
 #include "Orbitersdk.h"
 
 #include "math.h"
+#ifdef _WIN32
 #include "windows.h"
+#endif
 #include "nasspsound.h"
 #include "soundlib.h"
 #include "tracer.h"
@@ -147,8 +149,12 @@ ProjectApolloChecklistMFD::ProjectApolloChecklistMFD (DWORD w, DWORD h, VESSEL *
 		}
 	}
 
+#ifdef _WIN32
 	HBITMAP hBmpLogo = LoadBitmap(g_hDLL, MAKEINTRESOURCE (IDB_LOGO));
 	hLogo = oapiCreateSurface(hBmpLogo);
+#else
+	hLogo = NULL;
+#endif
 }
 
 ProjectApolloChecklistMFD::~ProjectApolloChecklistMFD ()
@@ -1508,6 +1514,7 @@ void ProjectApolloChecklistMFD::RecallStatus (void)
 {
 }
 	
+#ifdef _WIN32
 int ProjectApolloChecklistMFD::MsgProc (UINT msg, UINT mfd, WPARAM wparam, LPARAM lparam)
 {
 	switch (msg) {
@@ -1518,6 +1525,16 @@ int ProjectApolloChecklistMFD::MsgProc (UINT msg, UINT mfd, WPARAM wparam, LPARA
 	}
 	return 0;
 }
+#else
+OAPI_MSGTYPE ProjectApolloChecklistMFD::MsgProc (MFD_msg msg, MfdId mfd, MFDMODEOPENSPEC *param, VESSEL *vessel)
+{
+	switch (msg) {
+	case OAPI_MSG_MFD_OPENEDEX:
+		return (OAPI_MSGTYPE)(new ProjectApolloChecklistMFD (param->w, param->h, vessel));
+	}
+	return NULL;
+}
+#endif
 // Display MET depending if saturn, crawler or Lem
 std::string ProjectApolloChecklistMFD::DisplayMissionElapsedTime (void)
 {

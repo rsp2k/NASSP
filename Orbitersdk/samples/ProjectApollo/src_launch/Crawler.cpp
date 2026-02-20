@@ -269,10 +269,10 @@ void Crawler::clbkPreStep(double simt, double simdt, double mjd) {
 	} else return;
 
 	if ((keyLeft && viewPos == VIEWPOS_FRONTCABIN) || (keyRight && viewPos == VIEWPOS_REARCABIN)) {
-		wheeldeflect = max(-1,wheeldeflect - (0.5 * simdt * (pow(2.0, log10(timeW))) / timeW));
+		wheeldeflect = std::max(-1.0,wheeldeflect - (0.5 * simdt * (pow(2.0, log10(timeW))) / timeW));
 	
 	} else if ((keyRight && viewPos == VIEWPOS_FRONTCABIN) || (keyLeft && viewPos == VIEWPOS_REARCABIN)) {
-		wheeldeflect = min(1, wheeldeflect + (0.5 * simdt * (pow(2.0, log10(timeW))) / timeW));
+		wheeldeflect = std::min(1.0, wheeldeflect + (0.5 * simdt * (pow(2.0, log10(timeW))) / timeW));
 
 	} else if (keyCenter) {
 		wheeldeflect = 0;

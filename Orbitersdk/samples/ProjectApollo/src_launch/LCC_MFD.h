@@ -24,6 +24,7 @@
 
 #pragma once
 
+#include "nassp_platform.h"
 #include "MFDAPI.h"
 #include "LCC.h"
 #include "LCCMFDButtons.h"
@@ -50,7 +51,11 @@ public:
 	void set_SLCCDiscreteInput(int n, bool set);
 	void LoadCheckoutProgram(const char *str);
 
+#ifdef _WIN32
 	static int MsgProc(UINT msg, UINT mfd, WPARAM wparam, LPARAM lparam);
+#else
+	static OAPI_MSGTYPE MsgProc(MFD_msg msg, MfdId mfd, MFDMODEOPENSPEC *param, VESSEL *vessel);
+#endif
 protected:
 	const LCCMFDButtons m_buttonPages;
 

@@ -318,6 +318,7 @@ void cbLMVesim(int inputID, int eventType, int newValue, void *pdata) {
 }
 
 
+#ifdef _WIN32
 // DS20060302 DX8 callback for enumerating joysticks
 BOOL CALLBACK EnumJoysticksCallback(const DIDEVICEINSTANCE* pdidInstance, VOID* pLEM)
 {
@@ -329,7 +330,7 @@ BOOL CALLBACK EnumJoysticksCallback(const DIDEVICEINSTANCE* pdidInstance, VOID* 
 
 	// Obtain an interface to the enumerated joystick.
     hr = lem->dx8ppv->CreateDevice(pdidInstance->guidInstance, &lem->dx8_joystick[lem->js_enabled], NULL);
-	
+
 	if(FAILED(hr)) {              // Did that work?
 		return DIENUM_CONTINUE; } // No, keep enumerating (if there's more)
 
@@ -367,6 +368,7 @@ BOOL CALLBACK EnumAxesCallback( const DIDEVICEOBJECTINSTANCE* pdidoi, VOID* pLEM
 	}
     return DIENUM_CONTINUE;
 }
+#endif
 
 // Constructor
 LEM::LEM(OBJHANDLE hObj, int fmodel) : Payload (hObj, fmodel), 
@@ -462,7 +464,9 @@ LEM::LEM(OBJHANDLE hObj, int fmodel) : Payload (hObj, fmodel),
 	Failures(this)
 
 {
+#ifdef _WIN32
 	dllhandle = g_Param.hDLL; // DS20060413 Save for later
+#endif
 	InitLEMCalled = false;
 
 	//Mission File
@@ -500,6 +504,7 @@ LEM::~LEM()
 	sevent.Done();
 #endif
 
+#ifdef _WIN32
 	// DS20060413 release DirectX stuff
 	if (enableVESIM || js_enabled > 0) {
 		// Release joysticks
@@ -511,6 +516,7 @@ LEM::~LEM()
 		dx8ppv->Release();
 		dx8ppv = NULL;
 	}
+#endif
 
 	if (aeaa)
 	{
@@ -856,9 +862,9 @@ int LEM::clbkConsumeDirectKey(char* kstate)
 	// Only override these keys if the user is holding no modifier keys, Alt only, or Ctrl + Alt.
 	if (GetAttitudeMode() == ATTITUDEMODE::ATTMODE_ROT && !(KEYMOD_CONTROL(kstate) && !KEYMOD_ALT(kstate)) && !KEYMOD_SHIFT(kstate)) {
 		// Possible deflection amounts are:
-		// No key modifiers: 11.5° (max proportional rate, but not hardover)
-		// Alt: 13° (full deflection, triggering hardover switches)
-		// Ctrl + Alt: 0.75° (triggering out-of-detent switches, but not commanding thrust)
+		// No key modifiers: 11.5ï¿½ (max proportional rate, but not hardover)
+		// Alt: 13ï¿½ (full deflection, triggering hardover switches)
+		// Ctrl + Alt: 0.75ï¿½ (triggering out-of-detent switches, but not commanding thrust)
 		double deflectionDegrees = KEYMOD_ALT(kstate) ? KEYMOD_CONTROL(kstate) ? 0.75 : 13.0 : 11.5;
 		double deflectionPercent = deflectionDegrees / 13.0;
 
@@ -1697,8 +1703,9 @@ void LEM::PostLoadSetup(bool define_anims)
 		break;                   // Handled later
 	}
 
+#ifdef _WIN32
 	HRESULT         hr;
-	// Having read the configuration file, set up DirectX...	
+	// Having read the configuration file, set up DirectX...
 	hr = DirectInput8Create(dllhandle, DIRECTINPUT_VERSION, IID_IDirectInput8, (void **)&dx8ppv, NULL); // Give us a DirectInput context
 	if (!FAILED(hr)) {
 		if (enableVESIM) {
@@ -1710,7 +1717,7 @@ void LEM::PostLoadSetup(bool define_anims)
 			int x = 0;
 			// Enumerate attached joysticks until we find 2 or run out.
 			dx8ppv->EnumDevices(DI8DEVCLASS_GAMECTRL, EnumJoysticksCallback, this, DIEDFL_ATTACHEDONLY);
-			if (js_enabled == 0) {   // Did we get anything?			
+			if (js_enabled == 0) {   // Did we get anything?
 				dx8ppv->Release(); // No. Close down DirectInput
 				dx8ppv = NULL;     // otherwise it won't get closed later
 				//sprintf(oapiDebugString(), "DX8JS: No joysticks found");
@@ -1734,6 +1741,7 @@ void LEM::PostLoadSetup(bool define_anims)
 		// We can't print an error message this early in initialization, so save this reason for later investigation.
 		dx8_failure = hr;
 	}
+#endif
 }
 
 void LEM::GetScenarioState(FILEHANDLE scn, void *vs)

@@ -1595,7 +1595,7 @@ void DSKY::SendNetworkPacketDSKY()
 
 		std::string message = "{" + compLight + prog + verb + noun + flashing + r1 + r2 + r3 + alarms + powered + anun + numerics + integral + "}";
 
-		sendto(clientSock, message.c_str(), message.length(), 0, (LPSOCKADDR)&serverAddr, sizeof(struct sockaddr));
+		sendto(clientSock, message.c_str(), message.length(), 0, (struct sockaddr*)&serverAddr, sizeof(struct sockaddr));
 		//strcpy(oapiDebugString(), message.c_str());
 	}
 }

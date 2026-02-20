@@ -24,8 +24,33 @@ See http://nassp.sourceforge.net/license/ for more details.
 
 #pragma once
 
+#ifdef _WIN32
 #define DIRECTINPUT_VERSION 0x0800
 #include "dinput.h"
+#else
+// Stub DirectInput types for Linux — vesim functionality is Windows-only
+typedef void* LPDIRECTINPUTDEVICE8;
+typedef void* LPDIRECTINPUT8;
+#ifndef BOOL
+typedef int BOOL;
+#endif
+#ifndef DWORD
+typedef unsigned int DWORD;
+#endif
+#ifndef VOID
+#define VOID void
+#endif
+struct DIJOYSTATE2 {
+	long lX, lY, lZ, lRx, lRy, lRz;
+	long rglSlider[2];
+	unsigned int rgdwPOV[4];
+	unsigned char rgbButtons[128];
+};
+struct DIDEVICEINSTANCE;
+#ifndef CALLBACK
+#define CALLBACK
+#endif
+#endif
 
 #define VESIM_INPUTTYPE_BUTTON 1
 #define VESIM_INPUTTYPE_AXIS   2

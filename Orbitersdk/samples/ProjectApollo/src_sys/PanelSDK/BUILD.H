@@ -22,12 +22,25 @@
 
   **************************************************************************/
 
-// DS20060223 Try to do the right thing based on which compiler the user has.
-// 13xx is VS .Net 2003, 14xx is VS .Net 2005
-#if _MSC_VER > 1300 
 #include <fstream>
-#else
-#include <fstream.h>
+#include <cstring>
+
+#ifndef _WIN32
+#include <cstdint>
+#ifndef DWORD
+typedef uint32_t DWORD;
+#endif
+#ifndef __min
+#define __min(a,b) (((a) < (b)) ? (a) : (b))
+#endif
+#ifndef __max
+#define __max(a,b) (((a) > (b)) ? (a) : (b))
+#endif
+// Fix Orbiter SDK oapiWriteLogError macro (GCC trailing comma with zero variadic args)
+#ifdef oapiWriteLogError
+#undef oapiWriteLogError
+#endif
+#define oapiWriteLogError(format, ...) __writeLogError(__FUNCTION__,__FILE__,__LINE__, format, ##__VA_ARGS__)
 #endif
 
 char* ReadConfigLine();

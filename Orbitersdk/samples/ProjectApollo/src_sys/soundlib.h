@@ -27,6 +27,13 @@
 
 class XRSound;
 
+#ifndef _WIN32
+#include <cstdint>
+#ifndef DWORD
+typedef uint32_t DWORD;
+#endif
+#endif
+
 // This is the structure used by Set3dWaveParameters
 typedef struct OS3DCONE {
     DWORD dwInsideConeAngle;

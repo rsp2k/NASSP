@@ -28,7 +28,9 @@
 #include "Orbitersdk.h"
 #include <stdio.h>
 #include <math.h>
+#ifdef _WIN32
 #include <winsock.h> // TODO: Replace with winsock2 after yaAGC updates
+#endif
 #include "soundlib.h"
 #include "resource.h"
 #include "nasspdefs.h"

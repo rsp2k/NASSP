@@ -22,6 +22,7 @@
   **************************************************************************/
 
 #include "mccvessel.h"
+#include "nassp_platform.h"
 #include "rtcc.h"
 #include "mcc.h"
 #include "paCBGmessageID.h"

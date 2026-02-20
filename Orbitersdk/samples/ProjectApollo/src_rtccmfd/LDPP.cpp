@@ -18,6 +18,7 @@
   along with this program.  If not, see <https://www.gnu.org/licenses/>.
   **************************************************************************/
 
+#include <algorithm>
 #include "Orbitersdk.h"
 #include "OrbMech.h"
 #include "LMGuidanceSim.h"
@@ -192,7 +193,7 @@ void LDPP::Mode1_1()
 		if (opt.IDO == 1)
 		{
 			//Circularization at an apsis maneuver
-			dt = max(0.0, opt.TH[1] - sv_CSM.GMT);
+			dt = std::max(0.0, opt.TH[1] - sv_CSM.GMT);
 			sv_CSM = coast(sv_CSM, dt);
 			for (int iii = 0; iii < 2; iii++)
 			{
@@ -502,12 +503,12 @@ void LDPP::Mode3()
 		if (IsErrorUnrecoverable()) return;
 	}
 
-	//Compute a maneuver to give an altitude 180° around
+	//Compute a maneuver to give an altitude 180ï¿½ around
 	DV = SAC(opt.H_W, false, sv_CSM);
 	//Save maneuver
 	sv_CSM = SaveElements(sv_CSM, 0, DV);
 	//Advance to next threshold time
-	dt = max(0.0, opt.TH[1] - sv_CSM.GMT);
+	dt = std::max(0.0, opt.TH[1] - sv_CSM.GMT);
 	sv_CSM = coast(sv_CSM, dt);
 
 	//Advance to desired apsis
@@ -675,7 +676,7 @@ void LDPP::Mode5()
 		sv_CSM = SaveElements(sv_CSM, 0, DV);
 
 		//Maneuver 2
-		dt = max(0.0, opt.TH[1] - sv_CSM.GMT);
+		dt = std::max(0.0, opt.TH[1] - sv_CSM.GMT);
 		sv_CSM = coast(sv_CSM, dt);
 		if (opt.IDO == -1)
 		{
@@ -716,7 +717,7 @@ void LDPP::Mode5()
 		sv_CSM = SaveElements(sv_CSM, 1, DV);
 
 		//Maneuver 3
-		dt = max(0.0, opt.TH[2] - sv_CSM.GMT);
+		dt = std::max(0.0, opt.TH[2] - sv_CSM.GMT);
 		sv_CSM = coast(sv_CSM, dt);
 		if (opt.IDO == 1)
 		{
@@ -824,7 +825,7 @@ void LDPP::Mode7()
 VECTOR3 LDPP::SAC(double h_W, bool J, EphemerisData sv_L, int Integrated)
 {
 	//h_W: height wanted at an apsis, or circular altitude wanted
-	//J: false = compute maneuver to yield h_W at an apsis 180° away from maneuver, true = compute maneuver to circularize at input altitude
+	//J: false = compute maneuver to yield h_W at an apsis 180ï¿½ away from maneuver, true = compute maneuver to circularize at input altitude
 
 	EphemerisData sv_L2;
 	MATRIX3 Q_Xx;
@@ -1709,7 +1710,7 @@ int LDPP::DOIManeuver(int i_DOI, bool Integrated)
 
 	//DOI
 	//Advance to threshold
-	dt = max(0.0, opt.TH[3] - sv_CSM.GMT);
+	dt = std::max(0.0, opt.TH[3] - sv_CSM.GMT);
 	sv_CSM = coast(sv_CSM, dt, Integrated);
 	//Calculate DOI time
 	LLTPR(sv_CSM.GMT, sv_CSM, sv_DOI, DV_apo, t_IGN, t_TD, Integrated);

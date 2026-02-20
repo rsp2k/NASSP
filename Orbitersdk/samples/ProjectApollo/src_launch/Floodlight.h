@@ -22,6 +22,9 @@
 
   **************************************************************************/
 
+#include "nassp_platform.h"
+#include "Orbitersdk.h"
+
 #define MAXEXHAUST	16
 
 class Floodlight: public VESSEL2 {

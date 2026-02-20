@@ -117,7 +117,7 @@ public:
     bool IsCancelRequested() const { return m_cancel_requested.load(); }
 private:
     std::thread m_thread;
-    std::atomic<bool> m_running = false;
-    std::atomic<bool> m_cancel_requested = false;
+    std::atomic<bool> m_running{false};
+    std::atomic<bool> m_cancel_requested{false};
 };
 #endif

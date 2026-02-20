@@ -27,12 +27,17 @@
 
 #define NUM_ELEMENTS(x) (sizeof((x))/sizeof((x)[0]))
 
-#ifdef _OPENORBITER
+#if defined(_OPENORBITER) && defined(_WIN32)
 #define MAT_EMISSION MatProp::Emission
 #define MAT_LIGHT MatProp::Light
-#else
+#elif defined(_WIN32)
 #define MAT_EMISSION MESHM_EMISSION2
 #define MAT_LIGHT MESHM_EMISSION
+#else
+// D3D9 graphics client not available on Linux; SetVCLighting is a no-op stub.
+// These values are never actually used but must be valid int expressions.
+#define MAT_EMISSION 0
+#define MAT_LIGHT 1
 #endif
 
 

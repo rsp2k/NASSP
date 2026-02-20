@@ -44,7 +44,26 @@
 
 #include "LEM.h"
  
+#ifdef _WIN32
 #define LOADBMP(id) (LoadBitmap (g_Param.hDLL, MAKEINTRESOURCE (id)))
+#else
+// Windows GDI bitmap resource loading is not available on Linux.
+// Panel backgrounds and surface bitmaps are loaded differently by the Linux Orbiter port.
+#define LOADBMP(id) ((HBITMAP)NULL)
+#ifndef LoadBitmap
+#define LoadBitmap(hInst, lpName) ((HBITMAP)NULL)
+#endif
+#ifndef MAKEINTRESOURCE
+#define MAKEINTRESOURCE(i) ((const char*)(unsigned long)(i))
+#endif
+#endif
+
+#ifndef _WIN32
+// The Windows Orbiter SDK provides oapiCreateSurface(HBITMAP) to create a surface
+// from a GDI bitmap handle. The Linux fork only has oapiCreateSurface(int, int).
+// Provide a stub overload so LOADBMP-based calls compile (returning NULL surface).
+inline SURFHANDLE oapiCreateSurface(HBITMAP) { return NULL; }
+#endif
 
 extern GDIParams g_Param;
 

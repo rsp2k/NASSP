@@ -29,7 +29,9 @@
 #include "Orbitersdk.h"
 
 #include "math.h"
+#ifdef _WIN32
 #include "windows.h"
+#endif
 #include "nasspsound.h"
 #include "soundlib.h"
 #include "tracer.h"
@@ -42,8 +44,8 @@
 #include "saturn.h"
 #include "LEM.h"
 #include "Crawler.h"
-#include "MCCVessel.h"
-#include "MCC.h"
+#include "mccvessel.h"
+#include "mcc.h"
 #include "sivb.h"
 #include "iu.h"
 #include "papi.h"
@@ -667,8 +669,12 @@ ProjectApolloMFD::ProjectApolloMFD (DWORD w, DWORD h, VESSEL *vessel) : MFD2 (w,
 	our_vessel = NULL;
 	width = w;
 	height = h;
+#ifdef _WIN32
 	HBITMAP hBmpLogo = LoadBitmap(g_hDLL, MAKEINTRESOURCE (IDB_LOGO));
 	hLogo = oapiCreateSurface(hBmpLogo);
+#else
+	hLogo = NULL;
+#endif
 	screen = 0;
 	debug_frozen = false;
 
@@ -900,11 +906,11 @@ bool ProjectApolloMFD::Update (oapi::Sketchpad* skp)
 		skp->Text((int)(width * 0.9), (int)(height * 0.6), buffer, strlen(buffer));
 		sprintf(buffer, "%.1lf nm  ", peDist * 0.000539957);
 		skp->Text((int)(width * 0.9), (int)(height * 0.65), buffer, strlen(buffer));
-		sprintf(buffer, "%.2lf°   ", elem.i * DEG);
+		sprintf(buffer, "%.2lfï¿½   ", elem.i * DEG);
 		skp->Text((int)(width * 0.9), (int)(height * 0.7), buffer, strlen(buffer));
-		sprintf(buffer, "%.2lf°   ", lat * DEG);
+		sprintf(buffer, "%.2lfï¿½   ", lat * DEG);
 		skp->Text((int)(width * 0.9), (int)(height * 0.8), buffer, strlen(buffer));
-		sprintf(buffer, "%.2lf°   ", lon * DEG);
+		sprintf(buffer, "%.2lfï¿½   ", lon * DEG);
 		skp->Text((int)(width * 0.9), (int)(height * 0.85), buffer, strlen(buffer));
 
 		if (g_Data.killrot) {
@@ -1216,9 +1222,9 @@ bool ProjectApolloMFD::Update (oapi::Sketchpad* skp)
 			skp->Text((int)(width * 0.7), (int)(height * 0.45), buffer, strlen(buffer));
 			sprintf(buffer, "%.1f s", g_Data.iuUplinkDT);
 			skp->Text((int)(width * 0.7), (int)(height * 0.5), buffer, strlen(buffer));
-			sprintf(buffer, "%.01f°", g_Data.iuUplinkPitch*DEG);
+			sprintf(buffer, "%.01fï¿½", g_Data.iuUplinkPitch*DEG);
 			skp->Text((int)(width * 0.7), (int)(height * 0.55), buffer, strlen(buffer));
-			sprintf(buffer, "%.01f°", g_Data.iuUplinkYaw*DEG);
+			sprintf(buffer, "%.01fï¿½", g_Data.iuUplinkYaw*DEG);
 			skp->Text((int)(width * 0.7), (int)(height * 0.6), buffer, strlen(buffer));
 		}
 		else if (g_Data.iuUplinkType == DCSUPLINK_REMOVE_INHIBIT_MANEUVER4)
@@ -2841,6 +2847,7 @@ void ProjectApolloMFD::RecallStatus (void)
 }
 
 // MFD message parser
+#ifdef _WIN32
 int ProjectApolloMFD::MsgProc (UINT msg, UINT mfd, WPARAM wparam, LPARAM lparam)
 {
 	switch (msg) {
@@ -2851,6 +2858,16 @@ int ProjectApolloMFD::MsgProc (UINT msg, UINT mfd, WPARAM wparam, LPARAM lparam)
 	}
 	return 0;
 }
+#else
+OAPI_MSGTYPE ProjectApolloMFD::MsgProc (MFD_msg msg, MfdId mfd, MFDMODEOPENSPEC *param, VESSEL *vessel)
+{
+	switch (msg) {
+	case OAPI_MSG_MFD_OPENEDEX:
+		return (OAPI_MSGTYPE)(new ProjectApolloMFD (param->w, param->h, vessel));
+	}
+	return NULL;
+}
+#endif
 
 bool SourceInput (void *id, char *str, void *data)
 {

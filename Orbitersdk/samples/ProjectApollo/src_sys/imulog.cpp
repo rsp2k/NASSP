@@ -30,7 +30,13 @@
 #include <string.h>
 #include <time.h>
 #include <sys/timeb.h>
+#ifdef _WIN32
 #include <windows.h>
+#else
+// POSIX: _timeb -> timeb, _ftime -> ftime
+#define _timeb  timeb
+#define _ftime  ftime
+#endif
 #include <stdio.h>
 #include <math.h>
 #include "soundlib.h"

@@ -21,6 +21,7 @@ See http://nassp.sourceforge.net/license/ for more details.
 
 **************************************************************************/
 
+#include <algorithm>
 #include "OrbMech.h"
 #include "rtcc.h"
 #include "TLTrajectoryComputers.h"
@@ -216,6 +217,7 @@ bool TLTrajectoryComputers::ConicMissionComputer(std::vector<double> &var, void 
 	double dv_mcc, dgamma_mcc, dpsi_mcc, dv_tei;
 	double mfm0, beta, GMT_patch, ainv, gamma;
 	double ainv_pl, a, e, i, n, P, eta, dpsi_lopc, DV_R;
+	double lat_S, lng_S, dlng;
 
 	//Store in array
 	vars->dv_mcc = var[0];
@@ -386,98 +388,101 @@ bool TLTrajectoryComputers::ConicMissionComputer(std::vector<double> &var, void 
 	goto TLMCC_Conic_C4;
 
 TLMCC_Conic_A1:
-
-	VECTOR3 U_H, R_N, U_DS;
-	double r_N, v_H, theta, phi, gamma_H, psi, DV_LOI;
-
-	RVIO(true, R_LOI, V_LOI, r_N, v_H, theta, phi, gamma_H, psi);
-	R_N = unit(R_LOI);
-	U_H = unit(crossp(R_LOI, V_LOI));
-
-	if (vars->FirstSelect)// || (!mode && vars->FirstOptimize))
 	{
-		if (!mode && vars->FirstOptimize)
+		VECTOR3 U_H, R_N, U_DS;
+		double r_N, v_H, theta, phi, gamma_H, psi, DV_LOI;
+
+		RVIO(true, R_LOI, V_LOI, r_N, v_H, theta, phi, gamma_H, psi);
+		R_N = unit(R_LOI);
+		U_H = unit(crossp(R_LOI, V_LOI));
+
+		if (vars->FirstSelect)// || (!mode && vars->FirstOptimize))
 		{
-			vars->GMT_nd += vars->dt_bias_conic_prec*3600.0;
+			if (!mode && vars->FirstOptimize)
+			{
+				vars->GMT_nd += vars->dt_bias_conic_prec*3600.0;
+			}
+			PRCOMP(vars, R_N, U_H, vars->GMT_nd, vars->RA_LPO1, vars->A1, vars->E1, vars->gamma1, vars->V_L, vars->gamma_L, vars->V2, vars->dt_lls);
+			var[5] = vars->dt_lls / 3600.0;
+			if (vars->FirstSelect)
+			{
+				vars->FirstSelect = false;
+			}
+			if (!mode && vars->FirstOptimize)
+			{
+				vars->FirstOptimize = false;
+			}
 		}
-		PRCOMP(vars, R_N, U_H, vars->GMT_nd, vars->RA_LPO1, vars->A1, vars->E1, vars->gamma1, vars->V_L, vars->gamma_L, vars->V2, vars->dt_lls);
-		var[5] = vars->dt_lls / 3600.0;
-		if (vars->FirstSelect)
+
+		VECTOR3 Rtemp = vars->SGSLOI.R;
+		VECTOR3 Vtemp = vars->SGSLOI.V;
+		LIBRAT(Rtemp, Vtemp, vars->GMT_nd, 6);
+		U_DS = unit(crossp(Rtemp, Vtemp));
+
+		VECTOR3 U_PJ, gamma_vec;
+		double R_NL, V1;
+
+		U_PJ = unit(U_DS - R_N * dotp(U_DS, R_N));
+		gamma_vec = unit(crossp(U_H, R_N));
+		vars->theta = length(crossp(U_DS, U_PJ))*OrbMech::sign(dotp(crossp(U_DS, U_PJ), gamma_vec));
+
+		R_NL = vars->A1 * (1.0 - vars->E1 * vars->E1) / (1.0 + vars->E1 * cos(vars->TA_LOI));
+		vars->DH_Node = R_NL - r_N;
+		V1 = sqrt(mu_M*(2.0 / r_N - 2.0 / (r_N + vars->RA_LPO1)));
+		DV_LOI = sqrt(v_H*v_H + V1 * V1 - 2.0*v_H*V1*(cos(gamma_H)*dotp(U_DS, U_H))) + 10.0*0.3048; //10 ft/s calibration DV to account for finite burn loss
+		vars->dpsi_loi = acos(dotp(U_DS, U_H));
+
+		outarray.M_loi = MCOMP(DV_LOI, vars->Config, vars->useSPS, outarray.M_mcc);
+
+		gamma = vars->gamma_L - vars->gamma1;
+		double DV_DOI = sqrt(vars->V2*vars->V2 + vars->V_L * vars->V_L - 2.0*vars->V_L*vars->V2*cos(gamma));
+		outarray.M_cir = MCOMP(DV_DOI, vars->Config, vars->useSPS, outarray.M_loi);
+
+		LIBRAT(vars->sv_lls1.R, vars->sv_lls1.V, vars->sv_lls1.GMT, 5);
+		vars->sv_lls1.GMT = vars->GMT_nd + vars->dt_lls;
+		LIBRAT(vars->sv_lls1.R, vars->sv_lls1.V, vars->sv_lls1.GMT, 6);
+
+		if (vars->LLSStopIndicator)
 		{
-			vars->FirstSelect = false;
+			goto TLMCC_Conic_Out;
 		}
-		if (!mode && vars->FirstOptimize)
-		{
-			vars->FirstOptimize = false;
-		}
+
+		outarray.M_lopc = outarray.M_cir - vars->LMMass;
+
+		goto TLMCC_Conic_F5;
 	}
-
-	VECTOR3 Rtemp = vars->SGSLOI.R;
-	VECTOR3 Vtemp = vars->SGSLOI.V;
-	LIBRAT(Rtemp, Vtemp, vars->GMT_nd, 6);
-	U_DS = unit(crossp(Rtemp, Vtemp));
-
-	VECTOR3 U_PJ, gamma_vec;
-	double R_NL, V1;
-
-	U_PJ = unit(U_DS - R_N * dotp(U_DS, R_N));
-	gamma_vec = unit(crossp(U_H, R_N));
-	vars->theta = length(crossp(U_DS, U_PJ))*OrbMech::sign(dotp(crossp(U_DS, U_PJ), gamma_vec));
-
-	R_NL = vars->A1 * (1.0 - vars->E1 * vars->E1) / (1.0 + vars->E1 * cos(vars->TA_LOI));
-	vars->DH_Node = R_NL - r_N;
-	V1 = sqrt(mu_M*(2.0 / r_N - 2.0 / (r_N + vars->RA_LPO1)));
-	DV_LOI = sqrt(v_H*v_H + V1 * V1 - 2.0*v_H*V1*(cos(gamma_H)*dotp(U_DS, U_H))) + 10.0*0.3048; //10 ft/s calibration DV to account for finite burn loss
-	vars->dpsi_loi = acos(dotp(U_DS, U_H));
-
-	outarray.M_loi = MCOMP(DV_LOI, vars->Config, vars->useSPS, outarray.M_mcc);
-
-	gamma = vars->gamma_L - vars->gamma1;
-	double DV_DOI = sqrt(vars->V2*vars->V2 + vars->V_L * vars->V_L - 2.0*vars->V_L*vars->V2*cos(gamma));
-	outarray.M_cir = MCOMP(DV_DOI, vars->Config, vars->useSPS, outarray.M_loi);
-
-	LIBRAT(vars->sv_lls1.R, vars->sv_lls1.V, vars->sv_lls1.GMT, 5);
-	vars->sv_lls1.GMT = vars->GMT_nd + vars->dt_lls;
-	LIBRAT(vars->sv_lls1.R, vars->sv_lls1.V, vars->sv_lls1.GMT, 6);
-
-	if (vars->LLSStopIndicator)
-	{
-		goto TLMCC_Conic_Out;
-	}
-
-	outarray.M_lopc = outarray.M_cir - vars->LMMass;
-
-	goto TLMCC_Conic_F5;
 TLMCC_Conic_C4:
-
-	VECTOR3 R_LPO, V_LPO, R_LLS, V_LLS;
-	double GMT_LLS, lat_S, lng_S;
-
-	SCALE(RF, VF, vars->rad_lls, 60.0*1852.0, R_LPO, V_LPO);
-	GMT_LLS = vars->GMT_nd + vars->dt_lls;
-	CTBODY(R_LPO, V_LPO, GMT_LPO, GMT_LLS, 2, mu_M, R_LLS, V_LLS);
-
-	R_temp = R_LLS;
-	V_temp = V_LLS;
-	LIBRAT(R_temp, V_temp, GMT_LLS, 5);
-	OrbMech::latlong_from_r(R_temp, lat_S, lng_S);
-	double r, v;
-	RVIO(true, R_temp, V_temp, r, v, theta, phi, gamma, vars->AZ_act);
-	ELEMT(R_LLS, V_LLS, mu_M, H, a, e, i, n, P, eta);
-	P = PI2 / (length(V_LLS) / length(R_LLS) + OrbMech::w_Moon);
-
-	LOPC(R_LLS, V_LLS, GMT_LLS, unit(R_temp), MissionConstants.m, MissionConstants.n, P, vars->sv_lls2.R, vars->sv_lls2.V, vars->sv_lls2.GMT, mfm0, dpsi_lopc, outarray.DV_LOPC);
-	if (vars->FixedOrbitIndicator == false && abs(dpsi_lopc) < 8e-3)
 	{
-		DV_R = 2.0*length(vars->sv_lls2.V)*(31.24975000037*dpsi_lopc*dpsi_lopc + 2.0000053333202e-3);
-		mfm0 = exp(-DV_R / isp_MCC);
+		VECTOR3 R_LPO, V_LPO, R_LLS, V_LLS;
+		double GMT_LLS;
+		double theta, phi;
+
+		SCALE(RF, VF, vars->rad_lls, 60.0*1852.0, R_LPO, V_LPO);
+		GMT_LLS = vars->GMT_nd + vars->dt_lls;
+		CTBODY(R_LPO, V_LPO, GMT_LPO, GMT_LLS, 2, mu_M, R_LLS, V_LLS);
+
+		R_temp = R_LLS;
+		V_temp = V_LLS;
+		LIBRAT(R_temp, V_temp, GMT_LLS, 5);
+		OrbMech::latlong_from_r(R_temp, lat_S, lng_S);
+		double r, v;
+		RVIO(true, R_temp, V_temp, r, v, theta, phi, gamma, vars->AZ_act);
+		ELEMT(R_LLS, V_LLS, mu_M, H, a, e, i, n, P, eta);
+		P = PI2 / (length(V_LLS) / length(R_LLS) + OrbMech::w_Moon);
+
+		LOPC(R_LLS, V_LLS, GMT_LLS, unit(R_temp), MissionConstants.m, MissionConstants.n, P, vars->sv_lls2.R, vars->sv_lls2.V, vars->sv_lls2.GMT, mfm0, dpsi_lopc, outarray.DV_LOPC);
+		if (vars->FixedOrbitIndicator == false && abs(dpsi_lopc) < 8e-3)
+		{
+			DV_R = 2.0*length(vars->sv_lls2.V)*(31.24975000037*dpsi_lopc*dpsi_lopc + 2.0000053333202e-3);
+			mfm0 = exp(-DV_R / isp_MCC);
+		}
+		outarray.M_lopc = (outarray.M_cir - vars->LMMass)*mfm0;
 	}
-	outarray.M_lopc = (outarray.M_cir - vars->LMMass)*mfm0;
 
 TLMCC_Conic_F5:
-
-	VECTOR3 R_TEI, V_TEI, R_TEC, V_TEC, R_pg, V_pg, R_reentry, V_reentry, H_reentry;
-	double GMT_TEC, GMT_pg, HH, E, GMT_reentry, dlng;
+	{
+		VECTOR3 R_TEI, V_TEI, R_TEC, V_TEC, R_pg, V_pg, R_reentry, V_reentry, H_reentry;
+		double GMT_TEC, GMT_pg, HH, E, GMT_reentry;
 
 	vars->GMT_tei = vars->GMT_nd + vars->T_lo;
 	CTBODY(vars->sv_lls2.R, vars->sv_lls2.V, vars->sv_lls2.GMT, vars->GMT_tei, 2, mu_M, R_TEI, V_TEI);
@@ -501,6 +506,7 @@ TLMCC_Conic_F5:
 	vars->T_te = GMT_reentry - vars->GMT_tei;
 	vars->GMT_ip_pr = GMT_reentry + Reentry_dt;
 	vars->v_EI_pr = length(V_reentry);
+	}
 
 TLMCC_Conic_Out:
 
@@ -560,7 +566,7 @@ bool TLTrajectoryComputers::IntegratedTrajectoryComputer(std::vector<double> &va
 	EphemerisData sv0, sv0_apo, sv_nd;
 	VECTOR3 H_pg;
 	double dv_mcc, dgamma_mcc, dpsi_mcc, mfm0, R_nd, lat_nd, lng_nd, inc_pg, dt_node;
-	INT ITS;
+	int ITS;
 
 	if (vars->TLIIndicator)
 	{
@@ -1468,7 +1474,7 @@ bool TLTrajectoryComputers::RBETA(VECTOR3 R0, VECTOR3 V0, double r, int Q, doubl
 	{
 		double cos_E0 = 1.0 / e * (1.0 - r0 * ainv);
 		double cos_E = 1.0 / e * (1.0 - r * ainv);
-		temp = max(0.0, 1.0 - cos_E0 * cos_E0);
+		temp = std::max(0.0, 1.0 - cos_E0 * cos_E0);
 		if (temp < 0)
 		{
 			return true;

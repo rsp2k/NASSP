@@ -1754,7 +1754,7 @@ void RTCC::GMEDSaveTable::LoadState(FILEHANDLE scn, char* end_str)
 		}
 
 		if (!_strnicmp(line, "G41_Instrument", 14)) {
-			sscanf_s(line + 14, "%d %s %lf %lf", &iTemp, inst_temp.ID, (unsigned)_countof(inst_temp.ID), &inst_temp.RX, &inst_temp.RY);
+			sscanf(line + 14, "%d %s %lf %lf", &iTemp, inst_temp.ID, &inst_temp.RX, &inst_temp.RY);
 			if (iTemp >= 0 && iTemp <= 11)
 			{
 				G41_Instruments[iTemp] = inst_temp;
@@ -17524,11 +17524,13 @@ RTCC_PMMMPT_6_A:
 	}
 	MASS = in.VehicleWeight;
 	DELVB = dv - SystemParameters.MCTAK4 / MASS;
-	double TG = (DELVB / SystemParameters.MCTLT2)*MASS;
-	if (TG <= SystemParameters.MCTDD6)
 	{
-		NPHASE = 4;
-		goto RTCC_PMMMPT_7_B;
+		double TG = (DELVB / SystemParameters.MCTLT2)*MASS;
+		if (TG <= SystemParameters.MCTDD6)
+		{
+			NPHASE = 4;
+			goto RTCC_PMMMPT_7_B;
+		}
 	}
 RTCC_PMMMPT_7_A:
 	DELT[3] = abs(TIDPS) - DELT[1] - DELT[2];
@@ -19585,14 +19587,16 @@ int RTCC::PMMWTC(int med)
 		RTCC_PMMWTC_17A:
 			goto RTCC_PMMWTC_17B;
 		}
-		double t_aw = table->SIVBVentingBeginGET;
-		if (t_aw >= med_m50.WeightGET)
 		{
-			goto RTCC_PMMWTC_19;
-		}
-		else
-		{
-			goto RTCC_PMMWTC_17A;
+			double t_aw = table->SIVBVentingBeginGET;
+			if (t_aw >= med_m50.WeightGET)
+			{
+				goto RTCC_PMMWTC_19;
+			}
+			else
+			{
+				goto RTCC_PMMWTC_17A;
+			}
 		}
 	RTCC_PMMWTC_17B:
 		//Compute expendables and venting for weight change
@@ -19638,19 +19642,21 @@ int RTCC::PMMWTC(int med)
 		{
 			goto RTCC_PMMWTC_19;
 		}
-		int I = MPTGetPrimaryThruster(table->mantable[IBLK - 2].Thruster);
-		FuelR[0] = CommonBlock.CSMRCSFuelRemaining;
-		FuelR[1] = CommonBlock.SPSFuelRemaining;
-		FuelR[2] = CommonBlock.SIVBFuelRemaining;
-		FuelR[3] = CommonBlock.LMRCSFuelRemaining;
-		FuelR[4] = CommonBlock.LMAPSFuelRemaining;
-		FuelR[5] = CommonBlock.LMDPSFuelRemaining;
-		DVREM = TL[I] / WDOT[I] * log(table->mantable[IBLK - 2].TotalMassAfter/(table->mantable[IBLK - 2].TotalMassAfter- FuelR[I]));
-		//DTWRITE: IBLK of MPT
-		table->mantable[IBLK - 2].CommonBlock = CommonBlock;
-		table->mantable[IBLK - 2].DVREM = DVREM;
-		//DTREAD: MPT Header
-		CommonBlock = table->CommonBlock;
+		{
+			int I = MPTGetPrimaryThruster(table->mantable[IBLK - 2].Thruster);
+			FuelR[0] = CommonBlock.CSMRCSFuelRemaining;
+			FuelR[1] = CommonBlock.SPSFuelRemaining;
+			FuelR[2] = CommonBlock.SIVBFuelRemaining;
+			FuelR[3] = CommonBlock.LMRCSFuelRemaining;
+			FuelR[4] = CommonBlock.LMAPSFuelRemaining;
+			FuelR[5] = CommonBlock.LMDPSFuelRemaining;
+			DVREM = TL[I] / WDOT[I] * log(table->mantable[IBLK - 2].TotalMassAfter/(table->mantable[IBLK - 2].TotalMassAfter- FuelR[I]));
+			//DTWRITE: IBLK of MPT
+			table->mantable[IBLK - 2].CommonBlock = CommonBlock;
+			table->mantable[IBLK - 2].DVREM = DVREM;
+			//DTREAD: MPT Header
+			CommonBlock = table->CommonBlock;
+		}
 	RTCC_PMMWTC_19:
 		if (IBLK == 1)
 		{
@@ -35374,8 +35380,10 @@ void RTCC::PMMDAB(EphemerisData2 XIN, ASTInput ARIN, ASTSettings IRIN, ASTData &
 	double r_r, v_r, lat_r, lng_r, gamma_r, azi_r;
 	PICSSC(true, outarray.R_r, outarray.V_r, r_r, v_r, lat_r, lng_r, gamma_r, azi_r);
 
-	VECTOR3 h = crossp(outarray.R_r, outarray.V_r);
-	AST.incl_EI = acos(h.z / length(h));
+	{
+		VECTOR3 h = crossp(outarray.R_r, outarray.V_r);
+		AST.incl_EI = acos(h.z / length(h));
+	}
 
 	AST.AbortGMT = XIN.GMT;
 	AST.dv = length(outarray.Vec3);
@@ -35441,6 +35449,12 @@ bool RTCC::PCMATC(std::vector<double> &var, void *varPtr, std::vector<double>& a
 
 	OELEMENTS coe;
 	double gamma_p, T_min, h_p = 0.0, m_cut, dt_ar, t_a;
+	double a_pcmatc, E_pcmatc, gamma_min;
+	double r_a, r_p;
+	double h_r, r_r, v_r, lat_r, ra_r, gamma_r, azi_r, lng_r, lambda_G, T_ar;
+	MATRIX3 Rot;
+	VECTOR3 R_r_equ, V_r_equ;
+	double B[9];
 	int stop_ind;
 	//Pre abort
 	EphemerisData sv0;
@@ -35481,7 +35495,6 @@ bool RTCC::PCMATC(std::vector<double> &var, void *varPtr, std::vector<double>& a
 	{
 		goto PCMATC_5A;
 	}
-	double B[9];
 	B[0] = 0.0;
 	B[1] = 0.0;
 	B[2] = var[2] * OrbMech::R_Earth / 3600.0;
@@ -35508,8 +35521,7 @@ PCMATC_1A:
 		goto PCMATC_3A;
 	}
 	coe = OrbMech::coe_from_sv(sv2.R, sv2.V, OrbMech::mu_Earth);
-	double a = OrbMech::GetSemiMajorAxis(sv2.R, sv2.V, OrbMech::mu_Earth);
-	double gamma_min;
+	a_pcmatc = OrbMech::GetSemiMajorAxis(sv2.R, sv2.V, OrbMech::mu_Earth);
 	if (coe.e > 1.0)
 	{
 		gamma_min = -PI05;
@@ -35527,8 +35539,8 @@ PCMATC_1A:
 	{
 		goto PCMATC_4C;
 	}
-	double E = OrbMech::TrueToEccentricAnomaly(coe.TA, coe.e);
-	if (E >= 3.0*PI05)
+	E_pcmatc = OrbMech::TrueToEccentricAnomaly(coe.TA, coe.e);
+	if (E_pcmatc >= 3.0*PI05)
 	{
 		if (gamma_p > vars->gamma_stop)
 		{
@@ -35541,7 +35553,7 @@ PCMATC_1A:
 		T_min = 0.0;
 		if (coe.e < 1.0)
 		{
-			T_min = sqrt(pow(a, 3) / OrbMech::mu_Earth)*((3.0*PI05 - E) + coe.e*(1.0 + sin(E)));
+			T_min = sqrt(pow(a_pcmatc, 3) / OrbMech::mu_Earth)*((3.0*PI05 - E_pcmatc) + coe.e*(1.0 + sin(E_pcmatc)));
 		}
 	}
 	goto PCMATC_3A;
@@ -35589,7 +35601,6 @@ PCMATC_3A:
 		goto PCMATC_4C;
 	}
 //PCMATC_3B:
-	double r_a, r_p;
 	OrbMech::periapo(sv_r.R, sv_r.V, OrbMech::mu_Earth, r_a, r_p);
 	if (r_a >= 0)
 	{
@@ -35601,15 +35612,13 @@ PCMATC_3A:
 	}
 	vars->h_p = r_p - OrbMech::R_Earth;
 
-	MATRIX3 Rot;
 	ELVCNV(sv_r.GMT, 1, 0, Rot);
 
-	VECTOR3 R_r_equ = tmul(Rot, sv_r.R);
-	VECTOR3 V_r_equ = tmul(Rot, sv_r.V);
-	double h_r = length(sv_r.R) - OrbMech::R_Earth;
-	double r_r, v_r, lat_r, ra_r, gamma_r, azi_r, lng_r, lambda_G;
+	R_r_equ = tmul(Rot, sv_r.R);
+	V_r_equ = tmul(Rot, sv_r.V);
+	h_r = length(sv_r.R) - OrbMech::R_Earth;
 	PICSSC(true, R_r_equ, V_r_equ, r_r, v_r, lat_r, ra_r, gamma_r, azi_r);
-	double T_ar = sv_r.GMT - t_a;
+	T_ar = sv_r.GMT - t_a;
 
 	lambda_G = PIBSHA(sv_r.GMT / 3600.0);
 	lng_r = ra_r - lambda_G;

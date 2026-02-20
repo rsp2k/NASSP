@@ -36,10 +36,12 @@
 #include "nasspdefs.h"
 #include "nassputils.h"
 
+#ifdef _WIN32
 #ifdef _OPENORBITER
 #include <gcCoreAPI.h>
 #else
 #include <gcConst.h>
+#endif
 #endif
 
 #include "nasspsound.h"
@@ -5065,7 +5067,7 @@ void Saturn::DefineVCAnimations()
 	MainPanelVC.AddSwitch(&ORDEALAltSetRotary, AID_VC_ORDEAL_ROT);
 	ORDEALAltSetRotary.SetReference(ORDEAL_RotLocation, P13_ROT_AXIS);
 	ORDEALAltSetRotary.DefineMeshGroup(VC_GRP_ORDEAL_Rot);
-	ORDEALAltSetRotary.SetInitialAnimState(133.0 / 285.0); //133° from 10 NM to 150 NM, 285° total range
+	ORDEALAltSetRotary.SetInitialAnimState(133.0 / 285.0); //133ï¿½ from 10 NM to 150 NM, 285ï¿½ total range
 
 	// Panel 15
 
@@ -5699,6 +5701,7 @@ void Saturn::InitFDAI(UINT mesh)
 	AddAnimationComponent(anim_fdaiYrate_R, 0.0f, 1.0f, &mgt_yawrate_R);
 }
 
+#ifdef _WIN32
 #ifdef _OPENORBITER
 void Saturn::SetVCLighting(UINT meshidx, DWORD *matList, MatProp EmissionMode, double state, int cnt)
 #else
@@ -5759,6 +5762,17 @@ void Saturn::SetVCLighting(UINT meshidx, int material, int EmissionMode, double 
 #endif
 	}
 }
+#else // !_WIN32
+void Saturn::SetVCLighting(UINT meshidx, DWORD *matList, int EmissionMode, double state, int cnt)
+{
+	// D3D9 graphics client not available on Linux
+}
+
+void Saturn::SetVCLighting(UINT meshidx, int material, int EmissionMode, double state, int cnt)
+{
+	// D3D9 graphics client not available on Linux
+}
+#endif // _WIN32
 
 void Saturn::MoveFlashlight()
 {

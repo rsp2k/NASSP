@@ -28,6 +28,7 @@
 #ifdef _MSC_VER
 #pragma include_alias( <fstream.h>, <fstream> )
 #endif
+#include "nassp_platform.h"
 #include "Orbitersdk.h"
 
 #include "stdio.h"
@@ -140,7 +141,7 @@ void FloatBag::clbkPostStep (double simt, double simdt, double mjd) {
 	if (extendBeacon) {
 		if (procBeacon < 1) {
 			procBeacon += simdt / 5;
-			procBeacon  = min(procBeacon, 1);
+			procBeacon  = std::min(procBeacon, 1.0);
 			SetAnimation(animBeacon, procBeacon);
 		} 
 	}

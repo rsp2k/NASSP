@@ -34,7 +34,19 @@
 
 #include "resource.h"
 
+#ifdef _WIN32
 #define LOADBMP(id) (LoadBitmap (g_Param.hDLL, MAKEINTRESOURCE (id)))
+#else
+// Windows GDI bitmap resource loading is not available on Linux.
+// Panel backgrounds and surface bitmaps are loaded differently by the Linux Orbiter port.
+#define LOADBMP(id) ((HBITMAP)NULL)
+#ifndef LoadBitmap
+#define LoadBitmap(hInst, lpName) ((HBITMAP)NULL)
+#endif
+#ifndef MAKEINTRESOURCE
+#define MAKEINTRESOURCE(i) ((const char*)(unsigned long)(i))
+#endif
+#endif
 
 #include "nasspdefs.h"
 #include "nasspsound.h"
@@ -48,6 +60,13 @@
 #include "saturn.h"
 #include "tracer.h"
 #include "Mission.h"
+
+#ifndef _WIN32
+// The Windows Orbiter SDK provides oapiCreateSurface(HBITMAP) to create a surface
+// from a GDI bitmap handle. The Linux fork only has oapiCreateSurface(int, int).
+// Provide a stub overload so LOADBMP-based calls compile (returning NULL surface).
+inline SURFHANDLE oapiCreateSurface(HBITMAP) { return NULL; }
+#endif
 
 extern GDIParams g_Param;
 
@@ -231,8 +250,8 @@ void drawReticle(SURFHANDLE surf, double shaft, double panelPixelHeight, int ret
 	for (int i = 0; i < reticleLineCnt; i++) {
 		for (int k = 0; k < reticleLineLen[i]; k++) {
 			double xorig = reticleLine[0][idx], yorig = reticleLine[1][idx];
-			ptbuf[k].x = 268L + (LONG (reticleMul*(cosShaft*xorig + sinShaft*yorig)));
-			ptbuf[k].y = 268L - (LONG (reticleMul*(-sinShaft*xorig + cosShaft*yorig)));
+			ptbuf[k].x = 268L + ((long)(reticleMul*(cosShaft*xorig + sinShaft*yorig)));
+			ptbuf[k].y = 268L - ((long)(reticleMul*(-sinShaft*xorig + cosShaft*yorig)));
 			idx++;
 		}
 		skp->Polyline(ptbuf, reticleLineLen[i]);
@@ -683,7 +702,7 @@ void Saturn::InitPanel (int panel)
 // 2 = 16:9
 
 int Saturn::GetRenderViewportIsWideScreen() {
-	unsigned long w, h;
+	int w, h;
 	oapiGetViewportSize(&w, &h);
 	if (((double)w) / ((double)h) < 1.47)
 		return 0;
@@ -4034,7 +4053,7 @@ void Saturn::PanelIndicatorSwitchStateRequested(IndicatorSwitch *s) {
 	} else if (s == &FuelCellRadTempIndicator) {
 		FuelCellStatus fc;
 		GetFuelCellStatus(FuelCellIndicatorsSwitch.GetState() + 1, fc);
-		if (fc.CoolingTempF < -30.0 || stage > CSM_LEM_STAGE)	// indication if temperature below -30°F
+		if (fc.CoolingTempF < -30.0 || stage > CSM_LEM_STAGE)	// indication if temperature below -30ï¿½F
 			FuelCellRadTempIndicator.SetState(0);
 		else
 			FuelCellRadTempIndicator.SetState(1);

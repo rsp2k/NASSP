@@ -22,6 +22,9 @@
 
   **************************************************************************/
 
+#include "nassp_platform.h"
+#include "Orbitersdk.h"
+
 static const DWORD ntdvtx = 3;
 static TOUCHDOWNVTX tdvtx[ntdvtx];
 

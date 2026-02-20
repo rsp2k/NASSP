@@ -29,7 +29,7 @@
 #pragma include_alias( <fstream.h>, <fstream> )
 #endif
 #include "Orbitersdk.h"
-#include "Flag.h"
+#include "flag.h"
 #include "nasspdefs.h"
 
 static 	int refcount = 0;
@@ -286,7 +286,7 @@ void Flag::DefineFallAnimation()
 void Flag::MoveFlagFallAnimation(double simdt)
 {
 	double da = simdt * 1.25;
-	if (flagFallProc < 1) { flagFallProc = min(1, flagFallProc + da); }
+	if (flagFallProc < 1) { flagFallProc = std::min(1.0, flagFallProc + da); }
 	SetAnimation(animFlagFall, flagFallProc);
 }
 
