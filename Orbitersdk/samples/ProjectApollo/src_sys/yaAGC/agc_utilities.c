@@ -56,6 +56,17 @@
 // Used for socket-operation error codes.
 int ErrorCodes = 0;
 
+#ifndef WIN32
+#include <fcntl.h>
+// Make a file descriptor non-blocking.  Used by agc_engine_init to
+// prevent getchar() from halting the program.
+void
+UnblockSocket (int SocketNum)
+{
+  fcntl (SocketNum, F_SETFL, fcntl (SocketNum, F_GETFL, 0) | O_NONBLOCK);
+}
+#endif
+
 
 //////////////////////////////////////////////////////////////////////////////////
 // Functions for working with the data packets used for yaAGC "channel i/o".
