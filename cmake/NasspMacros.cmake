@@ -38,9 +38,17 @@ macro(nassp_add_module name)
   install(TARGETS ${name} DESTINATION "${ORBITER_MODULE_DIR}/ProjectApollo")
 
   # Output settings
-  set_target_properties(${name} PROPERTIES
-    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Modules/ProjectApollo"
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Modules/ProjectApollo"
-    PREFIX ""  # No 'lib' prefix — Orbiter expects bare module names
-  )
+  if(WIN32)
+    set_target_properties(${name} PROPERTIES
+      LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Modules/ProjectApollo"
+      RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Modules/ProjectApollo"
+      PREFIX ""  # No 'lib' prefix on Windows — Orbiter expects bare .dll names
+    )
+  else()
+    set_target_properties(${name} PROPERTIES
+      LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Modules/ProjectApollo"
+      RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Modules/ProjectApollo"
+      # Keep default 'lib' prefix on Linux — Orbiter loads "Modules/<dir>/lib<name>.so"
+    )
+  endif()
 endmacro()
