@@ -49,7 +49,7 @@ AS-206:ProjectApollo/Saturn1B
 	OPX 134.300
   ASCP_END
   LVDC_BEGIN
-    LVDC_FSPFileName Config\ProjectApollo\AS-206 Flight Sequence Program.txt
+    LVDC_FSPFileName Config/ProjectApollo/AS-206 Flight Sequence Program.txt
     LVDC_Ax[0] 490.931
 	LVDC_Ax[1] -20.131
 	LVDC_Ax[2] -1.2501
@@ -313,22 +313,22 @@ AS-206:ProjectApollo/Saturn1B
   CMPAD3642 226
   CMPAD3643 416
   <Checklist>
-    FILE Doc\Project Apollo - NASSP\Checklists\Skylab 2 Checklists.xls
+    FILE Doc/Project Apollo - NASSP/Checklists/Skylab 2 Checklists.xls
   </Checklist>
 END
-ML:ProjectApollo\ML_SaturnIB
+ML:ProjectApollo/ML_SaturnIB
   STATUS Landed Earth
   POS -80.6208972 28.62726
   HEADING 180.58
   LVNAME AS-206
 END
-VAB:ProjectApollo\VAB
+VAB:ProjectApollo/VAB
   STATUS Landed Earth
   POS -80.6509353 28.5860469
   HEADING 75.67
   LVNAME AS-206
 END
-Floodlight:ProjectApollo\Floodlight
+Floodlight:ProjectApollo/Floodlight
   STATUS Landed Earth
   POS -80.620906 28.6271422
   HEADING 0.00
@@ -340,7 +340,7 @@ Floodlight:ProjectApollo\Floodlight
   LIGHT 4 50.400000 26.200000 14.900000 2.829178 1.106539 245.000000 35
   LIGHT 5 -56.500000 25.900000 -12.100000 5.719444 0.930261 245.000000 35
 END
-MCC:ProjectApollo\MCC
+MCC:ProjectApollo/MCC
   STATUS Landed Earth
   POS -95.08833333 29.55805556
   HEADING 270.00
@@ -354,7 +354,7 @@ MCC:ProjectApollo\MCC
     RTCC_GZGENCSN_DayofLiftoff 25
   RTCC_END
 END
-Skylab-I:ProjectApollo\Skylab
+Skylab-I:ProjectApollo/Skylab
   STATUS Orbiting Earth
   RPOS -6368449.419 -2418489.435 248216.446
   RVEL 779.1633 -2775.4816 -7082.3321

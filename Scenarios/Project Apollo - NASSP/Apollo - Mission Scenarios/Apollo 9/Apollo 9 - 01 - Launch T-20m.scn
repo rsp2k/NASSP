@@ -3,7 +3,7 @@ Apollo 9 - Launch T-20m
 END_DESC
 
 BEGIN_ENVIRONMENT
-  System ProjectApollo\Sol_VirtualAGC
+  System ProjectApollo/Sol_VirtualAGC
   Date MJD 40283.6527512055
   Help NASSP/504
 END_ENVIRONMENT
@@ -22,7 +22,7 @@ BEGIN_VC
 END_VC
 
 BEGIN_SHIPS
-Gumdrop:ProjectApollo\Saturn5
+Gumdrop:ProjectApollo/Saturn5
   STATUS Landed Earth
   POS -80.6041140 28.6082888
   HEADING -90.00
@@ -202,7 +202,7 @@ Gumdrop:ProjectApollo\Saturn5
   CUSTOMPAYLOADMASS 0.0
   LANG English
   PAYN Spider
-  LEMCHECK Doc\Project Apollo - NASSP\Checklists\Apollo 9 LM Checklists.xls
+  LEMCHECK Doc/Project Apollo - NASSP/Checklists/Apollo 9 LM Checklists.xls
   LMDSCFUEL 8182.80635
   LMASCFUEL 1882.40834
   LMDSCEMPTY 1883.76911
@@ -1420,7 +1420,7 @@ LVDA_BEGIN
 LVDA_END
 IU_END
 LVDC_BEGIN
-  LVDC_FSPFileName Config\ProjectApollo\AS-504 Flight Sequence Program.txt
+  LVDC_FSPFileName Config/ProjectApollo/AS-504 Flight Sequence Program.txt
   LVDC_alpha_D_op 0
   LVDC_BOOST 0
   LVDC_CHIBARSTEER 0
@@ -3892,7 +3892,7 @@ PANELSWITCHES_BEGIN
   MasterAlarmSwitch 0 0
 PANELSWITCHES_END
   <checklist> 
-  FILE Doc\Project Apollo - NASSP\Checklists\Apollo 9 Checklists.xls
+  FILE Doc/Project Apollo - NASSP/Checklists/Apollo 9 Checklists.xls
   COMPLETE 0
   FLASHING 0
   LASTITEMTIME -1455.52145
@@ -4308,7 +4308,7 @@ PANELSWITCHES_END
   SPLASHDOWN -1000000000.0
   SaturnEvents END 
 END
-Crawler-Transporter:ProjectApollo\Crawler
+Crawler-Transporter:ProjectApollo/Crawler
   STATUS Landed Earth
   POS -80.6208716 28.5950241
   HEADING 65.81
@@ -4322,7 +4322,7 @@ Crawler-Transporter:ProjectApollo\Crawler
   STANDALONE 0
   LVNAME Gumdrop
 END
-ML:ProjectApollo\ML
+ML:ProjectApollo/ML
   STATUS Landed Earth
   POS -80.6041122 28.6083723
   HEADING 0.58
@@ -4344,7 +4344,7 @@ ML:ProjectApollo\ML
   MASTCOVERSPROC 0 0.0000
   LVNAME Gumdrop
 END
-VAB:ProjectApollo\VAB
+VAB:ProjectApollo/VAB
   STATUS Landed Earth
   POS -80.6509353 28.5860469
   HEADING 75.67
@@ -4367,7 +4367,7 @@ VAB:ProjectApollo\VAB
   PLATFORMPROC4 0.000000000000
   LVNAME Gumdrop
 END
-MSS:ProjectApollo\MSS
+MSS:ProjectApollo/MSS
   STATUS Landed Earth
   POS -80.6199329 28.5953797
   HEADING 245.34
@@ -4375,7 +4375,7 @@ MSS:ProjectApollo\MSS
   AROT -132.622 59.878 164.062
   TOUCHDOWNPOINTHEIGHT -67.250000000000
 END
-Floodlight:ProjectApollo\Floodlight
+Floodlight:ProjectApollo/Floodlight
   STATUS Landed Earth
   POS -80.6041210 28.6082800
   HEADING 0.00
@@ -4393,7 +4393,7 @@ Floodlight:ProjectApollo\Floodlight
   LIGHT 4 50.400000 26.200000 14.900000 2.829178 1.106539 245.000000 35.000000
   LIGHT 5 -56.500000 25.900000 -12.100000 5.719444 0.930261 245.000000 35.000000
 END
-MCC:ProjectApollo\MCC
+MCC:ProjectApollo/MCC
   STATUS Landed Earth
   POS -95.0883333 29.5580556
   HEADING 270.00

@@ -1269,7 +1269,7 @@ LVDA_BEGIN
 LVDA_END
 IU_END
 LVDC_BEGIN
-  LVDC_FSPFileName Config\ProjectApollo\Saturn IB Default Flight Sequence Program.txt
+  LVDC_FSPFileName Config/ProjectApollo/Saturn IB Default Flight Sequence Program.txt
   LVDC_alpha_D_op 1
   LVDC_BOOST 0
   LVDC_CountPIPA 0
@@ -3399,7 +3399,7 @@ PANELSWITCHES_BEGIN
   MasterAlarmSwitch 0 0
 PANELSWITCHES_END
   <checklist> 
-  FILE Doc\Project Apollo - NASSP\Checklists\Apollo 7 Checklists.xls
+  FILE Doc/Project Apollo - NASSP/Checklists/Apollo 7 Checklists.xls
   COMPLETE 0
   FLASHING 0
   LASTITEMTIME -1780.240112
@@ -4378,7 +4378,7 @@ PANELSWITCHES_END
   SPLASHDOWN -1000000000.0
   SaturnEvents END 
 END
-LC34:ProjectApollo\LC34
+LC34:ProjectApollo/LC34
   STATUS Landed Earth
   POS -80.5612480 28.5217971
   HEADING 180.26
@@ -4393,7 +4393,7 @@ LC34:ProjectApollo\LC34
   SWINGARMSTATE 0 0.0000
   LVNAME AS-205
 END
-VAB:ProjectApollo\VAB
+VAB:ProjectApollo/VAB
   STATUS Landed Earth
   POS -80.6509353 28.5860469
   HEADING 75.67
@@ -4416,7 +4416,7 @@ VAB:ProjectApollo\VAB
   PLATFORMPROC4 0.000000000000
   LVNAME AS-205
 END
-MCC:ProjectApollo\MCC
+MCC:ProjectApollo/MCC
   STATUS Landed Earth
   POS -95.0883333 29.5580556
   HEADING 270.00

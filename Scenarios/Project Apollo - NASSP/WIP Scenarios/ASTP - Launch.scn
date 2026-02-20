@@ -51,7 +51,7 @@ AS-210:ProjectApollo/Saturn1B
 	OPX 134.300
   ASCP_END
   LVDC_BEGIN
-    LVDC_FSPFileName Config\ProjectApollo\AS-210 Flight Sequence Program.txt
+    LVDC_FSPFileName Config/ProjectApollo/AS-210 Flight Sequence Program.txt
     LVDC_Ax[0] 490.931
 	LVDC_Ax[1] -20.131
 	LVDC_Ax[2] -1.2501
@@ -314,22 +314,22 @@ AS-210:ProjectApollo/Saturn1B
   CMPAD3642 1671
   CMPAD3643 30404
   <Checklist>
-    FILE Doc\Project Apollo - NASSP\Checklists\Apollo 7 Checklists.xls
+    FILE Doc/Project Apollo - NASSP/Checklists/Apollo 7 Checklists.xls
   </Checklist>
 END
-ML:ProjectApollo\ML_SaturnIB
+ML:ProjectApollo/ML_SaturnIB
   STATUS Landed Earth
   POS -80.6208972 28.62726
   HEADING 180.58
   LVNAME AS-210
 END
-VAB:ProjectApollo\VAB
+VAB:ProjectApollo/VAB
   STATUS Landed Earth
   POS -80.6509353 28.5860469
   HEADING 75.67
   LVNAME AS-210
 END
-MCC:ProjectApollo\MCC
+MCC:ProjectApollo/MCC
   STATUS Landed Earth
   POS -95.08833333 29.55805556
   HEADING 270.00
@@ -341,7 +341,7 @@ MCC:ProjectApollo\MCC
     RTCC_SYSTEMPARAMETERSFILE ASTP Constants
   RTCC_END
 END
-Soyuz-19:VesselBuilder1\Soyuz7K-TM
+Soyuz-19:VesselBuilder1/Soyuz7K-TM
   STATUS Orbiting Earth
   RPOS 4051794.385 2060171.353 -4786981.524
   RVEL 3801.3738 -6767.0637 289.8351

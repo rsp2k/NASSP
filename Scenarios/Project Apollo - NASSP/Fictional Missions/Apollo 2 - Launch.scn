@@ -70,7 +70,7 @@ Gumdrop:ProjectApollo/Saturn1B
     OPX 163.800
   ASCP_END
   LVDC_BEGIN
-    LVDC_FSPFileName Config\ProjectApollo\AS-258 205 Flight Sequence Program.txt
+    LVDC_FSPFileName Config/ProjectApollo/AS-258 205 Flight Sequence Program.txt
     LVDC_Ax[0] 83.83
 	LVDC_Lambda_0 102.1966670890302
 	LVDC_dV_B 7.2381
@@ -294,7 +294,7 @@ Gumdrop:ProjectApollo/Saturn1B
   CMPAD3403 41106
   CMPAD3424 10000
   <Checklist>
-    FILE Doc\Project Apollo - NASSP\Checklists\Apollo 2 Checklists.xls
+    FILE Doc/Project Apollo - NASSP/Checklists/Apollo 2 Checklists.xls
   </Checklist>
 END
 AS-208-S1BSTG:ProjectApollo/nsat1stg1
@@ -328,7 +328,7 @@ AS-208-S4BSTG:ProjectApollo/nsat1stg2
   MAINSTATE 112
   PAYLOADEJECTIONFORCE 1210.0
   LVDC_BEGIN
-    LVDC_FSPFileName Config\ProjectApollo\AS-258 208 Flight Sequence Program.txt
+    LVDC_FSPFileName Config/ProjectApollo/AS-258 208 Flight Sequence Program.txt
     LVDC_Ax[0] 83.83
 	LVDC_Lambda_0 102.361890706798
 	LVDC_dV_B 7.2381
@@ -2232,7 +2232,7 @@ AEA_END
   </ELECTRIC> 
   </INTERNALS> 
   <Checklist>
-    FILE Doc\Project Apollo - NASSP\Checklists\Apollo 2 LM Checklists.xls
+    FILE Doc/Project Apollo - NASSP/Checklists/Apollo 2 LM Checklists.xls
   </Checklist>
 END
 AS-208-Nosecap:ProjectApollo/Sat1Aerocap
@@ -2243,14 +2243,14 @@ AS-208-Nosecap:ProjectApollo/Sat1Aerocap
   ALT 67.0
   DOCKINFO 0:2,AS-208-S4BSTG
 END
-LC34:ProjectApollo\LC34
+LC34:ProjectApollo/LC34
   STATUS Landed Earth
   POS -80.5612480 28.5217971
   HEADING 180.26
   LVNAME Gumdrop
   LAUNCHMJD 40065.6250000000
 END
-LC37:ProjectApollo\LC37
+LC37:ProjectApollo/LC37
   STATUS Landed Earth
   POS -80.5650777 28.5314463
   HEADING 180.05
@@ -2259,13 +2259,13 @@ LC37:ProjectApollo\LC37
   SIVBNAME AS-208-S4BSTG
   LAUNCHMJD 40066.604306
 END
-VAB:ProjectApollo\VAB
+VAB:ProjectApollo/VAB
   STATUS Landed Earth
   POS -80.6509353 28.5860469
   HEADING 75.67
   LVNAME Gumdrop
 END
-MCC:ProjectApollo\MCC
+MCC:ProjectApollo/MCC
   STATUS Landed Earth
   POS -95.08833333 29.55805556
   HEADING 270.00

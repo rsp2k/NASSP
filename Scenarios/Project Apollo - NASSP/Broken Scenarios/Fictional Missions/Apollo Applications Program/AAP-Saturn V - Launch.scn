@@ -51,10 +51,10 @@ AAP-001c:ProjectApollo/Saturn5
   AUTOSLOW 1
   LEMNM LM-021
   <Checklist>
-    FILE Doc\Project Apollo - NASSP\Checklists\CSM Default Checklists.xls
+    FILE Doc/Project Apollo - NASSP/Checklists/CSM Default Checklists.xls
   </Checklist>
 END
-AAP-001c-ML:ProjectApollo\ML
+AAP-001c-ML:ProjectApollo/ML
   STATUS Landed Earth
   POS -80.6069608 28.6013186
   HEADING 0.75

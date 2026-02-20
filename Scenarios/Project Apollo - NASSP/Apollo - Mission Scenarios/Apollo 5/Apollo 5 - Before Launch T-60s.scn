@@ -318,7 +318,7 @@ LVDA_BEGIN
 LVDA_END
 IU_END
 LVDC_BEGIN
-  LVDC_FSPFileName Config\ProjectApollo\AS-204 Flight Sequence Program.txt
+  LVDC_FSPFileName Config/ProjectApollo/AS-204 Flight Sequence Program.txt
   LVDC_alpha_D_op 1
   LVDC_BOOST 0
   LVDC_CountPIPA 0
@@ -2715,7 +2715,7 @@ EVENTTIMER_START
   MTD 0.000000000000
 EVENTTIMER_END
   <checklist> 
-  FILE Doc\Project Apollo - NASSP\Checklists\Apollo 5 LM Checklists.xls
+  FILE Doc/Project Apollo - NASSP/Checklists/Apollo 5 LM Checklists.xls
   COMPLETE 1
   FLASHING 0
   LASTITEMTIME -2628.613270
@@ -2845,7 +2845,7 @@ AS-204-Nosecap:ProjectApollo/Sat1Aerocap
   AROT 151.147 -8.280 94.526
   DOCKINFO 0:2,S-IVB-204
 END
-LC37:ProjectApollo\LC37
+LC37:ProjectApollo/LC37
   STATUS Landed Earth
   POS -80.5650777 28.5314463
   HEADING 180.05
@@ -2856,7 +2856,7 @@ LC37:ProjectApollo\LC37
   SIBNAME S-IB-4
   SIVBNAME S-IVB-204
 END
-MCC:ProjectApollo\MCC
+MCC:ProjectApollo/MCC
   STATUS Landed Earth
   POS -95.0883333 29.5580556
   HEADING 270.00

@@ -57,7 +57,7 @@ AS-502:ProjectApollo/Saturn5
   CSMPER 66.0
   AUTOSLOW 1
 END
-AS-502-ML:ProjectApollo\ML
+AS-502-ML:ProjectApollo/ML
   STATUS Landed Earth
   POS -80.6069608 28.6013186
   HEADING 0.75

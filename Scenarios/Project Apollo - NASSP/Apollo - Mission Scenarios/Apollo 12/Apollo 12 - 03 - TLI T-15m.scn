@@ -3,7 +3,7 @@ Apollo 12 - TLI T-15m
 END_DESC
 
 BEGIN_ENVIRONMENT
-  System ProjectApollo\Sol_VirtualAGC
+  System ProjectApollo/Sol_VirtualAGC
   Date MJD 40539.7880539417
   Help NASSP/507
 END_ENVIRONMENT
@@ -22,7 +22,7 @@ BEGIN_VC
 END_VC
 
 BEGIN_SHIPS
-Yankee-Clipper:ProjectApollo\Saturn5
+Yankee-Clipper:ProjectApollo/Saturn5
   STATUS Orbiting Earth
   RPOS -2002034.468 -4888331.864 3904747.074
   RVEL -7303.0083 2696.0864 -360.6467
@@ -351,7 +351,7 @@ Yankee-Clipper:ProjectApollo\Saturn5
   CUSTOMPAYLOADMASS 0.0
   LANG English
   PAYN Intrepid
-  LEMCHECK Doc\Project Apollo - NASSP\Checklists\Apollo 12 LM Checklists.xls
+  LEMCHECK Doc/Project Apollo - NASSP/Checklists/Apollo 12 LM Checklists.xls
   LMDSCFUEL 8359.253787
   LMASCFUEL 2375.009649
   LMDSCEMPTY 2163.680964
@@ -2127,7 +2127,7 @@ LVDA_BEGIN
 LVDA_END
 IU_END
 LVDC_BEGIN
-  LVDC_FSPFileName Config\ProjectApollo\AS-507 Flight Sequence Program.txt
+  LVDC_FSPFileName Config/ProjectApollo/AS-507 Flight Sequence Program.txt
   LVDC_alpha_D_op 1
   LVDC_BOOST 0
   LVDC_CHIBARSTEER 0
@@ -4659,7 +4659,7 @@ PANELSWITCHES_BEGIN
   MasterAlarmSwitch 0 0
 PANELSWITCHES_END
   <checklist> 
-  FILE Doc\Project Apollo - NASSP\Checklists\Apollo 12 Checklists.xls
+  FILE Doc/Project Apollo - NASSP/Checklists/Apollo 12 Checklists.xls
   COMPLETE 0
   FLASHING 0
   LASTITEMTIME 8700.749023
@@ -5085,7 +5085,7 @@ PANELSWITCHES_END
   SPLASHDOWN -1000000000.0
   SaturnEvents END 
 END
-Floodlight:ProjectApollo\Floodlight
+Floodlight:ProjectApollo/Floodlight
   STATUS Landed Earth
   POS -80.6041210 28.6082800
   HEADING 0.00
@@ -5103,7 +5103,7 @@ Floodlight:ProjectApollo\Floodlight
   LIGHT 4 50.400000 26.200000 14.900000 2.829178 1.106539 245.000000 35.000000
   LIGHT 5 -56.500000 25.900000 -12.100000 5.719444 0.930261 245.000000 35.000000
 END
-MCC:ProjectApollo\MCC
+MCC:ProjectApollo/MCC
   STATUS Landed Earth
   POS -95.0883333 29.5580556
   HEADING 270.00

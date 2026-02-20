@@ -3,7 +3,7 @@ Apollo 8 - MCC-4 T-15m
 END_DESC
 
 BEGIN_ENVIRONMENT
-  System ProjectApollo\Sol_VirtualAGC
+  System ProjectApollo/Sol_VirtualAGC
   Date MJD 40214.0713408801
   Help NASSP/503
 END_ENVIRONMENT
@@ -22,7 +22,7 @@ BEGIN_VC
 END_VC
 
 BEGIN_SHIPS
-AS-503:ProjectApollo\Saturn5
+AS-503:ProjectApollo/Saturn5
   STATUS Orbiting Sun
   RPOS -6767204110.549 1426927.741 146829136979.466
   RVEL -29366.5534 -200.2635 -1845.9919
@@ -3814,7 +3814,7 @@ PANELSWITCHES_BEGIN
   MasterAlarmSwitch 0 0
 PANELSWITCHES_END
   <checklist> 
-  FILE Doc\Project Apollo - NASSP\Checklists\Apollo 8 Checklists.xls
+  FILE Doc/Project Apollo - NASSP/Checklists/Apollo 8 Checklists.xls
   COMPLETE 0
   FLASHING 0
   LASTITEMTIME 218888.802398
@@ -7027,7 +7027,7 @@ PANELSWITCHES_END
   SPLASHDOWN -1000000000.0
   SaturnEvents END 
 END
-MCC:ProjectApollo\MCC
+MCC:ProjectApollo/MCC
   STATUS Landed Earth
   POS -95.0883333 29.5580556
   HEADING 270.00
@@ -7338,7 +7338,7 @@ RZJCTTC_END
   MED_K32 1 0 0.000000 0.000000 0.000000 7.000000 9.000000 0.500000 0.000000 0.000000 1.000000 5.000000
 RTCC_END
 END
-Floodlight:ProjectApollo\Floodlight
+Floodlight:ProjectApollo/Floodlight
   STATUS Landed Earth
   POS -80.6041210 28.6082800
   HEADING 0.00
@@ -7500,7 +7500,7 @@ LVDA_BEGIN
 LVDA_END
 IU_END
 LVDC_BEGIN
-  LVDC_FSPFileName Config\ProjectApollo\AS-503 Flight Sequence Program.txt
+  LVDC_FSPFileName Config/ProjectApollo/AS-503 Flight Sequence Program.txt
   LVDC_alpha_D_op 1
   LVDC_BOOST 0
   LVDC_CHIBARSTEER 1
