@@ -286490,13 +286490,13 @@ MATERIAL ML Pedestals
 1.000 1.000 1.000 1.000
 0 0 0 1
 TEXTURES 10
-ProjectApollo\vab_fr02.dds
-ProjectApollo\vab_tl1.dds
+ProjectApollo/vab_fr02.dds
+ProjectApollo/vab_tl1.dds
 lcc_wnds.dds
 lcc_drs.dds
-ProjectApollo\VAB_transferaisle_floor.dds
-ProjectApollo\vabWin2.dds
-ProjectApollo\vab_lowbayroof.dds
-ProjectApollo\vab_door2.dds
-ProjectApollo\vab_bk01.dds
-ProjectApollo\vab_fr01.dds
+ProjectApollo/VAB_transferaisle_floor.dds
+ProjectApollo/vabWin2.dds
+ProjectApollo/vab_lowbayroof.dds
+ProjectApollo/vab_door2.dds
+ProjectApollo/vab_bk01.dds
+ProjectApollo/vab_fr01.dds

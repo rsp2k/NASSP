@@ -33194,12 +33194,12 @@ MATERIAL hga_face_LRV
 0.898 0.898 0.898 0.650 50.000
 0.000 0.000 0.000 0.650
 TEXTURES 9
-ProjectApollo\silverfo.dds
-ProjectApollo\lrv_floo.dds
-ProjectApollo\usflag.dds
-ProjectApollo\lrv_rear.dds
-ProjectApollo\lrvpanl.dds
-ProjectApollo\LRV_RER2.dds
-ProjectApollo\goldfoil.dds
-ProjectApollo\lrv_side.dds
-ProjectApollo\lrv_trea.dds
+ProjectApollo/silverfo.dds
+ProjectApollo/lrv_floo.dds
+ProjectApollo/usflag.dds
+ProjectApollo/lrv_rear.dds
+ProjectApollo/lrvpanl.dds
+ProjectApollo/LRV_RER2.dds
+ProjectApollo/goldfoil.dds
+ProjectApollo/lrv_side.dds
+ProjectApollo/lrv_trea.dds

@@ -2365,5 +2365,5 @@ MATERIAL Mtl #7
 0.8999999761581421 0.8999999761581421 0.8999999761581421 1.0 1
 0.3333333432674408 0.0 0.0 1.0
 TEXTURES 2
-ProjectApollo\usflag.dds
-ProjectApollo\us.dds
+ProjectApollo/usflag.dds
+ProjectApollo/us.dds

@@ -44553,25 +44553,25 @@ GEOM 243 134
 237 239 238
 240 242 241
 MATERIALS 18
-RedFoil_ProjectApollo\redfoil_LM_DescentStage_ProjectApollo\red
+RedFoil_ProjectApollo/redfoil_LM_DescentStage_ProjectApollo/red
 Alluminum_LM_DescentStage_LM_DescentStage
-SilverFoil_ProjectApollo\silverfo_LM_DescentStage_ProjectApollo
-GoldFoil_ProjectApollo\goldfoil_LM_DescentStage_ProjectApollo\g
-GSupport_ProjectApollo\LMDCS_LM_DescentStage_ProjectApollo\LMDC
-GSupport_ProjectApollo\quads_LM_DescentStage_ProjectApollo\quad
-EngineBell_ProjectApollo\SPS_LM_DescentStage_ProjectApollo\SPS_
-Body_ProjectApollo\LMDCS_LM_DescentStage_ProjectApollo\LMDCS_LM
-Porch_ProjectApollo\LMDCS_LM_DescentStage_ProjectApollo\LMDCS_L
-Quads_ProjectApollo\quads_LM_DescentStage_ProjectApollo\quads_L
+SilverFoil_ProjectApollo/silverfo_LM_DescentStage_ProjectApollo
+GoldFoil_ProjectApollo/goldfoil_LM_DescentStage_ProjectApollo/g
+GSupport_ProjectApollo/LMDCS_LM_DescentStage_ProjectApollo/LMDC
+GSupport_ProjectApollo/quads_LM_DescentStage_ProjectApollo/quad
+EngineBell_ProjectApollo/SPS_LM_DescentStage_ProjectApollo/SPS_
+Body_ProjectApollo/LMDCS_LM_DescentStage_ProjectApollo/LMDCS_LM
+Porch_ProjectApollo/LMDCS_LM_DescentStage_ProjectApollo/LMDCS_L
+Quads_ProjectApollo/quads_LM_DescentStage_ProjectApollo/quads_L
 LM_Plaque
-SilverFoil_ProjectApollo\silverfo_LM_DescentStage_ProjectAp
+SilverFoil_ProjectApollo/silverfo_LM_DescentStage_ProjectAp
 LR_Black.001
 Alluminum_LM_DescentStage_LM_DescentStage.002
 LR_Yellow.001
 LR_Black
-GoldFoil_ProjectApollo\goldfoil_LM_DescentStage_ProjectApol
+GoldFoil_ProjectApollo/goldfoil_LM_DescentStage_ProjectApol
 Alluminum_LM_DescentStage_LM_DescentStage.001
-MATERIAL RedFoil_ProjectApollo\redfoil_LM_DescentStage_ProjectApollo\red
+MATERIAL RedFoil_ProjectApollo/redfoil_LM_DescentStage_ProjectApollo/red
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
@@ -44581,42 +44581,42 @@ MATERIAL Alluminum_LM_DescentStage_LM_DescentStage
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL SilverFoil_ProjectApollo\silverfo_LM_DescentStage_ProjectApollo
+MATERIAL SilverFoil_ProjectApollo/silverfo_LM_DescentStage_ProjectApollo
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL GoldFoil_ProjectApollo\goldfoil_LM_DescentStage_ProjectApollo\g
+MATERIAL GoldFoil_ProjectApollo/goldfoil_LM_DescentStage_ProjectApollo/g
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL GSupport_ProjectApollo\LMDCS_LM_DescentStage_ProjectApollo\LMDC
+MATERIAL GSupport_ProjectApollo/LMDCS_LM_DescentStage_ProjectApollo/LMDC
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL GSupport_ProjectApollo\quads_LM_DescentStage_ProjectApollo\quad
+MATERIAL GSupport_ProjectApollo/quads_LM_DescentStage_ProjectApollo/quad
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL EngineBell_ProjectApollo\SPS_LM_DescentStage_ProjectApollo\SPS_
+MATERIAL EngineBell_ProjectApollo/SPS_LM_DescentStage_ProjectApollo/SPS_
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL Body_ProjectApollo\LMDCS_LM_DescentStage_ProjectApollo\LMDCS_LM
+MATERIAL Body_ProjectApollo/LMDCS_LM_DescentStage_ProjectApollo/LMDCS_LM
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL Porch_ProjectApollo\LMDCS_LM_DescentStage_ProjectApollo\LMDCS_L
+MATERIAL Porch_ProjectApollo/LMDCS_LM_DescentStage_ProjectApollo/LMDCS_L
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL Quads_ProjectApollo\quads_LM_DescentStage_ProjectApollo\quads_L
+MATERIAL Quads_ProjectApollo/quads_LM_DescentStage_ProjectApollo/quads_L
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
@@ -44626,7 +44626,7 @@ MATERIAL LM_Plaque
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL SilverFoil_ProjectApollo\silverfo_LM_DescentStage_ProjectAp
+MATERIAL SilverFoil_ProjectApollo/silverfo_LM_DescentStage_ProjectAp
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
@@ -44651,7 +44651,7 @@ MATERIAL LR_Black
 0.031 0.031 0.031 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL GoldFoil_ProjectApollo\goldfoil_LM_DescentStage_ProjectApol
+MATERIAL GoldFoil_ProjectApollo/goldfoil_LM_DescentStage_ProjectApol
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
@@ -44662,10 +44662,10 @@ MATERIAL Alluminum_LM_DescentStage_LM_DescentStage.001
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
 TEXTURES 7
-ProjectApollo\redfoil.dds
-ProjectApollo\silverfo.dds
-ProjectApollo\goldfoil.dds
-ProjectApollo\LMDCS.dds
-ProjectApollo\quads.dds
-ProjectApollo\SPS.dds
-ProjectApollo\plaque.dds
+ProjectApollo/redfoil.dds
+ProjectApollo/silverfo.dds
+ProjectApollo/goldfoil.dds
+ProjectApollo/LMDCS.dds
+ProjectApollo/quads.dds
+ProjectApollo/SPS.dds
+ProjectApollo/plaque.dds

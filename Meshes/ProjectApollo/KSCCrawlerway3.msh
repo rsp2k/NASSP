@@ -1626,18 +1626,18 @@ GEOM 540 525 ; Group 2
 322 520 406
 520 539 406
 MATERIALS 2
-Crawlerway1 with Tex: ProjectApollo\KSCcrawlerway_sand
-Crawlerway2 with Tex: ProjectApollo\KSCcrawlerway_median
-MATERIAL Crawlerway1 with Tex: ProjectApollo\KSCcrawlerway_sand
+Crawlerway1 with Tex: ProjectApollo/KSCcrawlerway_sand
+Crawlerway2 with Tex: ProjectApollo/KSCcrawlerway_median
+MATERIAL Crawlerway1 with Tex: ProjectApollo/KSCcrawlerway_sand
 1.0 1.0 1.0 1.0
 1.0 1.0 1.0 1.0
 1.0 1.0 1.0 1.0 0.0
 0.0 0.0 0.0 1.0
-MATERIAL Crawlerway2 with Tex: ProjectApollo\KSCcrawlerway_median
+MATERIAL Crawlerway2 with Tex: ProjectApollo/KSCcrawlerway_median
 1.0 1.0 1.0 1.0
 1.0 1.0 1.0 1.0
 1.0 1.0 1.0 1.0 0.0
 0.0 0.0 0.0 1.0
 TEXTURES 2
-ProjectApollo\KSCcrawlerway_sand.dds
-ProjectApollo\KSCcrawlerway_median.dds
+ProjectApollo/KSCcrawlerway_sand.dds
+ProjectApollo/KSCcrawlerway_median.dds

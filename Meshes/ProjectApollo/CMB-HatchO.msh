@@ -1900,5 +1900,5 @@ MATERIAL Mtl_#2_CMB-HatchO
 0.900 0.900 0.900 0.110 76.000
 0.000 0.000 0.000 0.110
 TEXTURES 2
-ProjectApollo\DOOA_B.dds
-ProjectApollo\HOPEN.dds
+ProjectApollo/DOOA_B.dds
+ProjectApollo/HOPEN.dds

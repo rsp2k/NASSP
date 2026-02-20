@@ -1900,5 +1900,5 @@ MATERIAL Mtl_#2_CM-HatchO
 0.900 0.900 0.900 0.110 76.000
 0.000 0.000 0.000 0.110
 TEXTURES 2
-ProjectApollo\DOR.dds
-ProjectApollo\HOPEN.dds
+ProjectApollo/DOR.dds
+ProjectApollo/HOPEN.dds

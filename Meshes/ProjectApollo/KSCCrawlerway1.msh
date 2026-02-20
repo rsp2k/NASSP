@@ -2168,19 +2168,19 @@ GEOM 181 122 ; Crawlerway2 6
 175 171 170
 MATERIALS 3
 Crawlertracks
-Crawlerway1 with Tex: ProjectApollo\KSCcrawlerway_sand with Tex: ProjectApollo/KSCcrawlerway_sand
-Crawlerway2 with Tex: ProjectApollo\KSCcrawlerway_median with Tex: ProjectApollo/KSCcrawlerway_median
+Crawlerway1 with Tex: ProjectApollo/KSCcrawlerway_sand with Tex: ProjectApollo/KSCcrawlerway_sand
+Crawlerway2 with Tex: ProjectApollo/KSCcrawlerway_median with Tex: ProjectApollo/KSCcrawlerway_median
 MATERIAL Crawlertracks
 0.678 0.275 0.031 1.0
 0.678 0.275 0.031 1.0
 1.0 1.0 1.0 1.0 0.0
 0.0 0.0 0.0 1.0
-MATERIAL Crawlerway1 with Tex: ProjectApollo\KSCcrawlerway_sand with Tex: ProjectApollo/KSCcrawlerway_sand
+MATERIAL Crawlerway1 with Tex: ProjectApollo/KSCcrawlerway_sand with Tex: ProjectApollo/KSCcrawlerway_sand
 1.0 1.0 1.0 1.0
 1.0 1.0 1.0 1.0
 1.0 1.0 1.0 1.0 0.0
 0.0 0.0 0.0 1.0
-MATERIAL Crawlerway2 with Tex: ProjectApollo\KSCcrawlerway_median with Tex: ProjectApollo/KSCcrawlerway_median
+MATERIAL Crawlerway2 with Tex: ProjectApollo/KSCcrawlerway_median with Tex: ProjectApollo/KSCcrawlerway_median
 1.0 1.0 1.0 1.0
 1.0 1.0 1.0 1.0
 1.0 1.0 1.0 1.0 0.0

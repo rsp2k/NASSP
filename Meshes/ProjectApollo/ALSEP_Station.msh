@@ -1652,6 +1652,6 @@ MATERIAL ALSEP_Light
 0.500 0.500 0.500 1.000 100.000
 0.000 0.000 0.000 0.500
 TEXTURES 3
-ProjectApollo\ALSEP_Misc.dds
-ProjectApollo\goldfoil.dds
-ProjectApollo\silverfo.dds
+ProjectApollo/ALSEP_Misc.dds
+ProjectApollo/goldfoil.dds
+ProjectApollo/silverfo.dds

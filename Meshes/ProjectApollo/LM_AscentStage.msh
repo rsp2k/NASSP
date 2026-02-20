@@ -87874,7 +87874,7 @@ MATERIALS 31
 APSwhite_LM_AscentStage
 Black_LM_AscentStage
 Alluminum_LM_AscentStage
-Mtl #7 with Tex: ProjectApollo/crew_ProjectApollo\CREW_LM_Ascen
+Mtl #7 with Tex: ProjectApollo/crew_ProjectApollo/CREW_LM_Ascen
 Material #4_LM_AscentStage
 Material #1_LM_AscentStage
 Material #2_LM_AscentStage
@@ -87884,23 +87884,23 @@ default material_LM_AscentStage
 Mtl #9_LM_AscentStage
 Material #6_LM_AscentStage
 Mtl #10_LM_AscentStage
-Hull_ProjectApollo\LMASC_LM_AscentStage.001
-DockTarget_ProjectApollo\LMASC_LM_AscentStage
-Drogue_ProjectApollo\LMASC_LM_AscentStage
-RedFoil_ProjectApollo\redfoil_LM_AscentStage.001
+Hull_ProjectApollo/LMASC_LM_AscentStage.001
+DockTarget_ProjectApollo/LMASC_LM_AscentStage
+Drogue_ProjectApollo/LMASC_LM_AscentStage
+RedFoil_ProjectApollo/redfoil_LM_AscentStage.001
 Interior_LM_AscentStage
-RCS_ProjectApollo\rcs_LM_AscentStage
+RCS_ProjectApollo/rcs_LM_AscentStage
 White_LM_AscentStage
 SilverFoilKapton
-SilverFoil_ProjectApollo\silverfo_LM_AscentStage
+SilverFoil_ProjectApollo/silverfo_LM_AscentStage
 Material #3_LM_AscentStage
 Glass_LM_AscentStage
 AES Radiator
-SilverFoil_ProjectApollo\silverfo_LM_AscentStage.002
-RedFoil_ProjectApollo\redfoil_LM_AscentStage.002
+SilverFoil_ProjectApollo/silverfo_LM_AscentStage.002
+RedFoil_ProjectApollo/redfoil_LM_AscentStage.002
 LM_ASC_Yellow
 Alluminum_LM_AscentStage.002
-RedFoil_ProjectApollo\redfoil_LM_AscentStage.001_ProjectApo
+RedFoil_ProjectApollo/redfoil_LM_AscentStage.001_ProjectApo
 Black_LM_AscentStage.001
 MATERIAL APSwhite_LM_AscentStage
 1.000 1.000 1.000 1.000
@@ -87917,7 +87917,7 @@ MATERIAL Alluminum_LM_AscentStage
 0.650 0.650 0.650 1.000
 1.000 1.000 1.000 1.000 50.000
 0.000 0.000 0.000 1.000
-MATERIAL Mtl #7 with Tex: ProjectApollo/crew_ProjectApollo\CREW_LM_Ascen
+MATERIAL Mtl #7 with Tex: ProjectApollo/crew_ProjectApollo/CREW_LM_Ascen
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000 0.000
@@ -87967,22 +87967,22 @@ MATERIAL Mtl #10_LM_AscentStage
 0.435 0.663 0.835 1.000
 0.900 0.900 0.900 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL Hull_ProjectApollo\LMASC_LM_AscentStage.001
+MATERIAL Hull_ProjectApollo/LMASC_LM_AscentStage.001
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL DockTarget_ProjectApollo\LMASC_LM_AscentStage
+MATERIAL DockTarget_ProjectApollo/LMASC_LM_AscentStage
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL Drogue_ProjectApollo\LMASC_LM_AscentStage
+MATERIAL Drogue_ProjectApollo/LMASC_LM_AscentStage
 0.800 0.800 0.800 1.000
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL RedFoil_ProjectApollo\redfoil_LM_AscentStage.001
+MATERIAL RedFoil_ProjectApollo/redfoil_LM_AscentStage.001
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000 0.000
@@ -87992,7 +87992,7 @@ MATERIAL Interior_LM_AscentStage
 0.800 0.800 0.800 1.000
 1.000 1.000 1.000 1.000 0.000
 0.128 0.128 0.128 1.000
-MATERIAL RCS_ProjectApollo\rcs_LM_AscentStage
+MATERIAL RCS_ProjectApollo/rcs_LM_AscentStage
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000 0.000
@@ -88007,7 +88007,7 @@ MATERIAL SilverFoilKapton
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL SilverFoil_ProjectApollo\silverfo_LM_AscentStage
+MATERIAL SilverFoil_ProjectApollo/silverfo_LM_AscentStage
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000 0.000
@@ -88027,12 +88027,12 @@ MATERIAL AES Radiator
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000 10.000
 0.000 0.000 0.000 0.000
-MATERIAL SilverFoil_ProjectApollo\silverfo_LM_AscentStage.002
+MATERIAL SilverFoil_ProjectApollo/silverfo_LM_AscentStage.002
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
-MATERIAL RedFoil_ProjectApollo\redfoil_LM_AscentStage.002
+MATERIAL RedFoil_ProjectApollo/redfoil_LM_AscentStage.002
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000 0.000
@@ -88047,7 +88047,7 @@ MATERIAL Alluminum_LM_AscentStage.002
 0.650 0.650 0.650 1.000
 1.000 1.000 1.000 1.000 50.000
 0.000 0.000 0.000 1.000
-MATERIAL RedFoil_ProjectApollo\redfoil_LM_AscentStage.001_ProjectApo
+MATERIAL RedFoil_ProjectApollo/redfoil_LM_AscentStage.001_ProjectApo
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000
 1.000 1.000 1.000 1.000 0.000
@@ -88058,10 +88058,10 @@ MATERIAL Black_LM_AscentStage.001
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
 TEXTURES 7
-ProjectApollo\CREW.dds
-ProjectApollo\LMASC.dds
-ProjectApollo\redfoil.dds
-ProjectApollo\rcs.dds
-ProjectApollo\silverfoKapton.dds
-ProjectApollo\silverfo.dds
-ProjectApollo\AES_RAD.dds
+ProjectApollo/CREW.dds
+ProjectApollo/LMASC.dds
+ProjectApollo/redfoil.dds
+ProjectApollo/rcs.dds
+ProjectApollo/silverfoKapton.dds
+ProjectApollo/silverfo.dds
+ProjectApollo/AES_RAD.dds

@@ -284981,10 +284981,10 @@ MATERIAL LOX+LH2.001
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 0.000
 TEXTURES 7
-ProjectApollo\CanaveralMetal_bright.dds
-ProjectApollo\LC39a.dds
-ProjectApollo\texcolors.dds
-ProjectApollo\LOX+LH2.dds
-ProjectApollo\CanaveralPipes.dds
-ProjectApollo\CanaveralMetal.dds
-ProjectApollo\CanaveralAcross.dds
+ProjectApollo/CanaveralMetal_bright.dds
+ProjectApollo/LC39a.dds
+ProjectApollo/texcolors.dds
+ProjectApollo/LOX+LH2.dds
+ProjectApollo/CanaveralPipes.dds
+ProjectApollo/CanaveralMetal.dds
+ProjectApollo/CanaveralAcross.dds

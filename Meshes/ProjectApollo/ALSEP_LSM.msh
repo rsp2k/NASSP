@@ -3319,5 +3319,5 @@ MATERIAL ALSEP_Fabric
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 1.000
 TEXTURES 2
-ProjectApollo\goldfoil.dds
-ProjectApollo\suit_tex.dds
+ProjectApollo/goldfoil.dds
+ProjectApollo/suit_tex.dds

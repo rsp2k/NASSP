@@ -70827,12 +70827,12 @@ MATERIAL Mtl #3.002
 0.5725489854812622 0.5725489854812622 0.5725489854812622 1.0 8
 0.0 0.0 0.0 1.0
 TEXTURES 9
-ProjectApollo\SRASTER2.dds
-ProjectApollo\DTR.dds
-ProjectApollo\BOTTOM3.dds
-ProjectApollo\BOTTOM.dds
-ProjectApollo\SRASTER.dds
-ProjectApollo\BOTTOM2.dds
-ProjectApollo\BOTTOM4.dds
-ProjectApollo\AMB.dds
-ProjectApollo\SM3.dds
+ProjectApollo/SRASTER2.dds
+ProjectApollo/DTR.dds
+ProjectApollo/BOTTOM3.dds
+ProjectApollo/BOTTOM.dds
+ProjectApollo/SRASTER.dds
+ProjectApollo/BOTTOM2.dds
+ProjectApollo/BOTTOM4.dds
+ProjectApollo/AMB.dds
+ProjectApollo/SM3.dds

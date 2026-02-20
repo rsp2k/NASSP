@@ -685240,7 +685240,7 @@ MATERIAL TexMaterialColor.001
 1.000 1.000 1.000 1.000 0.000
 0.000 0.000 0.000 0.000
 TEXTURES 4
-ProjectApollo\texcolors.dds
-ProjectApollo\myRusty.dds
-ProjectApollo\MetalPlatte.dds
-ProjectApollo\grating.dds
+ProjectApollo/texcolors.dds
+ProjectApollo/myRusty.dds
+ProjectApollo/MetalPlatte.dds
+ProjectApollo/grating.dds
